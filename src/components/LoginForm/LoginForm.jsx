@@ -19,7 +19,7 @@ const LoginForm = () => {
     
     return (
         <div className='inputs-login'>
-            <h1>Login</h1>
+            <h1>Log In</h1>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <div className='input-box'>
                     <input type="text" className='field' name="username" placeholder='Username' {...register('username')}/>

@@ -4,13 +4,15 @@
     align-items: center;
     justify-content: center;
     width: 100vw;
-    height: 100vh;
+    height: 115vh;
     overflow: hidden;
     z-index: 2;
 }
 
 .signup{
-    width: 1000px;
+    width: 70%;
+    min-width: 500px;
+    height: auto;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -26,6 +28,7 @@
     flex-direction: column;
     align-items: center;
     width: 25rem;
+    min-width: 25rem;
 }
 
 .sign-form h2{

@@ -5,7 +5,7 @@ import { Stars } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import Lottie from 'lottie-react'
 import PClottie from '../../assets/lotties/PClottie.json'
-import { motion,AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import './SignUp.css'
 
 
@@ -23,15 +23,15 @@ const SignUp = () => {
                         <button className={`role-btn ${role === "teacher" && "clicked"}`} onClick={() => setRole("teacher")}>Teacher</button>
                     </div>
                     <motion.div
-                className="form-container"
-                key={role}
-                initial={{ opacity: 0, rotateY: role === "student" ? -90 : 90 }}
-                animate={{ opacity: 1, rotateY: 0 }}
-                exit={{ opacity: 0, rotateY: role === "student" ? 90 : -90 }}
-                transition={{ type: 'spring', stiffness: 100, damping: 10 }}
-            >
-                {role === "student" ? <SignUpStudent /> : <SignUpTeacher />}
-            </motion.div>
+                        className="form-container"
+                        key={role}
+                        initial={{ opacity: 0, rotateY: role === "student" ? -90 : 90 }}
+                        animate={{ opacity: 1, rotateY: 0 }}
+                        exit={{ opacity: 0, rotateY: role === "student" ? 90 : -90 }}
+                        transition={{ type: 'spring', stiffness: 100, damping: 30}}    
+                    >
+                        {role === "student" ? <SignUpStudent /> : <SignUpTeacher />}
+                    </motion.div>
                     <p className='login-link'>Already have an account?<a href="/" > Log in</a></p>
                 </div>
             </div>
