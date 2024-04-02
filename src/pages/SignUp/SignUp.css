@@ -1,0 +1,87 @@
+.signup-page{
+    background-image: radial-gradient(125% 125% at 50% 0%, #2B2E4A 50% , #7a258d );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.signup{
+    width: 1000px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #565A73;
+    border-radius: 14px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    margin-right: 5rem;
+}
+
+.sign-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 25rem;
+}
+
+.sign-form h2{
+    color: #fff;
+    margin-right: 3rem;
+    margin-top: 2rem;
+}
+
+.roles{
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    gap: 1rem;
+    border-bottom: #565A73 2px solid;
+    margin-right: 3rem;
+}
+
+.role-btn{
+    background-color: #ffffff00;
+    border: none;
+    padding: 0.5rem;
+    color: #B9B9B9;
+}
+
+.roles .clicked{
+    border-bottom: #7a258d 3px solid;
+    color: #fff;
+}
+
+.form-container{
+    width: 100%;
+}
+.login-link{
+    color: #fff;
+    margin-right: 4rem;
+    margin-bottom: 2rem;
+    margin-top: 1rem;
+}
+
+.login-link a{
+    text-decoration: none;
+    color: #B9B9B9;
+}
+
+.login-link a:hover{
+    text-decoration: underline;
+    color: #fada16;
+}
+
+.canvas-container{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    z-index: -1;
+}

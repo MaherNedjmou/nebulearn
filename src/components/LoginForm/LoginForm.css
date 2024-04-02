@@ -1,0 +1,88 @@
+.inputs-login{
+    width: 380px;
+    background: transparent;
+    color: white;
+    border-radius: 14px;
+    border: 1.5px solid #565A73;
+    backdrop-filter: blur(1px);
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.inputs-login h1{
+    text-align: center;
+    font-size: 3em;
+    margin: 1.5rem 0;
+}
+
+.input-box{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.input-box input{
+    width: 250px;
+    height: 35px;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 1px solid #565A73;
+    border-radius: 14px;
+    color: #fff;
+    padding: 0.2em;
+    margin: 0.5rem 0;
+}
+
+.input-box input::placeholder{
+    color: #fff;
+}
+
+.input-box i{
+    position: absolute;
+    color: #fff;
+    font-size: 1.2em;
+    left: 280px;
+}
+
+.login-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 68%;
+    height: 32px;
+    margin: 1rem auto;
+    border-radius: 5px;
+    border: 1px solid grey;
+    background-color: #7a258d;
+    color: white;
+    border-radius: 50px;
+    border: none;
+    margin-bottom: 0;
+}
+
+.login-btn:hover{
+    background-color: #8771a6;
+}
+
+.register-link{
+    text-align: center;
+    font-size: 14.5px;
+    margin: 0.5rem 0 1.5rem 0;
+}
+
+.register-link  a{
+    text-decoration: none;
+    color: #B9B9B9;
+} 
+
+.register-link  a:hover{
+    text-decoration: underline;
+    color: #fada16;
+}
+
+.inputs-login .error{
+    color: red;
+    text-align: center;
+    margin: 0;
+}
