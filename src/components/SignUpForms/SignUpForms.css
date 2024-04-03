@@ -16,6 +16,25 @@
     border: 1px solid grey;
 }
 
+input::-ms-reveal {
+    display: none;
+}
+
+.password-container,
+.eye{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.eye i{
+    position: absolute;
+    color: grey;
+    font-size: 1.2em;
+    left: -30px;
+}
+
 .signup-btn{
     background-color: #7a258d;
     color: white;

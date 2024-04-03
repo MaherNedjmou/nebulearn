@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
@@ -19,6 +19,7 @@ const SignUpStudent = () => {
     const { register, handleSubmit, formState: { errors }, control } = useForm({
         resolver: yupResolver(schema),
     });
+    const [visible, setVisible] = useState(false)
 
     const onSubmit = (data) => {
         console.log(data)
@@ -58,10 +59,24 @@ const SignUpStudent = () => {
 
             <input type="text" className='field' name='username' placeholder='Username' {...register('username')} />
 
-            <input type="password" className='field' name='password' placeholder='Password'  {...register('password')} />
+            <div className='password-container'>
+                <input type={visible ? 'text' : 'password'} autoComplete='off'
+                className='field' name='password' placeholder='Password'  {...register('password')} />
+                <div className='eye' onClick={() => setVisible(!visible)}>
+                    {visible ? <i class='bx bxs-hide'></i> : <i class='bx bxs-show'></i>} 
+                </div>
+                
+            </div>
             <p className='error'>{errors.password?.message}</p>
 
-            <input type="password" className='field' name='confirmPassword' placeholder='Confirm Password' {...register('confirmPassword')} />
+            <div className='password-container'>
+                <input type={visible ? 'text' : 'password'}  autoComplete='off'
+                className='field' name='confirmPassword' placeholder='Confirm Password' {...register('confirmPassword')} />
+                <div className='eye' onClick={() => setVisible(!visible)}>
+                    {visible ? <i class='bx bxs-hide'></i> : <i class='bx bxs-show'></i>} 
+                </div>
+            </div>
+            
             <p className='error'>{errors.confirmPassword?.message}</p>
 
             <input className='signup-btn' type="submit" value="Sign Up"/>
