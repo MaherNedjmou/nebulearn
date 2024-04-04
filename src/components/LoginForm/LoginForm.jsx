@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
+import axios from 'axios'
 import * as yup from 'yup'
 import './LoginForm.css'
 
 const schema = yup.object().shape({
-    username: yup.string().required('Username is required'),
+    email: yup.string().required('Username is required'),
     password: yup.string().required('Wrong password'),
 })
 const LoginForm = () => {
@@ -13,8 +14,16 @@ const LoginForm = () => {
         resolver: yupResolver(schema)
     })
     const [visible, setVisible] = useState(false)
-    const onSubmit = (data) => {
-        console.log(data)
+    const onSubmit=async(data)=>{
+        
+        const response = await axios.post('http://127.0.0.1:8000/users/auth/login', data)
+    
+        if (response.status === 200) {
+          localStorage.setItem('access', JSON.stringify(response.data.access_token))
+          localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
+          console.log('ok')
+          //toast.success("login successful")
+        }
     }
     
     return (
@@ -22,10 +31,10 @@ const LoginForm = () => {
             <h1>Log In</h1>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <div className='input-box'>
-                    <input type="text" className='field' name="username" placeholder='Username' {...register('username')}/>
+                    <input type="email" className='field' name="email" placeholder='Email' {...register('email')}/>
                     <i className='bx bxs-user'></i>
                 </div>
-                <p className='error'>{errors.username?.message}</p>
+                <p className='error'>{errors.email?.message}</p>
 
                 <div className='input-box'>
                     <input type={visible ? 'text' : 'password'} autoComplete='off'
