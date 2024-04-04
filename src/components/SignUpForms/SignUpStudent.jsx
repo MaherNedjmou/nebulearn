@@ -63,7 +63,7 @@ const SignUpStudent = () => {
                 <input type={visible ? 'text' : 'password'} autoComplete='off'
                 className='field' name='password' placeholder='Password'  {...register('password')} />
                 <div className='eye' onClick={() => setVisible(!visible)}>
-                    {visible ? <i class='bx bxs-hide'></i> : <i class='bx bxs-show'></i>} 
+                    {visible ? <i className='bx bxs-show'></i> : <i className='bx bxs-hide'></i>} 
                 </div>
                 
             </div>
@@ -73,7 +73,7 @@ const SignUpStudent = () => {
                 <input type={visible ? 'text' : 'password'}  autoComplete='off'
                 className='field' name='confirmPassword' placeholder='Confirm Password' {...register('confirmPassword')} />
                 <div className='eye' onClick={() => setVisible(!visible)}>
-                    {visible ? <i class='bx bxs-hide'></i> : <i class='bx bxs-show'></i>} 
+                    {visible ? <i className='bx bxs-show'></i> : <i className='bx bxs-hide'></i>} 
                 </div>
             </div>
             

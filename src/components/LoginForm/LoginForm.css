@@ -44,6 +44,11 @@
     font-size: 1.2em;
     left: 280px;
 }
+.input-box .eye{
+    position: absolute;
+    font-size: 1.2em;
+    left: -1px;
+}
 
 .login-btn{
     display: flex;

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
@@ -12,7 +12,7 @@ const LoginForm = () => {
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: yupResolver(schema)
     })
-
+    const [visible, setVisible] = useState(false)
     const onSubmit = (data) => {
         console.log(data)
     }
@@ -28,8 +28,11 @@ const LoginForm = () => {
                 <p className='error'>{errors.username?.message}</p>
 
                 <div className='input-box'>
-                    <input type="password" className='field' name="password" placeholder='Password' {...register('password')}/>
-                    <i className='bx bxs-lock-alt'></i>
+                    <input type={visible ? 'text' : 'password'} autoComplete='off'
+                    className='field' name="password" placeholder='Password' {...register('password')}/>
+                    <div className='eye' onClick={() => setVisible(!visible)}>
+                        {visible ? <i className='bx bxs-show'></i> : <i className='bx bxs-hide'></i>} 
+                    </div>
                 </div>
                 <p className='error'>{errors.password?.message}</p>
 
