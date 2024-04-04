@@ -3,6 +3,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import Select from 'react-select'
+import { useNavigate } from 'react-router-dom'
 import './SignUpForms.css'
 
 const schema = yup.object().shape({
@@ -15,6 +16,7 @@ const schema = yup.object().shape({
     confirmPassword: yup.string().oneOf([yup.ref('password'), null], 'Passwords must match'),
 })
 const SignUpStudent = () => {
+    let navigate = useNavigate()
 
     const { register, handleSubmit, formState: { errors }, control } = useForm({
         resolver: yupResolver(schema),
@@ -23,6 +25,7 @@ const SignUpStudent = () => {
 
     const onSubmit = (data) => {
         console.log(data)
+        navigate('/otp')
     }
 
     const levels = [

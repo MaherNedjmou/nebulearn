@@ -39,7 +39,7 @@ const LoginForm = () => {
                 <button type='submit' className='login-btn'>Log In</button>
 
                 <div className="register-link">
-                    <p>Don't have an account? <a href="/">Sign Up</a></p>
+                    <p>Don't have an account? <a href="/signup">Sign Up</a></p>
                 </div>
             </form>
         </div>
