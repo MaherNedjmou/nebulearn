@@ -24,6 +24,8 @@ const SignUpStudent = () => {
     const [visible, setVisible] = useState(false)
 
     const onSubmit = (data) => {
+        const levelValue = data.level.value;
+        data.level = levelValue;
         console.log(data)
         navigate('/otp')
     }
