@@ -2,6 +2,7 @@ import React from 'react'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
+import axios from 'axios';
 import './OTP.css'
 
 const schema = yup.object().shape({
@@ -13,8 +14,15 @@ const OTP = () => {
         resolver: yupResolver(schema)
     })
 
-    const onSubmit = (data) => {
-        console.log(data) 
+    const onSubmit=async(data)=>{
+        const response = await axios.post('http://127.0.0.1:8000/users/auth/verify', data)
+        if(response.status === 200){
+            localStorage.setItem('access', JSON.stringify(response.data.access_token))
+            localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
+            console.log('ok')
+            navigate('/')
+            // toast.success(response.data.message)
+        }
     }
 
     return (
