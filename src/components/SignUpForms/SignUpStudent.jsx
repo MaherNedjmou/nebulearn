@@ -11,7 +11,6 @@ const schema = yup.object().shape({
     first_name: yup.string().required('First name is required'),
     last_name: yup.string().required('Last name is required'),
     institution: yup.string().required('Institution Name is required'),
-    // level: yup.string().required(),
     email: yup.string().email().required().matches(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(dz|edu)\b/, 'Enter a valid email (e.g: hjS3x@example.edu)'),
     username: yup.string().required('Username is required'),
     password: yup.string().min(8, 'Password must be at least 8 characters').required(),
@@ -37,13 +36,13 @@ const SignUpStudent = () => {
         }
     };
 
-    // const levels = [
-    //     { value: 'bachelor1', label: 'Bachelor1' },
-    //     { value: 'bachelor2', label: 'Bachelor2' },
-    //     { value: 'bachelor3', label: 'Bachelor3' },
-    //     { value: 'master1', label: 'Master1' },
-    //     { value: 'master2', label: 'Master2' },
-    // ];
+    const levels = [
+        { value: 'bachelor1', label: 'Bachelor1' },
+        { value: 'bachelor2', label: 'Bachelor2' },
+        { value: 'bachelor3', label: 'Bachelor3' },
+        { value: 'master1', label: 'Master1' },
+        { value: 'master2', label: 'Master2' },
+    ];
     
     return (
     <div className="inputs-signup">
@@ -57,15 +56,14 @@ const SignUpStudent = () => {
             <input style={{marginBottom: '1rem'}} type="text" className='field' name='institution' placeholder='Institution' {...register('institution')} />
             <p className='error'>{errors.institution?.message}</p>
 
-
-            {/* <Controller name='level' control={control} 
+            <Controller name='level' control={control} 
                 render={({ field }) => (
                     <Select {...field} 
                         options={levels} 
                         placeholder='Select level'
                     /> 
                 )}
-            /> */}
+            />
 
             <input style={{marginTop: '1rem'}} type="email" className='field' name='email' placeholder='Instirutional Email' {...register('email')} />
             <p className='error'>{errors.email?.message}</p>
