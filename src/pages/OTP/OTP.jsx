@@ -3,6 +3,9 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import './OTP.css'
+import { Canvas } from '@react-three/fiber'
+import { Stars } from '@react-three/drei'
+import axios from 'axios'
 
 const schema = yup.object().shape({
     otp: yup.string().required('OTP is required').matches(/^\d{6}$/, 'OTP must be 6 numbers')
@@ -28,7 +31,7 @@ const OTP = () => {
         <div className='otp-container'>
             <form className='otp-form' onSubmit={handleSubmit(onSubmit)}>
                 <p className='otp-text'>
-                    <i class='bx bxs-hand-right'> </i>
+                    <i className='bx bxs-hand-right'> </i>
                     Check your email for the OTP..</p>
                 <input
                     type="text"
