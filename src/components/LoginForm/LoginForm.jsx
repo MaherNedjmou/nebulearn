@@ -4,25 +4,28 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import axios from 'axios'
 import * as yup from 'yup'
 import './LoginForm.css'
+import { useNavigate } from 'react-router-dom'
 
 const schema = yup.object().shape({
-    email: yup.string().required('Username is required'),
+    username: yup.string().required('Username is required'),
     password: yup.string().required('Wrong password'),
 })
 const LoginForm = () => {
+    let navigate=useNavigate()
+
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: yupResolver(schema)
     })
     const [visible, setVisible] = useState(false)
-    const onSubmit=async(data)=>{
-        
-        const response = await axios.post('http://127.0.0.1:8000/users/auth/login', data)
     
+    const onSubmit=async(data)=>{
+        const response = await axios.post('http://127.0.0.1:8000/users/auth/login', data)
         if (response.status === 200) {
-          localStorage.setItem('access', JSON.stringify(response.data.access_token))
-          localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
-          console.log('ok')
-          //toast.success("login successful")
+            localStorage.setItem('access', JSON.stringify(response.data.access_token))
+            localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
+            console.log('ok')
+            navigate('/')
+            //toast.success("login successful")
         }
     }
     
@@ -31,10 +34,10 @@ const LoginForm = () => {
             <h1>Log In</h1>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <div className='input-box'>
-                    <input type="email" className='field' name="email" placeholder='Email' {...register('email')}/>
+                    <input type="text" className='field' name="username" placeholder='Username' {...register('username')}/>
                     <i className='bx bxs-user'></i>
                 </div>
-                <p className='error'>{errors.email?.message}</p>
+                <p className='error'>{errors.username?.message}</p>
 
                 <div className='input-box'>
                     <input type={visible ? 'text' : 'password'} autoComplete='off'

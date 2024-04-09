@@ -2,9 +2,10 @@ import React from 'react'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
+import './OTP.css'
 import { Canvas } from '@react-three/fiber'
 import { Stars } from '@react-three/drei'
-import './OTP.css'
+import axios from 'axios'
 
 const schema = yup.object().shape({
     otp: yup.string().required('OTP is required').matches(/^\d{6}$/, 'OTP must be 6 numbers')
@@ -15,16 +16,28 @@ const OTP = () => {
         resolver: yupResolver(schema)
     })
 
-    const onSubmit = (data) => {
-        console.log(data) 
+    const onSubmit=async(data)=>{
+        const response = await axios.post('http://127.0.0.1:8000/users/auth/verify', data)
+        if(response.status === 200){
+            localStorage.setItem('access', JSON.stringify(response.data.access_token))
+            localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
+            console.log('ok')
+            navigate('/')
+            // toast.success(response.data.message)
+        }
     }
 
     return (
         <div className='otp-container'>
             <form className='otp-form' onSubmit={handleSubmit(onSubmit)}>
                 <p className='otp-text'>
+<<<<<<< HEAD
                     <i class='bx bxs-hand-right'></i>
                     Check your email for the OTP code..</p>
+=======
+                    <i className='bx bxs-hand-right'> </i>
+                    Check your email for the OTP..</p>
+>>>>>>> 3bb0bdba3b44c2c086c3ec493f358845f5617619
                 <input
                     type="text"
                     placeholder="Enter OTP"
