@@ -31,13 +31,8 @@ const OTP = () => {
         <div className='otp-container'>
             <form className='otp-form' onSubmit={handleSubmit(onSubmit)}>
                 <p className='otp-text'>
-<<<<<<< HEAD
                     <i class='bx bxs-hand-right'></i>
                     Check your email for the OTP code..</p>
-=======
-                    <i className='bx bxs-hand-right'> </i>
-                    Check your email for the OTP..</p>
->>>>>>> 3bb0bdba3b44c2c086c3ec493f358845f5617619
                 <input
                     type="text"
                     placeholder="Enter OTP"
