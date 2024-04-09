@@ -8,6 +8,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    position: relative;
 }
 
 .otp-form{
@@ -26,7 +27,8 @@
 }
 
 .otp-form .otp-text{
-    margin-right: 3rem;
+    display: flex;
+    gap: 0.5rem;
     font-size: 1em;
 }
 

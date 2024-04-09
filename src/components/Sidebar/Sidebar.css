@@ -1,0 +1,51 @@
+.fixed-bar{
+    position: absolute;
+    z-index: 5;
+}
+
+.sidebar{
+    color: #fff;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    padding: 10px;
+    background-color: #2B2E4A;
+}
+
+.logo-icon{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border-radius: 50%;
+}
+
+
+.menu-bar{
+    height: 94vh;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 1rem;
+    position: relative;
+    background-color: #2B2E4A;
+}
+
+.menu-bar .ant-menu-item-selected,
+.menu-bar .ant-menu-item-active,
+.menu-bar .ant-menu-submenu-title-selected,
+.menu-bar .ant-menu-submenu-title-active {
+    background-color: #7a258d; 
+    border-radius: 50px;
+}
+
+:where(.css-dev-only-do-not-override-1kuana8).ant-layout .ant-layout-sider-trigger {
+    background-color: #2B2E4A;
+    font-size: 1.5rem;
+}

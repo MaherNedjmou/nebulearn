@@ -8,6 +8,7 @@
     height: 100vh;
     overflow: hidden;
     z-index: 2;
+    position: relative;
 }
 
 .canvas-container{
