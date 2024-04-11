@@ -16,8 +16,9 @@ const schema = yup.object().shape({
     password: yup.string().min(8, 'Password must be at least 8 characters').required(),
     confirmPassword: yup.string().oneOf([yup.ref('password'), null], 'Passwords must match'),
 })
+
 const SignUpStudent = () => {
-    let navigate=useNavigate()
+    let navigate = useNavigate()
 
     const { register, handleSubmit,formState: { errors }, control } = useForm({
         resolver: yupResolver(schema),
@@ -27,13 +28,15 @@ const SignUpStudent = () => {
     const onSubmit = async (data) => {
         const levelValue = data.level.value;
         data.level = levelValue;
-        console.log(data)
-        const response = await axios.post('http://127.0.0.1:8000/users/auth/signup', data);
-        console.log(response.data);
-        if (response.status === 201) {
-            navigate('/otp')
-            // toast.success(response.data.message)
-        }
+        axios.post('http://127.0.0.1:8000/users/auth/signup', data).then((response) => {
+            if (response.status === 201) {
+                navigate('/otp')
+            }
+        }).catch((err) => {
+            if(err.response.data.errors.username) {
+                setError('username', { type: 'server', message: err.response.data.errors.username[0] })
+            }
+        })
     };
 
     const levels = [

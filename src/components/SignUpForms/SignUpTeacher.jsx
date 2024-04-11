@@ -3,11 +3,13 @@ import { useForm, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import Select from 'react-select'
+import { useNavigate } from 'react-router-dom'
 import './SignUpForms.css'
+import axios from 'axios'
 
 const schema = yup.object().shape({
-    firstname: yup.string().required('First name is required'),
-    lastname: yup.string().required('Last name is required'),
+    first_name: yup.string().required('First name is required'),
+    last_name: yup.string().required('Last name is required'),
     institution: yup.string().required('Institution Name is required'),
     email: yup.string().email().matches(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(dz|edu)\b/, 'Enter a valid email (e.g: hjS3x@example.edu)').required(),
     username: yup.string().required('Username is required'),
@@ -16,14 +18,20 @@ const schema = yup.object().shape({
 })
 
 const SignUpTeacher = () => {
+    let navigate = useNavigate()
 
     const { register, handleSubmit, formState: { errors }, control } = useForm({
         resolver: yupResolver(schema),
     })
     const [visible, setVisible] = useState(false)
 
-    const onSubmit = (data) => {
-        console.log(data)
+    const onSubmit = async (data) => {
+        const response = await axios.post('http://127.0.0.1:8000/users/multi/signup/teacher', data);
+        console.log(response.data);
+        if (response.status === 201) {
+            navigate('/otp')
+            // toast.success(response.data.message)
+        }
     }
 
     const courses = [
@@ -36,11 +44,11 @@ const SignUpTeacher = () => {
     return (
         <div className='inputs-signup'>
             <form onSubmit={handleSubmit(onSubmit)}>
-                <input type="text" className='field' name="firstname" placeholder='First Name' {...register('firstname')}/>
-                <p className='error'>{errors.firstname?.message}</p>
+                <input type="text" className='field' name="firstname" placeholder='First Name' {...register('first_name')}/>
+                <p className='error'>{errors.first_name?.message}</p>
 
-                <input type="text" className='field' name="lastname" placeholder='Last Name' {...register('lastname')}/>
-                <p className='error'>{errors.lastname?.message}</p>
+                <input type="text" className='field' name="lastname" placeholder='Last Name' {...register('last_name')}/>
+                <p className='error'>{errors.last_name?.message}</p>
 
                 <input style={{marginBottom: '1rem'}} type='text' className='field' name="institution" placeholder='Institution' {...register('institution')}/>
                 <p className='error'>{errors.institution?.message}</p>
