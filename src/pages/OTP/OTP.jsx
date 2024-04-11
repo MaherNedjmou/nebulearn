@@ -25,7 +25,6 @@ const OTP = () => {
             localStorage.setItem('access', JSON.stringify(response.data.access_token))
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
             navigate('/')
-            // toast.success(response.data.message)
         }
     }
 
@@ -33,7 +32,7 @@ const OTP = () => {
         <div className='otp-container'>
             <form className='otp-form' onSubmit={handleSubmit(onSubmit)}>
                 <p className='otp-text'>
-                    <i classNa='bx bxs-hand-right'></i>
+                    <i className='bx bxs-hand-right'></i>
                     Check your email for the OTP code..
                 </p>
                 <input
