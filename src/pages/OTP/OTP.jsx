@@ -5,6 +5,7 @@ import * as yup from 'yup'
 import './OTP.css'
 import { Canvas } from '@react-three/fiber'
 import { Stars } from '@react-three/drei'
+import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
 const schema = yup.object().shape({
@@ -12,16 +13,17 @@ const schema = yup.object().shape({
 })
 
 const OTP = () => {
+    let navigate = useNavigate()
+
     const { handleSubmit, register, formState: { errors } } = useForm({
         resolver: yupResolver(schema)
     })
 
     const onSubmit=async(data)=>{
-        const response = await axios.post('http://127.0.0.1:8000/users/auth/verify', data)
+        const response = await axios.post('http://127.0.0.1:8000/users/multi/verify/otp', data)
         if(response.status === 200){
             localStorage.setItem('access', JSON.stringify(response.data.access_token))
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
-            console.log('ok')
             navigate('/')
             // toast.success(response.data.message)
         }
@@ -31,7 +33,7 @@ const OTP = () => {
         <div className='otp-container'>
             <form className='otp-form' onSubmit={handleSubmit(onSubmit)}>
                 <p className='otp-text'>
-                    <i class='bx bxs-hand-right'></i>
+                    <i className='bx bxs-hand-right'></i>
                     Check your email for the OTP code..</p>
                 <input
                     type="text"
