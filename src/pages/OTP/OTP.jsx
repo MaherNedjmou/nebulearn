@@ -34,6 +34,9 @@ const OTP = () => {
             <form className='otp-form' onSubmit={handleSubmit(onSubmit)}>
                 <p className='otp-text'>
                     <i className='bx bxs-hand-right'></i>
+                    Check your email for the OTP code..
+                </p>
+                    <i className='bx bxs-hand-right'></i>
                     Check your email for the OTP code..</p>
                 <input
                     type="text"

@@ -20,7 +20,7 @@ const schema = yup.object().shape({
 const SignUpStudent = () => {
     let navigate = useNavigate()
 
-    const { register, handleSubmit,formState: { errors }, control } = useForm({
+    const { register, handleSubmit,formState: { errors }, control, setError } = useForm({
         resolver: yupResolver(schema),
     });
     const [visible, setVisible] = useState(false)
@@ -28,6 +28,13 @@ const SignUpStudent = () => {
     const onSubmit = async (data) => {
         const levelValue = data.level.value;
         data.level = levelValue;
+        console.log(data)
+        // const response = await axios.post('http://127.0.0.1:8000/users/auth/signup', data);
+        // console.log(response.data);
+        // if (response.status === 201) {
+        //     navigate('/otp')
+        //     toast.success(response.data.message)
+        // }
         axios.post('http://127.0.0.1:8000/users/auth/signup', data).then((response) => {
             if (response.status === 201) {
                 navigate('/otp')
