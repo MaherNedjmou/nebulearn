@@ -1,0 +1,49 @@
+.header{
+    height: 7vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: blueviolet;
+}
+
+
+.logo{
+    font-size: 1.5rem;
+    margin-left: 5rem;
+}
+
+.menu ul{
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    font-weight: bold;
+    font-size: 2.2ch;
+    gap: 2rem;
+}
+
+.menu-link{
+    text-decoration: none;
+}
+
+.login-signup{
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+}
+
+.btn-login{
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-signup{
+    padding: 0.5rem 1rem;
+    border-radius: 14px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-right: 5rem;
+}
