@@ -11,7 +11,7 @@ const schema = yup.object().shape({
     first_name: yup.string().required('First name is required'),
     last_name: yup.string().required('Last name is required'),
     institution: yup.string().required('Institution Name is required'),
-    email: yup.string().email().matches(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(dz|edu)\b/, 'Enter a valid email (e.g: hjS3x@example.edu)').required(),
+    email: yup.string().email().matches(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(dz|edu|com)\b/, 'Enter a valid email (e.g: hjS3x@example.edu)').required(),
     username: yup.string().required('Username is required'),
     password: yup.string().min(8, 'Password must be at least 8 characters').required(),
     confirmPassword: yup.string().oneOf([yup.ref('password'), null], 'Passwords must match'),

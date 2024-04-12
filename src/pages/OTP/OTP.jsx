@@ -19,7 +19,7 @@ const OTP = () => {
         resolver: yupResolver(schema)
     })
 
-    const onSubmit=async(data)=>{
+    const onSubmit = async (data)=>{
         const response = await axios.post('http://127.0.0.1:8000/users/multi/verify/otp', data)
         if(response.status === 200){
             localStorage.setItem('access', JSON.stringify(response.data.access_token))

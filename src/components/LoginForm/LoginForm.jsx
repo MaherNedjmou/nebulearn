@@ -11,21 +11,19 @@ const schema = yup.object().shape({
     password: yup.string().required('Wrong password'),
 })
 const LoginForm = () => {
-    let navigate=useNavigate()
+    let navigate = useNavigate()
 
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: yupResolver(schema)
     })
     const [visible, setVisible] = useState(false)
     
-    const onSubmit=async(data)=>{
-        const response = await axios.post('http://127.0.0.1:8000/users/auth/login', data)
+    const onSubmit = async (data)=>{
+        const response = await axios.post('http://127.0.0.1:8000/users/multi/login', data)
         if (response.status === 200) {
             localStorage.setItem('access', JSON.stringify(response.data.access_token))
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
-            console.log('ok')
             navigate('/')
-            //toast.success("login successful")
         }
     }
     
