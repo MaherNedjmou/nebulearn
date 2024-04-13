@@ -1,12 +1,22 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import './Header.css'
 
 const Header = () => {
+
+    const handleScroll = () => {
+        const scrolled = window.scrollY > 0;
+        document.body.classList.toggle('scrolled', scrolled); 
+    }
+    useEffect(() => {
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
     return (
         <div className='header'>
             <div className='logo'>
-                LOGO
+                <img src="src\assets\imgs\LogoGrad.png" />
             </div>
             <div className='menu'>
                 <ul>
