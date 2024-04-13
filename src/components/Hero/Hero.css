@@ -1,0 +1,7 @@
+.hero{
+    background-image: radial-gradient(125% 125% at 50% 0%, #2B2E4A 40% , #7a258d , #2B2E4A 80% );
+    height: 100vh;
+    backdrop-filter: blur(50px);
+}
+
+
