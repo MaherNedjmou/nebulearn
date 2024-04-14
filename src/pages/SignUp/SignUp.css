@@ -5,7 +5,7 @@
     align-items: center;
     justify-content: center;
     width: 100vw;
-    height: 100vh;
+    height: 120vh;
     overflow: hidden;
     z-index: 2;
     position: relative;
@@ -66,6 +66,7 @@
 .form-container{
     width: 100%;
 }
+
 .login-link{
     color: #fff;
     margin-right: 4rem;

@@ -33,13 +33,6 @@ const SignUpTeacher = () => {
             // toast.success(response.data.message)
         }
     }
-
-    const courses = [
-        { value: 'course1', label: 'Course1' },
-        { value: 'course2', label: 'Course2' },
-        { value: 'course3', label: 'Course3' },
-        { value: 'course4', label: 'Course4' },
-    ];
     
     return (
         <div className='inputs-signup'>
@@ -50,18 +43,10 @@ const SignUpTeacher = () => {
                 <input type="text" className='field' name="lastname" placeholder='Last Name' {...register('last_name')}/>
                 <p className='error'>{errors.last_name?.message}</p>
 
-                <input style={{marginBottom: '1rem'}} type='text' className='field' name="institution" placeholder='Institution' {...register('institution')}/>
+                <input type='text' className='field' name="institution" placeholder='Institution' {...register('institution')}/>
                 <p className='error'>{errors.institution?.message}</p>
 
-                <Controller name='courses' control={control} 
-                    render={({ field }) => <Select {...field} 
-                                                options={courses} 
-                                                isMulti 
-                                                closeMenuOnSelect={false} 
-                                                noOptionsMessage={() => 'No courses found'} 
-                                                placeholder='Courses (optional)'/> } />
-
-                <input style={{marginTop: '1rem'}} type="email" className='field' name="email" placeholder='Instirutional Email' {...register('email')}/>
+                <input type="email" className='field' name="email" placeholder='Instirutional Email' {...register('email')}/>
                 <p className='error'>{errors.email?.message}</p>
 
                 <input type="text" className='field' name="username" placeholder='Username' {...register('username')}/>

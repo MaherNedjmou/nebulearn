@@ -7,6 +7,7 @@ import Lottie from 'lottie-react'
 import PClottie from '../../assets/lotties/PClottie.json'
 import { motion } from 'framer-motion'
 import './SignUp.css'
+import { Link } from 'react-router-dom'
 
 
 const SignUp = () => {
@@ -32,7 +33,7 @@ const SignUp = () => {
                     >
                         {role === "student" ? <SignUpStudent /> : <SignUpTeacher />}
                     </motion.div>
-                    <p className='login-link'>Already have an account?<a href='/login'> Log in</a></p>
+                    <p className='login-link'>Already have an account?<Link to={'/login'}> Log in</Link></p>
                 </div>
             </div>
             <div className='canvas-container'>

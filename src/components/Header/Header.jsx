@@ -35,8 +35,8 @@ const Header = () => {
                 </ul>
             </div>
             <div className='login-signup'>
-                <button className='btn-login'>Log In</button>
-                <button className='btn-signup'>Sign Up</button>
+                <Link className='btn-login' to={'/login'}>Log In</Link>
+                <Link className='btn-signup' to={'/signup'}>Sign Up</Link>
             </div>
         </div>
     )

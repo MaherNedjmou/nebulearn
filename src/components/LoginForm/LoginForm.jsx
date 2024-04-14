@@ -4,7 +4,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import axios from 'axios'
 import * as yup from 'yup'
 import './LoginForm.css'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 const schema = yup.object().shape({
     username: yup.string().required('Username is required'),
@@ -49,7 +49,7 @@ const LoginForm = () => {
                 <button type='submit' className='login-btn'>Log In</button>
 
                 <div className="register-link">
-                    <p>Don't have an account? <a href="/signup">Sign Up</a></p>
+                    <p>Don't have an account? <Link to={'/signup'}>Sign Up</Link></p>
                 </div>
             </form>
         </div>

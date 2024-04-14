@@ -2,6 +2,58 @@
     background-image: radial-gradient(125% 125% at 50% 0%, #2B2E4A 40% , #7a258d , #2B2E4A 80% );
     height: 100vh;
     backdrop-filter: blur(50px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
+
+.title{
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    margin-bottom: 2rem;
+}
+
+.title h1{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 2rem;
+}
+
+.text {
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-start{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.btn-started{
+    padding: 0.5rem 1rem;
+    border-radius: 14px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    color: black;
+    background-color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.btn-started i{
+    margin-left: 0.5rem;
+}
+
+
 
 
