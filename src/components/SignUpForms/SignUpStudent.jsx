@@ -17,7 +17,7 @@ const schema = yup.object().shape({
     confirmPassword: yup.string().oneOf([yup.ref('password'), null], 'Passwords must match'),
 })
 const SignUpStudent = () => {
-    let navigate=useNavigate()
+    let navigate = useNavigate()
 
     const { register, handleSubmit,formState: { errors }, control } = useForm({
         resolver: yupResolver(schema),

@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-import Select from 'react-select'
 import { useNavigate } from 'react-router-dom'
 import './SignUpForms.css'
 import axios from 'axios'
@@ -30,7 +29,6 @@ const SignUpTeacher = () => {
         console.log(response.data);
         if (response.status === 201) {
             navigate('/otp')
-            // toast.success(response.data.message)
         }
     }
     
