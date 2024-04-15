@@ -5,7 +5,11 @@
     align-items: center;
     justify-content: center;
     width: 100vw;
+<<<<<<< HEAD
     height: 110vh;
+=======
+    height: 100vh;
+>>>>>>> 3615c81933f87c7acc2950c569b3148a92e246b6
     overflow: hidden;
     z-index: 2;
     position: relative;

@@ -1,5 +1,5 @@
 .inputs-login{
-    width: 380px;
+    width: 500px;
     background: transparent;
     color: white;
     border-radius: 14px;
@@ -22,7 +22,7 @@
 }
 
 .input-box input{
-    width: 250px;
+    width: 340px;
     height: 35px;
     background: transparent;
     border: none;
@@ -32,7 +32,8 @@
     color: #fff;
     padding: 0.2em;
     margin: 0.5rem 0;
-    padding-left: 10px;
+    padding-left: 14px;
+
 }
 
 .input-box input::placeholder{
@@ -43,7 +44,7 @@
     position: absolute;
     color: #fff;
     font-size: 1.2em;
-    left: 280px;
+    left: 380px;
 }
 .input-box .eye{
     position: absolute;
