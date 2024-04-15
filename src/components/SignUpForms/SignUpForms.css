@@ -17,6 +17,12 @@
     padding-left: 10px;
 }
 
+.inputs-signup .field{
+    padding-left: 10px;
+}
+
+
+
 input::-ms-reveal {
     display: none;
 }
