@@ -19,11 +19,11 @@ const Hero = () => {
             <div className="btn-start">
                 <Link className='btn-started' to={'/signup'}>
                     Get Started
-                    <i class='bx bx-chevrons-right'></i>    
+                    <i className='bx bx-chevrons-right'></i>    
                 </Link>
             </div>
-            <div class="blob"></div>
-            <div class="mini-blob"></div>
+            <div className="blob"></div>
+            <div className="mini-blob"></div>
         </div>
     )
 }

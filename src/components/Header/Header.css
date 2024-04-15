@@ -107,5 +107,5 @@
 }
 
 .btn-signup:hover{
-    background-color: #fada16;
+    background-image: linear-gradient(to right, #4C8BF5 , #fada16 30%, #FFC0CB ); 
 }

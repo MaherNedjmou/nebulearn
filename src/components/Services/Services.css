@@ -1,66 +1,88 @@
 .services{
-    padding: 0 3rem 0 3rem;
+    padding: 9rem 3rem 13rem 3rem;
     display: flex;
+    justify-content: center;
+    width: 100%;
     height: 90vh;
-    margin-bottom: 8rem;
-    margin-top: 9rem;
-    margin-bottom: 13rem;
+    background-color: var(--cyber-dark-blue);
 }
+
 .awesome{
     display: flex;
     flex-direction: column;
     position: relative;
+    right: 12rem;
 }
+
 .awesome :nth-child(1){
-    color: var(--black);
+    color: var(--cyber-blue);
     font-weight: bold;
     font-size: 2.5rem;
 }
+
 .awesome :nth-child(2){
-    color: var(--orange);
-    font-size: 2.5rem;
-    font-weight: bold;
-}
-.awesome :nth-child(3){
-    color: var(--gray);
+    color: var(--cyber-pink);
     font-size: 14px;
     margin-top: 1rem;
 }
+
+
 .s-button{
-    margin-top: 2rem;
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
     width: 8rem;
-    height: 2rem;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    border: 1px solid white;
+    border-radius: 14px;
     color: white;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
 }
+
 .cards{
     position: relative;
+    right: 10rem;
 }
+
 .cards>*{
     position: absolute;
 }
+
+/* .s-blur1, .s-blur2{
+    position: absolute;
+    filter: blur(30px);
+}
 .s-blur1{
+    background-color: var(--cyber-mauve);
+    width: 440px;
+    height: 14rem;
     top: 12rem;
     left: -18rem;
+    
 }
+
 .s-blur2{
     left: 14rem;
     top: 8rem;
-}
+} */
+
 @media screen and (max-width: 480px) {
     .services {
-      margin-top: 0;
-      flex-direction: column;
-      gap: 5rem;
-      height: 66rem;
-      padding: 0;
+        margin-top: 0;
+        flex-direction: column;
+        gap: 5rem;
+        height: 66rem;
+        padding: 0;
     }
-  
     .cards {
-      display: flex;
-      flex-direction: column;
-      gap: 17rem;
+        display: flex;
+        flex-direction: column;
+        gap: 17rem;
     }
     .cards > * {
-      position: static;
+        position: static;
     }
-  }
+}

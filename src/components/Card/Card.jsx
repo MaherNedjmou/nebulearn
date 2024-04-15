@@ -1,10 +1,10 @@
 import React from "react";
 import './Card.css'
 
-function Card({emoji, heading, detail}){
+function Card({cover, heading, detail}){
     return(
         <div className="card">
-            <img src={emoji} alt="" />
+            <img src={cover} />
             <span>{heading}</span>
             <span>{detail}</span>
             <button className="c-button">Learn more</button>
