@@ -41,8 +41,8 @@
     border: 1px solid #565A73;
     border-radius: 14px;
     color: #fff;
-    padding: 0.2em;
     margin: 0.5rem 0;
+    padding-left: 15px;
 }
 
 .otp-form input::placeholder{
