@@ -3,7 +3,8 @@ import Header from "../../components/Header/Header";
 import Hero from "../../components/Hero/Hero";
 import "./Home.css"
 import Services from "../../components/Services/Services";
-// import Testimonial from "../../components/Testimonials/Testimonial";
+import Testimonial from "../../components/Testimonials/Testimonial";
+import AboutUs from "../../components/AboutUs/AboutUs";
 
 function Home(){
     return(
@@ -11,7 +12,8 @@ function Home(){
             <Header/>
             <Hero/>
             <Services/>
-            {/* <Testimonial/> */}
+            <Testimonial/>
+            <AboutUs/>
         </div>
     )
 }

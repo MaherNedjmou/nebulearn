@@ -8,24 +8,31 @@ import 'swiper/css'
 function Testimonial(){
     const clients=[
         {
-            review: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facere, in eius neque id quaerat, tempore enim non blanditiis voluptas consequatur accusamus ea atque repellat voluptatum tempora illum nemo natus aspernatur.'
+            review: '" Nebulearn has completely transformed my learning experience. The gamified approach keeps me engaged and motivated to learn. "',
+            student: 'Jamal Abdulwahab',
+            institution: 'Abdelhamide Mehri'
         }, 
         {
-            review: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facere, in eius neque id quaerat, tempore enim non blanditiis voluptas consequatur accusamus ea atque repellat voluptatum tempora illum nemo natus aspernatur.'
+            review: '" I highly recommend Nebulearn to all computer science students. It\'s an excellent platform for enhancing your skills and knowledge. "',
+            student: 'Dounia Saidi',
+            institution: 'Houwari Boumediene'
         },
         {
-            review: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facere, in eius neque id quaerat, tempore enim non blanditiis voluptas consequatur accusamus ea atque repellat voluptatum tempora illum nemo natus aspernatur.'
+            review: '" Nabulearn has changed the way I approach studying. Learning computer science has never been this enjoyable! "',
+            student: 'Brahim Bouabid',
+            institution: 'Badji Mokhtar'
         },
         {
-            review: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facere, in eius neque id quaerat, tempore enim non blanditiis voluptas consequatur accusamus ea atque repellat voluptatum tempora illum nemo natus aspernatur.'
+            review: '" I feel like playing a game while learning computer science with Nabulearn! The interactive challenges are so engaging and make me really excited to learn. "',
+            student: 'Chaima Bouhlel',
+            institution: 'Ahmed Tidjani'
         }
     ]
     return(
         <div className="testimonial" id='Testimonials'>
             <div className="t-heading">
-                <span>Clients always get </span>
-                <span>Exceptional Work </span>
-                <span>from me...</span>
+                <span>What Students Say</span>
+                <span>Read testimonials from our satisfied students</span>
             </div>
 
             <Swiper 
@@ -40,9 +47,10 @@ function Testimonial(){
                 {clients.map((client, i)=>{
                     return(
                         <SwiperSlide key={i}>
-                            <div className="test">
-                                <img src={client.img} alt="" />
+                            <div className="card-test">
                                 <span>{client.review}</span>
+                                <span>{client.student}</span>
+                                <span>{client.institution}</span>
                             </div> 
                         </SwiperSlide>
                     )
