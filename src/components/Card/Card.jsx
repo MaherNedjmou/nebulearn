@@ -1,13 +1,14 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import './Card.css'
 
-function Card({cover, heading, detail}){
+function Card({heading, cover, description }){
     return(
         <div className="card">
-            <img src={cover} />
             <span>{heading}</span>
-            <span>{detail}</span>
-            <button className="c-button">Learn more</button>
+            <img src={cover} />
+            <span>{description}</span>
+            <Link className="c-button">Learn more</Link>
         </div>
     )
 }

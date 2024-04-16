@@ -1,6 +1,6 @@
 .hero{
     background-image: radial-gradient(125% 125% at 50% 0%, #2B2E4A 20% , #7a258d , #2B2E4A 80% );
-    height: 100vh;
+    height: 120vh;
     backdrop-filter: blur(50px);
     display: flex;
     flex-direction: column;
@@ -8,6 +8,7 @@
     align-items: center;
     position: relative;
     overflow: hidden;
+    padding-bottom: 5%;
 }
 
 .title{
@@ -63,7 +64,7 @@
     background-color: white;
     text-decoration: none;
     position: relative;
-    transition: padding 0.3s ease;
+    transition: padding 0.2s ease;
 }
 
 .btn-started i {
@@ -88,8 +89,8 @@
 
 .blob {
     position: absolute;
-    width: 500px;
-    height: 500px;
+    width: 400px;
+    height: 400px;
     background: linear-gradient(
         180deg,
         rgba(47, 184, 255,0.42) 31.77%,

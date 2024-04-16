@@ -1,10 +1,12 @@
 .services{
-    padding: 9rem 3rem 13rem 3rem;
+    padding: 5rem 3rem 13rem 3rem;
     display: flex;
     justify-content: center;
     width: 100%;
-    height: 90vh;
-    background-color: var(--cyber-dark-blue);
+    height: 120vh;
+    background-image: linear-gradient( var(--cyber-dark-blue) 20% , var(--cyber-purple) , var(--cyber-dark-blue) 80% );
+    overflow: hidden;
+    backdrop-filter: blur(30px);
 }
 
 .awesome{
@@ -12,16 +14,17 @@
     flex-direction: column;
     position: relative;
     right: 12rem;
+    top: 4rem;
 }
 
 .awesome :nth-child(1){
-    color: var(--cyber-blue);
+    color: white;
     font-weight: bold;
     font-size: 2.5rem;
 }
 
 .awesome :nth-child(2){
-    color: var(--cyber-pink);
+    color: var(--cyber-light-gray);
     font-size: 14px;
     margin-top: 1rem;
 }
@@ -51,23 +54,10 @@
     position: absolute;
 }
 
-/* .s-blur1, .s-blur2{
-    position: absolute;
-    filter: blur(30px);
+.s-button:hover{
+    background-image: linear-gradient(to right, #4C8BF5 0%, #FFC0CB 100%); 
+    border-color: #4C8BF5; 
 }
-.s-blur1{
-    background-color: var(--cyber-mauve);
-    width: 440px;
-    height: 14rem;
-    top: 12rem;
-    left: -18rem;
-    
-}
-
-.s-blur2{
-    left: 14rem;
-    top: 8rem;
-} */
 
 @media screen and (max-width: 480px) {
     .services {

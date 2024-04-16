@@ -17,7 +17,7 @@
     font-weight: bold;
 }
 .t-heading span:nth-of-type(2){
-    color: var(--orange);
+    color: var(--cyber-purple);
 }
 .t-blur1{
     left: 38rem;
@@ -36,9 +36,9 @@
     width: 30rem;
     padding: 2rem;
     background: rgba(255, 255, 255, 0.26);
-    box-shadow: var(--boxShadow);
+    box-shadow:0 4px 30px rgba(0, 0, 0, 0.1);
     border-radius: 20px;
-    border: 7px solid var(--blueCard);
+    border: 7px solid var(--cyber-blue);
 }
 .test>img{
     width: 6rem;
@@ -46,7 +46,7 @@
     border-radius: 100%;
 }
 .test span{
-    color: var(--gray);
+    color: var(--cyber-gray);
 }
 .testimonial .swiper{
     width: 100%;
@@ -58,7 +58,7 @@
     justify-content: center;
 }
 .testimonial .swiper-pagination-bullet-active{
-    background: var(--orange);
+    background: var(--cyber-purple);
 }
 @media screen and (max-width: 480px){
     .testimonial{

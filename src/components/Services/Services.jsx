@@ -3,6 +3,9 @@ import './Services.css'
 import { motion } from "framer-motion";
 import Card from "../Card/Card";
 import {Link} from 'react-router-dom' 
+import algoLogo from '../../assets/imgs/algoLogo.png'
+import stack from '../../assets/imgs/stack.png'
+import html from '../../assets/imgs/html.png'
 
 
 function Services(){
@@ -17,8 +20,7 @@ function Services(){
                     Ab repellat voluptatem repellendus <br /> dolorum eos 
                     minima quos inventore, repudiandae at distinctio aliquam!
                 </span>
-                <Link className="s-button">Download CV</Link>
-                <div className="s-blur1" ></div>
+                <Link className="s-button">See More</Link>
             </div>
             {/* right side */}
             <div className="cards">
@@ -29,8 +31,9 @@ function Services(){
                     transition={transition}
                 >
                     <Card 
-                        heading={'Design'}
-                        detail={"Figma, Sketch, Photoshop, Adobe"}
+                        heading={'Algorithms'}
+                        cover={algoLogo}
+                        description={"Introduction to algorithms and their importance"}
                     />
                 </motion.div>
                 <motion.div 
@@ -40,8 +43,9 @@ function Services(){
                     transition={transition}
                 >
                     <Card 
-                        heading={'Developper'}
-                        detail={"Html, Css, JavaScript, React"}
+                        heading={'Data Structures'}
+                        cover={stack}
+                        description={"Learn the different types data structures "}
                     />
                 </motion.div>
                 <motion.div 
@@ -51,11 +55,11 @@ function Services(){
                     transition={transition}
                 >
                     <Card 
-                        heading={'UI/UX'}
-                        detail={"Lorem ipsum dolor sit amet consectetur adipisicing elit"}
+                        heading={'HTML'}
+                        cover={html}
+                        description={"Start web development with HTML"}
                     />
                 </motion.div>
-                <div className="s-blur2" ></div>
             </div>
         </div>
 
