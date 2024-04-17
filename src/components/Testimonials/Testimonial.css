@@ -1,11 +1,12 @@
 .testimonial{
     display: flex;
-    height: 100vh;
+    height: 110vh;
     padding: 0 3rem 0 3rem;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     position: relative;
+    background-color: var(--cyber-dark-blue);
 }
 
 .t-heading{
@@ -15,25 +16,15 @@
 }
 
 .t-heading span:nth-of-type(1){
-    color: var(--cyber-light-gray);
+    color: white;
     font-weight: bold;
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
 }
 
 .t-heading span:nth-of-type(2){
-    color: var(--cyber-purple);
-    font-size: 1.5rem;
-}
-
-.t-blur1{
-    left: 38rem;
-    top: 16rem;
-}
-
-.t-blur2{
-    top: 9rem;
-    left: 0rem;
+    color: var(--cyber-light-gray);
+    font-size: 1.2rem;
 }
 
 .card-test{
@@ -41,13 +32,14 @@
     align-items: center;
     justify-content: space-evenly;
     flex-direction: column;
-    height: 10rem;
-    width: 30rem;
+    height: 13rem;
+    width: 37rem;
     padding: 2rem;
-    background: rgba(255, 255, 255, 0.26);
+    background: var(--background-rgb);
     box-shadow:0 4px 30px rgba(0, 0, 0, 0.1);
     border-radius: 20px;
-    border: 1px solid var(--cyber-blue);
+    border: 1px solid var(--cyber-yellow);
+    margin: 2rem 0rem 6rem 0rem;
 }
 
 .card-test>img{
@@ -57,19 +49,19 @@
 }
 
 .card-test span{
-    color: black;
+    color: white;
+}
+
+.card-test span:nth-of-type(1){
+    font-size: 1rem;
+    font-weight: bold;
 }
 
 .card-test span:nth-of-type(2){
     margin-top: 1rem;
-    font-weight: bold;
     align-self: flex-start;
 }
 
-.card-test span:nth-of-type(3){
-    color: var(--cyber-light-gray);
-    align-self: flex-start;
-}
 
 .testimonial .swiper{
     width: 100%;
@@ -80,11 +72,39 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 2rem 0rem 0rem 0rem;
+}
+
+
+.testimonial .swiper-pagination-bullet{
+    background: var(--cyber-light-gray);
 }
 
 .testimonial .swiper-pagination-bullet-active{
+    background: var(--cyber-yellow);
+}
+
+.blur1, .blur2{
+    position: absolute;
+    filter: blur(100px);
+    width: 18rem;
+    height: 10rem;
+    border-radius: 50%;
+}
+
+.blur1{
+    left: 50rem;
+    top:16rem;
     background: var(--cyber-purple);
 }
+
+.blur2{
+    top: 9rem;
+    left: 5rem;
+    background: var(--cyber-blue);
+}
+
+
 
 @media screen and (max-width: 480px){
     .testimonial{

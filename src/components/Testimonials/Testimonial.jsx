@@ -10,29 +10,27 @@ function Testimonial(){
         {
             review: '" Nebulearn has completely transformed my learning experience. The gamified approach keeps me engaged and motivated to learn. "',
             student: 'Jamal Abdulwahab',
-            institution: 'Abdelhamide Mehri'
         }, 
         {
             review: '" I highly recommend Nebulearn to all computer science students. It\'s an excellent platform for enhancing your skills and knowledge. "',
             student: 'Dounia Saidi',
-            institution: 'Houwari Boumediene'
         },
         {
             review: '" Nabulearn has changed the way I approach studying. Learning computer science has never been this enjoyable! "',
             student: 'Brahim Bouabid',
-            institution: 'Badji Mokhtar'
         },
         {
             review: '" I feel like playing a game while learning computer science with Nabulearn! The interactive challenges are so engaging and make me really excited to learn. "',
             student: 'Chaima Bouhlel',
-            institution: 'Ahmed Tidjani'
         }
     ]
     return(
         <div className="testimonial" id='Testimonials'>
             <div className="t-heading">
                 <span>What Students Say</span>
-                <span>Read testimonials from our satisfied students</span>
+                <span>Read testimonials from our satisfied students in social media</span>
+                <div className="blur1"></div>
+                <div className="blur2"></div>
             </div>
 
             <Swiper 
@@ -48,9 +46,8 @@ function Testimonial(){
                     return(
                         <SwiperSlide key={i}>
                             <div className="card-test">
-                                <span>{client.review}</span>
                                 <span>{client.student}</span>
-                                <span>{client.institution}</span>
+                                <span>{client.review}</span>
                             </div> 
                         </SwiperSlide>
                     )

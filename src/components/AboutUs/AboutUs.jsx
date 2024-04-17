@@ -38,13 +38,13 @@ const AboutUs = () => {
             <h1>About Us</h1>
             <VerticalTimeline 
                 className="vertical-timeline"
-                lineColor="#f0f0f0"
+                lineColor="var(--cyber-gray)"
             >
                 {about_data.map((data, index) => (
                     <VerticalTimelineElement
-                        className="vertical-timeline-element--work"
                         key={index}
                         icon={data.icon}
+                        contentArrowStyle={{ borderRight: '15px solid  var(--cyber-blue)' }}
                     >
                         <h3 className="vertical-timeline-element-title">{data.title}</h3>
                         <p>{data.description}</p>
