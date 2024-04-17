@@ -9,7 +9,7 @@ function Testimonial(){
     const clients=[
         {
             review: '" Nebulearn has completely transformed my learning experience. The gamified approach keeps me engaged and motivated to learn. "',
-            student: 'Jamal Abdulwahab',
+            student: 'Jamal Oucherif',
         }, 
         {
             review: '" I highly recommend Nebulearn to all computer science students. It\'s an excellent platform for enhancing your skills and knowledge. "',
@@ -22,6 +22,10 @@ function Testimonial(){
         {
             review: '" I feel like playing a game while learning computer science with Nabulearn! The interactive challenges are so engaging and make me really excited to learn. "',
             student: 'Chaima Bouhlel',
+        },
+        {
+            review: '" I love the Nebulearn platform. Best platform to learn computer science. "',        
+            student: 'Abdelrahman Laouen',
         }
     ]
     return(
@@ -35,12 +39,13 @@ function Testimonial(){
 
             <Swiper 
             modules={[Autoplay, Pagination]}
-            centeredSlides={true}
+            centeredSlides={false}
             loop={true}
-            slidesPerView={1}
+            slidesPerView={3}
             pagination={{clickable: true}} 
             autoplay={{ delay: 3000 }}
             speed={1000}
+            spaceBetween={30}
             >
                 {clients.map((client, i)=>{
                     return(

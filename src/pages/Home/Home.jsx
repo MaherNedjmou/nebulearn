@@ -5,6 +5,7 @@ import "./Home.css"
 import Services from "../../components/Services/Services";
 import Testimonial from "../../components/Testimonials/Testimonial";
 import AboutUs from "../../components/AboutUs/AboutUs";
+import WhyUs from "../../components/WhyUs/WhyUs";
 
 function Home(){
     return(
@@ -14,6 +15,7 @@ function Home(){
             <Services/>
             <Testimonial/>
             <AboutUs/>
+            <WhyUs/>
         </div>
     )
 }

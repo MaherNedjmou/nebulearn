@@ -11,6 +11,7 @@
     left: 0; 
     width: 100%; 
     z-index: 10; 
+    padding:35px 0;
 }
 
 .scrolled .header {
@@ -107,5 +108,5 @@
 }
 
 .btn-signup:hover{
-    background-image: linear-gradient(to right, #4C8BF5 , #fada16 30%, #FFC0CB ); 
+    background-image: linear-gradient( to bottom right, #4C8BF5 10%, #fada16 70%, #FFC0CB ); 
 }

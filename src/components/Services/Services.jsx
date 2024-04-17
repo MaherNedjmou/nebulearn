@@ -52,7 +52,7 @@ function Services(){
                 </motion.div>
                 <motion.div 
                     style={{ top: '19rem', left: '12rem'}}
-                    initial={{top: '19rem', left:'25rem'}}
+                    initial={{ left:'25rem'}}
                     whileInView={!hasAnimated && {left: '12rem'}}
                     transition={transition}
                     onAnimationComplete={() => setHasAnimated(true)}

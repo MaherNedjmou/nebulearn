@@ -9,27 +9,27 @@ const AboutUs = () => {
     const about_data=[
         {
             id: 1,
-            title: 'Software Engineering',
-            description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque, maxime. ',
-            icon: <Bs1Circle />
+            title: 'Passionate Team',
+            description: 'We at Nabulearn have a team that is passionate about revolutionizing computer science education',
+            icon: <Bs1Circle className='about-icon'/>
         },
         {
             id: 2,
-            title: 'Software Engineering',
-            description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque, maxime. ',
-            icon: <Bs1Circle/>
+            title: 'Gamified Platform',
+            description: 'Our platform transforms learning into a fun and engaging experience through gamification',
+            icon: <Bs1Circle className='about-icon'/>
         },
         {
             id: 3,
-            title: 'Software Engineering',
-            description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque, maxime. ',
-            icon: <Bs1Circle/>
+            title: 'Personalized Learning',
+            description: 'We provide personalized learning experiences that are tailored to your individual needs and preferences ',
+            icon: <Bs1Circle className='about-icon'/>
         },
         {
             id: 4,
-            title: 'Software Engineering',
-            description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque, maxime. ',
-            icon: <Bs1Circle/>
+            title: 'Supportive Community',
+            description: 'Join our community of learners and experience collaboration and growth in a supportive environment',
+            icon: <Bs1Circle className='about-icon'/>
         }
     ]
 

@@ -1,9 +1,9 @@
 .services{
-    padding: 2rem 3rem 13rem 3rem;
+    padding: 2rem 3rem 5rem 3rem;
     display: flex;
     justify-content: center;
     width: 100%;
-    height: 110vh;
+    height: 106vh;
     background: var(--cyber-dark-blue);
     overflow: hidden;
     backdrop-filter: blur(30px);
