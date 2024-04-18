@@ -5,6 +5,7 @@
     align-items: center;
     justify-content: center;
     background-color: #2B2E4A;
+    position: relative;
 }
 
 .circle-container{ 
@@ -12,3 +13,44 @@
     height: 80%;
 }
 
+.astro-sitting{ 
+    width: 15%;
+    position: absolute;
+    top: 0;
+    left: 25%;
+    overflow: hidden;
+	transform: translatey(0px);
+	animation: float 6s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes float {
+	0% , 100% {
+		transform: translatey(0px);
+	}
+	50% {
+		transform: translatey(-10px);
+	}
+}
+
+.astro-shadow {
+    position: absolute;
+    top: 23%; /* Adjust this value to control the distance of the shadow */
+    left: 29%;
+    width: 8%;
+    height: 20px; /* Adjust this value to control the size of the shadow */
+    background: rgba(0, 0, 0, 0.3); /* Shadow color */
+    border-radius: 50%; /* Makes it circular */
+    z-index: 0; /* Ensure the shadow is behind the image */
+    transform: translatey(0px);
+    animation: shadow-float 6s ease-in-out infinite;
+}
+
+@keyframes shadow-float {
+    0% , 100% {
+        background: rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        background: rgba(0, 0, 0, 0.1);
+    }
+}

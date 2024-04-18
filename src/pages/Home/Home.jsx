@@ -6,16 +6,18 @@ import Services from "../../components/Services/Services";
 import Testimonial from "../../components/Testimonials/Testimonial";
 import AboutUs from "../../components/AboutUs/AboutUs";
 import WhyUs from "../../components/WhyUs/WhyUs";
+import Faq from "../../components/Faq/Faq";
 
 function Home(){
     return(
         <div className="home">
             <Header/>
             <Hero/>
-            <Services/>
-            <Testimonial/>
-            <AboutUs/>
             <WhyUs/>
+            <Services/>
+            <AboutUs/>
+            <Testimonial/>
+            <Faq/>
         </div>
     )
 }

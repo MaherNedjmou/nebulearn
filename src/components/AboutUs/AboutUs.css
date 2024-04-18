@@ -1,6 +1,7 @@
 .about-us{
     height: 100%;
     background-image: linear-gradient( var(--cyber-dark-blue) 50% , var(--cyber-purple) , var(--cyber-dark-blue) 80% );
+    padding-top: 2rem;
 }
 
 .about-us h1{

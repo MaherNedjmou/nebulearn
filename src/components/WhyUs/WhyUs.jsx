@@ -1,5 +1,6 @@
 import React from 'react'
 import circle_svg from '../../assets/svg/why-svg.svg'
+import astro_sitting from '../../assets/imgs/astronaut_sitting.png'
 import './WhyUs.css'
 
 const WhyUs = () => {
@@ -7,8 +8,9 @@ const WhyUs = () => {
         <div className="why-us"> 
             <div className="circle-container">
                 <img src={circle_svg} />
+                <img className="astro-sitting" src={astro_sitting} />
+                <div className="astro-shadow"></div>
             </div>
-            
         </div>
     )
 }

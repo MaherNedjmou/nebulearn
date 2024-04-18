@@ -2,6 +2,10 @@ import React from 'react'
 import { VerticalTimeline, VerticalTimelineElement }  from 'react-vertical-timeline-component';
 import 'react-vertical-timeline-component/style.min.css';
 import { Bs1Circle } from "react-icons/bs";
+import { GiTeamIdea } from "react-icons/gi";
+import { FaAward } from "react-icons/fa";
+import { FaGraduationCap } from "react-icons/fa";
+import { PiChatsFill } from "react-icons/pi";
 import './AboutUs.css'
 
 
@@ -11,25 +15,25 @@ const AboutUs = () => {
             id: 1,
             title: 'Passionate Team',
             description: 'We at Nabulearn have a team that is passionate about revolutionizing computer science education',
-            icon: <Bs1Circle className='about-icon'/>
+            icon: <GiTeamIdea className='about-icon'/>
         },
         {
             id: 2,
             title: 'Gamified Platform',
             description: 'Our platform transforms learning into a fun and engaging experience through gamification',
-            icon: <Bs1Circle className='about-icon'/>
+            icon: <FaAward className='about-icon'/>
         },
         {
             id: 3,
             title: 'Personalized Learning',
             description: 'We provide personalized learning experiences that are tailored to your individual needs and preferences ',
-            icon: <Bs1Circle className='about-icon'/>
+            icon: <FaGraduationCap className='about-icon'/>
         },
         {
             id: 4,
             title: 'Supportive Community',
             description: 'Join our community of learners and experience collaboration and growth in a supportive environment',
-            icon: <Bs1Circle className='about-icon'/>
+            icon: <PiChatsFill className='about-icon'/>
         }
     ]
 

@@ -58,9 +58,9 @@ function Services(){
                     onAnimationComplete={() => setHasAnimated(true)}
                 >
                     <Card 
-                        heading={'HTML'}
+                        heading={'HTML5'}
                         cover={html}
-                        description={"Start web development with HTML"}
+                        description={"Start web development with HTML5"}
                     />
                 </motion.div>
             </div>
