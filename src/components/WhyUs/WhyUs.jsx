@@ -1,14 +1,14 @@
 import React from 'react'
+import circle_svg from '../../assets/svg/why-svg.svg'
+import './WhyUs.css'
 
 const WhyUs = () => {
     return (
-        <div className="circle-container">
-            <div className="big-circle"></div>
-            <div className="medium-circle"></div>
-            <div className="small-circle1"></div>
-            <div className="small-circle2"></div>
-            <div className="small-circle3"></div>
-            <div className="small-circle4"></div>
+        <div className="why-us"> 
+            <div className="circle-container">
+                <img src={circle_svg} />
+            </div>
+            
         </div>
     )
 }
