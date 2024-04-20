@@ -1,4 +1,6 @@
 :root{
+    --black: #000;
+    --white: #fff;
     --cyber-yellow: #fada16;
     --cyber-blue: #4C8BF5;
     --cyber-pink: #FFC0CB;
@@ -7,7 +9,9 @@
     --cyber-light-gray: #B9B9B9;
     --cyber-gray: #565A73;
     --cyber-dark-blue: #2B2E4A;
-    --background-rgb:rgba(255, 255, 255, 0.1)
+    --background-rgb:rgba(255, 255, 255, 0.1);
+    --shadow: rgba(0, 0, 0, 0.1);
+    --px: 4px;
 }
 
 

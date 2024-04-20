@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
 .footer{
     position: relative;
     z-index: 1;
@@ -5,13 +7,10 @@
 }
 
 .banner{
-    background-image: url( '../../assets/imgs/galaxy.jpg' );
+    background: url( '../../assets/imgs/galaxy.jpg' ) no-repeat center center fixed;
     height: 60vh;
-    background-size: cover;
-    background-position: center;
     overflow: hidden;
 }
-
 
 .astro{
     position: absolute;
@@ -20,3 +19,84 @@
     width: 12%;
     transform: rotate(8deg);
 }
+
+.bubble {
+    display: none; 
+}
+
+.bubble.visible {
+    display: block;
+    position: absolute;
+    top: 15%;
+    left: 85%; 
+    transform: translateY(-50%);
+    display: inline-block;
+    text-align: center;
+    font-family: 'Press Start 2P';
+    font-size: 10px;
+    line-height: 1.3em;
+    background-color: var(--white);
+    color: var(--black);
+    padding: calc(3 * var(--px));
+    box-shadow: 
+        0 calc(-1 * var(--px)) var(--white), 
+        0 calc(-2 * var(--px)) var(--black), 
+        var(--px) 0 var(--white), 
+        var(--px) calc(-1 * var(--px)) var(--black), 
+        calc(2 * var(--px)) 0 var(--black), 
+        0 var(--px) var(--white), 
+        0 calc(2 * var(--px)) var(--black), 
+        calc(-1 * var(--px)) 0 var(--white), 
+        calc(-1 * var(--px)) var(--px) var(--black), 
+        calc(-2 * var(--px)) 0 var(--black), 
+        calc(-1 * var(--px)) calc(-1 * var(--px)) var(--black), 
+        var(--px) var(--px) var(--black);
+    box-sizing: border-box;
+    width: 150px;
+    animation: bubbleAnimation 5s ease infinite;
+    opacity: 0;
+}
+
+.bubble::after {
+    content: '';
+    display: block;
+    position: absolute;
+    box-sizing: border-box;
+}
+
+.bubble.left::after {
+    height: var(--px);
+    width: var(--px);
+    top: calc(5 * var(--px));
+    left: calc(-2 * var(--px));
+    background: var(--white);
+    box-shadow: 
+        calc(-1 * var(--px)) calc(-1 * var(--px)) var(--white), 
+        calc(-1 * var(--px)) 0 var(--white), 
+        calc(-2 * var(--px)) 0 var(--white), 
+        0 calc(-2 * var(--px)) var(--white), 
+        calc(-1 * var(--px)) calc(1 * var(--px)) var(--black), 
+        calc(-2 * var(--px)) calc(1 * var(--px)) var(--black), 
+        calc(-3 * var(--px)) calc(1 * var(--px)) var(--black), 
+        calc(-4 * var(--px)) calc(1 * var(--px)) var(--black), 
+        calc(-3 * var(--px)) 0 var(--black), 
+        calc(-2 * var(--px)) calc(-1 * var(--px)) var(--black), 
+        calc(-1 * var(--px)) calc(-2 * var(--px)) var(--black), 
+        0 calc(-1 * var(--px)) var(--white);
+}
+
+@keyframes bubbleAnimation {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+

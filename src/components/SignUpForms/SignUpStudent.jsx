@@ -18,19 +18,26 @@ const schema = yup.object().shape({
 })
 const SignUpStudent = () => {
     let navigate = useNavigate()
-
+    const [submitting, setSubmitting] = useState(false)
     const { register, handleSubmit,formState: { errors }, control } = useForm({
         resolver: yupResolver(schema),
     });
     const [visible, setVisible] = useState(false)
 
     const onSubmit = async (data) => {
+        setSubmitting(true)
         const levelValue = data.level.value;
         data.level = levelValue;
-        const response = await axios.post('http://127.0.0.1:8000/users/multi/signup/student', data);
-        console.log(response.data);
-        if (response.status === 201) {
-            navigate('/otp')
+        try{
+            const response = await axios.post('http://127.0.0.1:8000/users/multi/signup/student', data);
+            console.log(response.data);
+            if (response.status === 201) {
+                navigate('/otp')
+            }
+        }finally{
+            setTimeout(() => {
+                setSubmitting(false); 
+            }, 2000);
         }
     };
 
@@ -87,7 +94,8 @@ const SignUpStudent = () => {
             </div>
             <p className='error'>{errors.confirmPassword?.message}</p>
 
-            <input className='signup-btn' type="submit" value="Sign Up"/>
+            <input className='signup-btn' type="submit" value={submitting ? "submitting ..." : "Sign Up"} 
+                disabled={submitting} style={{ cursor: submitting ? 'not-allowed' : 'pointer' }}/>
         </form>
     </div>
     )

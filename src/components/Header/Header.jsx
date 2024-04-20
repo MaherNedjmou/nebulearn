@@ -16,7 +16,7 @@ const Header = () => {
     return (
         <div className='header'>
             <Link >
-                <div className='logo'>
+                <div className='logo-head'>
                     <img src="src\assets\imgs\LogoGrad.png" />
                 </div>
             </Link>

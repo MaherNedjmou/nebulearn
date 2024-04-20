@@ -1,7 +1,25 @@
 .about-us{
     height: 100%;
-    background-image: linear-gradient( var(--cyber-dark-blue) 50% , var(--cyber-purple) , var(--cyber-dark-blue) 80% );
+    background: url( '../../assets/imgs/galaxy.jpg' ) no-repeat center center fixed;
     padding-top: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-left{
+    width: 100%;
+    position: absolute;
+    top: 42%;
+    left: -40%;
+    transform: rotate(90deg);
+}
+
+.banner-right{
+    width: 100%;
+    position: absolute;
+    top: 42%;
+    right: -40%;
+    transform: rotate(90deg);
 }
 
 .about-us h1{

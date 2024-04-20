@@ -19,7 +19,7 @@
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-.logo{
+.logo-head{
     margin-left: 5%;
     display: flex;
     flex-direction: row;
@@ -27,7 +27,7 @@
     justify-content: center;
 }
 
-.logo img{
+.logo-head img{
     width: 18rem;
     height: auto;
     margin-left: 2rem;

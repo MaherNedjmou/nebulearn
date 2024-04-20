@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import './SignUpForms.css'
 import axios from 'axios'
 
+
 const schema = yup.object().shape({
     first_name: yup.string().required('First name is required'),
     last_name: yup.string().required('Last name is required'),
@@ -18,17 +19,24 @@ const schema = yup.object().shape({
 
 const SignUpTeacher = () => {
     let navigate = useNavigate()
-
+    const [submitting, setSubmitting] = useState(false)
     const { register, handleSubmit, formState: { errors }, control } = useForm({
         resolver: yupResolver(schema),
     })
     const [visible, setVisible] = useState(false)
 
     const onSubmit = async (data) => {
-        const response = await axios.post('http://127.0.0.1:8000/users/multi/signup/teacher', data);
-        console.log(response.data);
-        if (response.status === 201) {
-            navigate('/otp')
+        setSubmitting(true)
+        try{
+            const response = await axios.post('http://127.0.0.1:8000/users/multi/signup/teacher', data);
+            console.log(response.data);
+            if (response.status === 201) {
+                navigate('/otp')
+            }
+        }finally{
+            setTimeout(() => {
+                setSubmitting(false); 
+            }, 2000);
         }
     }
     
@@ -67,7 +75,8 @@ const SignUpTeacher = () => {
                 </div>
                 <p className='error'>{errors.confirmPassword?.message}</p>
                 
-                <input className='signup-btn' type="submit" value="Sign Up"/>
+                <input className='signup-btn' type="submit" value={submitting ? "submitting ..." : "Sign Up"} 
+                    disabled={submitting} style={{ cursor: submitting ? 'not-allowed' : 'pointer' }}/>
             </form>
         </div>
     )
