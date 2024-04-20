@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import './Header.css'
+import AuthComponent from '../AuthComponent/AuthComponent '
 
 const Header = () => {
 
@@ -36,10 +37,7 @@ const Header = () => {
                     </li>
                 </ul>
             </div>
-            <div className='login-signup'>
-                <Link className='btn-login' to={'/login'}>Log In</Link>
-                <Link className='btn-signup' to={'/signup'}>Sign Up</Link>
-            </div>
+            <AuthComponent/>
         </div>
     )
 }
