@@ -1,0 +1,37 @@
+.login-signup{
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    /* margin-right: 5%; */
+}
+
+.btn-login, .btn-logout{
+    padding: 0.5rem 1rem;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    border: 1px solid white;
+    border-radius: 14px;
+    color: white;
+    text-decoration: none;
+}
+
+.btn-login:hover, .btn-logout:hover{
+    border: 1px solid #fada16;
+    color: #fada16;
+}
+
+.btn-signup{
+    padding: 0.5rem 1rem;
+    border-radius: 14px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    color: black;
+    background-color: white;
+    text-decoration: none;
+}
+
+.btn-signup:hover{
+    background-image: linear-gradient( to bottom right, #4C8BF5 10%, #fada16 70%, #FFC0CB ); 
+}
