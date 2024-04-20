@@ -27,7 +27,7 @@ const SignUpStudent = () => {
     const onSubmit = async (data) => {
         const levelValue = data.level.value;
         data.level = levelValue;
-        const response = await axios.post('http://127.0.0.1:8000/users/multi/signup/student', data);
+        const response = await axios.post('http://127.0.0.1:8000/users/multi/register/student', data);
         console.log(response.data);
         if (response.status === 201) {
             navigate('/otp')

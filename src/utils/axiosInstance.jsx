@@ -2,6 +2,7 @@ import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import dayjs from "dayjs";
 
+
 const token = localStorage.getItem('access')? JSON.parse(localStorage.getItem('access')) : ""
 const refresh_token = localStorage.getItem('refresh')? JSON.parse(localStorage.getItem('refresh')) : ""
 const baseURL="http://127.0.0.1:8000/users/multi/"
@@ -17,15 +18,27 @@ axiosInstance.interceptors.request.use(async req => {
         req.headers.Authorization=`Bearer ${token}`
         const user = jwtDecode(token)
         const isExpired=dayjs.unix(user.exp).diff(dayjs()) < 1
-        // console.log(isExpired)
-        if (isExpired){
+        if (!isExpired){
             return req
         }
         else{
-            
+            const response = await axios.post(`${baseURL} token/refresh`, {'refresh':refresh_token})
+            console.log(response.data)
+            if (res.status === 200){
+                localStorage.setItem('access', JSON.stringify(response.data.access))
+                req.headers.Authorization=`Bearer ${response.data.access}`
+                return req
+            }
+            else{
+                const res=await axios.post(`${baseURL} logout`, {'refresh_token':refresh})
+                if(res.status === 200){
+                  localStorage.removeItem('access')
+                  localStorage.removeItem('refresh')
+                  localStorage.removeItem('user')
+                }
+            }
         }    
-
-        return req
     }
 })
+
 export default axiosInstance

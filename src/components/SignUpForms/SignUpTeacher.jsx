@@ -25,7 +25,7 @@ const SignUpTeacher = () => {
     const [visible, setVisible] = useState(false)
 
     const onSubmit = async (data) => {
-        const response = await axios.post('http://127.0.0.1:8000/users/multi/signup/teacher', data);
+        const response = await axios.post('http://127.0.0.1:8000/users/multi/register/teacher', data);
         console.log(response.data);
         if (response.status === 201) {
             navigate('/otp')
