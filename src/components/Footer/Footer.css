@@ -1,0 +1,22 @@
+.footer{
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.banner{
+    background-image: url( '../../assets/imgs/galaxy.jpg' );
+    height: 60vh;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+
+.astro{
+    position: absolute;
+    top: 12%;
+    left: 72%;
+    width: 12%;
+    transform: rotate(8deg);
+}

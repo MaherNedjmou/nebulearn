@@ -35,6 +35,10 @@ const SignUp = () => {
                     </motion.div>
                     <p className='login-link'>Already have an account?<Link to={'/login'}> Log in</Link></p>
                 </div>
+                <Link className='take-me-home' to={'/'} >
+                    <i className='bx bxs-home'></i>
+                    <span className="tooltip">Home</span>
+                </Link>
             </div>
             <div className='canvas-container'>
                 <Canvas>

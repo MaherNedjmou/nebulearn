@@ -4,7 +4,7 @@ import './Hero.css'
 
 const Hero = () => {
     return (
-        <div className="hero">
+        <div className="hero" id='Hero'>
             <div className="title">
                 <h1>
                     <span>Empower Your Computer </span>

@@ -52,6 +52,10 @@ const LoginForm = () => {
                     <p>Don't have an account? <Link to={'/signup'}>Sign Up</Link></p>
                 </div>
             </form>
+            <Link className='take-me-home' to={'/'} >
+                <i className='bx bxs-home'></i>
+                <span className="tooltip">Home</span>
+            </Link>
         </div>
     )
 }

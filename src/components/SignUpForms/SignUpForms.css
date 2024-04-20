@@ -17,11 +17,21 @@
     padding-left: 10px;
 }
 
+.css-13cymwt-control{
+    width: 360px;
+}
+
+.inputs-signup form{
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
 .inputs-signup .field{
     padding-left: 10px;
 }
-
-
 
 input::-ms-reveal {
     display: none;

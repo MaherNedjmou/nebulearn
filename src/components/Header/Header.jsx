@@ -15,9 +15,11 @@ const Header = () => {
 
     return (
         <div className='header'>
-            <div className='logo'>
-                <img src="src\assets\imgs\LogoGrad.png" />
-            </div>
+            <Link >
+                <div className='logo'>
+                    <img src="src\assets\imgs\LogoGrad.png" />
+                </div>
+            </Link>
             <div className='menu'>
                 <ul>
                     <li>

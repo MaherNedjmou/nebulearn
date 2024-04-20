@@ -50,7 +50,7 @@ const Faq = () => {
             <Collapse 
             className='accordion'
             items={items(panelStyle)}
-            expandIconPosition={'right'}
+            expandIconPosition={'end'}
             bordered={false}
             />
         </div>

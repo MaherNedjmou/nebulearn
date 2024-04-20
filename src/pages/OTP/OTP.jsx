@@ -1,32 +1,59 @@
-import React from 'react'
-import { useForm } from 'react-hook-form'
-import { yupResolver } from '@hookform/resolvers/yup'
-import * as yup from 'yup'
-import './OTP.css'
-import { Canvas } from '@react-three/fiber'
-import { Stars } from '@react-three/drei'
-import { useNavigate } from 'react-router-dom'
-import axios from 'axios'
+import React, { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as yup from 'yup';
+import './OTP.css';
+import { Canvas } from '@react-three/fiber';
+import { Stars } from '@react-three/drei';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 const schema = yup.object().shape({
     otp: yup.string().required('OTP is required').matches(/^\d{6}$/, 'OTP must be 6 numbers')
-})
+});
 
 const OTP = () => {
-    let navigate = useNavigate()
+    let navigate = useNavigate();
+    const [timer, setTimer] = useState(() => {
+        const storedTimer = parseInt(sessionStorage.getItem('otpTimer'));
+        return isNaN(storedTimer) ? 60 : storedTimer;
+    });
+    const [isTimerExpired, setIsTimerExpired] = useState(false);
+
+    useEffect(() => {
+        const countdown = setInterval(() => {
+            if (timer > 0) {
+                setTimer(timer - 1);
+                sessionStorage.setItem('otpTimer', timer - 1);
+            } else {
+                setIsTimerExpired(true);
+                clearInterval(countdown);
+            }
+        }, 1000);
+
+        return () => clearInterval(countdown);
+    }, [timer]);
 
     const { handleSubmit, register, formState: { errors } } = useForm({
         resolver: yupResolver(schema)
-    })
+    });
 
-    const onSubmit = async (data)=>{
-        const response = await axios.post('http://127.0.0.1:8000/users/multi/verify/otp', data)
-        if(response.status === 200){
-            localStorage.setItem('access', JSON.stringify(response.data.access_token))
-            localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
-            navigate('/')
+    const onSubmit = async (data) => {
+        const response = await axios.post('http://127.0.0.1:8000/users/multi/verify/otp', data);
+        if (response.status === 200) {
+            localStorage.setItem('access', JSON.stringify(response.data.access_token));
+            localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token));
+            navigate('/');
         }
-    }
+    };
+
+    const handleResendOTP = () => {
+        // Add logic to resend OTP here ====> NAOUFEL
+        
+        setTimer(60);
+        sessionStorage.setItem('otpTimer', 60);
+        setIsTimerExpired(false);
+    };
 
     return (
         <div className='otp-container'>
@@ -40,9 +67,17 @@ const OTP = () => {
                     placeholder="Enter OTP"
                     autoComplete='off'
                     {...register('otp')}
+                    disabled={isTimerExpired}
+                    className={isTimerExpired ? 'expired' : ''}
                 />
                 {errors.otp && <p className="error">{errors.otp.message}</p>}
-                <button type='submit'>Submit</button>
+                <div className='timer'>
+                    Time remaining: {timer} seconds
+                </div>
+                <button className='otp-btn' type='submit' disabled={isTimerExpired}>Submit</button>
+                {isTimerExpired && <div className="resend-otp-link">
+                    <p>Didn't receive a code? <span onClick={handleResendOTP} className="resend-link">Resend OTP</span></p>
+                </div>}
             </form>
             <div className='canvas-container'>
                 <Canvas>
@@ -50,7 +85,7 @@ const OTP = () => {
                 </Canvas>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default OTP
+export default OTP;

@@ -16,7 +16,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 300px;
+    gap: 0.7rem;
+    width: 400px;
     background: transparent;
     color: white;
     border-radius: 14px;
@@ -49,7 +50,7 @@
     color: #fff;
 }
 
-.otp-form button{
+.otp-form .otp-btn{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -65,10 +66,34 @@
     margin-bottom: 0;
 }
 
-.otp-form button:hover{
+.otp-form .otp-btn:hover{
     background-color: #8771a6;
 }
 
 .otp-form .error{
     color: red;
+}
+
+.timer{
+    color: white;
+    font-size: 0.9em;
+}
+
+.expired {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.resend-otp-link {
+    font-size: 14px;
+}
+
+.resend-link {
+    color: var(--cyber-light-gray);
+    cursor: pointer;
+}
+
+.resend-link:hover {
+    color: var(--cyber-yellow);
+    text-decoration: underline;
 }
