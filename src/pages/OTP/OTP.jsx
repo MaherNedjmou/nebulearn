@@ -16,7 +16,7 @@ const OTP = () => {
     let navigate = useNavigate();
     const [timer, setTimer] = useState(() => {
         const storedTimer = parseInt(sessionStorage.getItem('otpTimer'));
-        return isNaN(storedTimer) ? 60 : storedTimer;
+        return isNaN(storedTimer) ? 120 : storedTimer;
     });
     const [isTimerExpired, setIsTimerExpired] = useState(false);
 
@@ -43,8 +43,8 @@ const OTP = () => {
         if (response.status === 200) {
             localStorage.setItem('access', JSON.stringify(response.data.access_token));
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token));
-            navigate('/');
         }
+        navigate('/');
     };
 
     const handleResendOTP = () => {

@@ -3,6 +3,7 @@ import { BarChartOutlined, ReadOutlined, BookOutlined, TrophyOutlined, PieChartF
 import { Link } from 'react-router-dom';
 import { FaUserFriends } from "react-icons/fa";
 import { MdOutlineSpeed } from "react-icons/md";
+import { GiNotebook } from "react-icons/gi";
 import { useState } from 'react';
 import './Sidebar.css';
 
@@ -10,7 +11,7 @@ const { Sider } = Layout;
 
 function Sidebar() {
     const [collapsed, setCollapsed] = useState(false);
-    const [userRole] = useState('student'); // HERE WE RETRIEVE THE USER ROLE
+    const [userRole] = useState('specialist'); // HERE WE RETRIEVE THE USER ROLE
 
     const toggleCollapsed = () => {
         setCollapsed(!collapsed);
@@ -21,43 +22,49 @@ function Sidebar() {
             key: '1',
             icon: <ReadOutlined />,
             label: 'Courses',
-            // link: '/courses',
+            link: '/dashboard/courses',
         },
         {
             key: '2',
             icon: <BarChartOutlined />,
-            label: 'Progression',
-            // link: '/progression',
+            label: 'Progress',
+            link: '/dashboard/progress',
         },
         {
             key: '3',
             icon: <TrophyOutlined />,
             label: 'Leaderboard',
-            // link: '/leaderboard',
+            link: '/dashboard/leaderboard',
         },
         {
             key: '4',
             icon: <BookOutlined />,
             label: 'My Courses',
-            // link: '/my-courses',
+            link: '/dashboard/my-courses',
         },
         {
             key: '5',
             icon: <PieChartFilled />,
             label: 'Statistics',
-            // link: '/statistics',
+            link: '/dashboard/statistics',
         },
         {
             key: '6',
             icon: <FaUserFriends />,
             label: 'Users',
-            // link: '/users',
+            link: '/dashboard/users',
         },
         {
             key: '7',
             icon: <MdOutlineSpeed />,
             label: 'System\'s performance',
-            // link: '/performance',
+            link: '/dashboard/performance',
+        },
+        {
+            key: '8',
+            icon: <GiNotebook />,
+            label: 'Courses management',
+            link: '/dashboard/course-management',
         },
     ];
 
@@ -70,7 +77,7 @@ function Sidebar() {
             case 'admin':
                 return [menuItems[5], menuItems[6]]; 
             default:
-                return []; 
+                return [menuItems[7]]; 
         }
     };
 
@@ -79,7 +86,7 @@ function Sidebar() {
     return (
         <Layout className='fixed-bar'>
             <Sider collapsed={collapsed} collapsible onCollapse={toggleCollapsed} className='sidebar'>
-                <Menu theme="dark" mode="inline" defaultSelectedKeys={['1']} className='menu-bar'>
+                <Menu theme="dark" mode="inline" className='menu-bar'>
                     {filteredMenuItems.map(item => (
                         <Menu.Item key={item.key} icon={item.icon}>
                             <Link to={item.link}>{item.label}</Link>
