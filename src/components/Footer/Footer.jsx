@@ -14,7 +14,7 @@ const Footer = () => {
     const [visibleBubble, setVisibleBubble] = useState(0);
     useEffect(() => {
         const intervalId = setInterval(() => {
-            setVisibleBubble(prevVisibleBubble => (prevVisibleBubble + 1) % 5);
+            setVisibleBubble(prevVisibleBubble => (prevVisibleBubble + 1) % 6);
         }, 5000);
         return () => clearInterval(intervalId);
     }, []);
@@ -29,8 +29,9 @@ const Footer = () => {
                 <Bubble message={"For Nebulearn and beyond"} isVisible={visibleBubble === 0} />
                 <Bubble message={"Let the lines of code take you higher"} isVisible={visibleBubble === 1} />
                 <Bubble message={"Hah! Another one BYTEs the dust"} isVisible={visibleBubble === 2} />
-                <Bubble message={"What are you waiting for? JOIN"} isVisible={visibleBubble === 3} /> 
-                <Bubble message={"Nebulearn is my name, coding is my game"} isVisible={visibleBubble === 4} />
+                <Bubble message={"It's time to level up!"} isVisible={visibleBubble === 3} /> 
+                <Bubble message={"Nebula of knowledge, swirling in your college!"} isVisible={visibleBubble === 4} />
+                <Bubble message={"Space rocks in sight, debug with all your might!"} isVisible={visibleBubble === 5} />
             </div>
         </div>
     )
