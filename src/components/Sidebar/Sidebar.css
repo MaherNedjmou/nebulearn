@@ -28,7 +28,7 @@
 
 
 .menu-bar{
-    height: 94vh;
+    height: 92vh;
     display: flex;
     flex-direction: column;
     gap: 15px;
