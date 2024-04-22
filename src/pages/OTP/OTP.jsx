@@ -14,9 +14,10 @@ const schema = yup.object().shape({
 
 const OTP = () => {
     let navigate = useNavigate();
+
     const [timer, setTimer] = useState(() => {
         const storedTimer = parseInt(sessionStorage.getItem('otpTimer'));
-        return isNaN(storedTimer) ? 120 : storedTimer;
+        return isNaN(storedTimer) ? 100 : storedTimer;
     });
     const [isTimerExpired, setIsTimerExpired] = useState(false);
 
@@ -47,13 +48,13 @@ const OTP = () => {
             localStorage.setItem('user', JSON.stringify(user));
             localStorage.setItem('access', JSON.stringify(response.data.access_token));
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token));
+            navigate('/');
         }
-        navigate('/');
     };
 
-    const handleResendOTP = () => {
-        // Add logic to resend OTP here ====> NAOUFEL
-        
+    const handleResendOTP = async () => {
+        const user_id=JSON.parse(localStorage.getItem('user_id'));
+        await axios.delete(`http://127.0.0.1:8000/users/multi/resend/otp/${user_id}`);
         setTimer(60);
         sessionStorage.setItem('otpTimer', 60);
         setIsTimerExpired(false);
@@ -64,7 +65,7 @@ const OTP = () => {
             <form className='otp-form' onSubmit={handleSubmit(onSubmit)}>
                 <p className='otp-text'>
                     <i className='bx bxs-hand-right'></i>
-                    Check your email for the OTP code..
+                    Check your email for the OTP code...
                 </p>
                 <input
                     type="text"

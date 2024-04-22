@@ -5,7 +5,7 @@ import './WhyUs.css'
 
 const WhyUs = () => {
     return (
-        <div className="why-us"> 
+        <div className="why-us" id="Why-Us"> 
             <div className="circle-container">
                 <img src={circle_svg} />
                 <img className="astro-sitting" src={astro_sitting} />
