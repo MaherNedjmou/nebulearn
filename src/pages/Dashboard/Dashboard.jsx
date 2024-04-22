@@ -6,13 +6,13 @@ import Courses from '../Courses/Courses'
 
 const Dashboard = () => {
     return (
-        <div>
+        <>
             <Sidebar/>
             <Routes>
                 <Route path="/course-management" element={<CourseManagement />} />
                 <Route path="/courses" element={<Courses />} />
             </Routes>
-        </div>
+        </>
     )
 }
 

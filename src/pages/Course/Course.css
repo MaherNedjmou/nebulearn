@@ -1,0 +1,11 @@
+.course-page{
+    background-image: radial-gradient(125% 125% at 50% 0%, #2B2E4A 50% , #7a258d );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 2;
+    position: relative;
+}

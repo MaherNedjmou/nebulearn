@@ -1,10 +1,52 @@
 import React from 'react'
 import './Courses.css'
+import CourseCard from '../../components/CourseCard/CourseCard'
 
 const Courses = () => {
+    const courses = [
+        {
+            id: 1,
+            title: 'Course 1',
+            cover: 'https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+            description: 'This is the first course',
+            enrolled: true
+        },
+        {
+            id: 2,
+            title: 'Course 2',
+            cover: 'https://images.pexels.com/photos/1624484/pexels-photo-1624484.jpeg?',
+            description: 'This is the second course',
+            enrolled: false
+        },
+        {
+            id: 3,
+            title: 'Course 3',
+            description: 'This is the third course',
+        },
+        {
+            id: 4,
+            title: 'Course 4',
+            description: 'This is the fourth course',
+        },
+        {
+            id: 5,
+            title: 'Course 5',
+            description: 'This is the fifth course',
+        },
+        {
+            id: 6,
+            title: 'Course 6',
+            description: 'This is the sixth course',
+        }
+    ]
     return (
         <div className='courses'>
             <h1>Courses</h1>
+            <div className='card-container'>
+                {courses.map((course) => (
+                    <CourseCard key={course.id} id={course.id} courses={courses}/>
+                ))}
+            </div>
         </div>
     )
 }

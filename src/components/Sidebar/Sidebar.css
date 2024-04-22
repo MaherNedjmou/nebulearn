@@ -1,6 +1,7 @@
 .fixed-bar{
-    position: absolute;
+    position: fixed;
     z-index: 5;
+    height: 100%;
 }
 
 .sidebar{
@@ -28,7 +29,7 @@
 
 
 .menu-bar{
-    height: 92vh;
+    height: 100%;
     display: flex;
     flex-direction: column;
     gap: 15px;
