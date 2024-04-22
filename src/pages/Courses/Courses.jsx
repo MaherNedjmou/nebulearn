@@ -44,7 +44,7 @@ const Courses = () => {
             <h1>Courses</h1>
             <div className='card-container'>
                 {courses.map((course) => (
-                    <CourseCard key={course.id} id={course.id} courses={courses}/>
+                    <CourseCard key={course.id} id={course.id} title={course.title} description={course.description} cover={course.cover} enrolled={course.enrolled}/>
                 ))}
             </div>
         </div>
