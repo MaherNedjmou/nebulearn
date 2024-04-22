@@ -54,6 +54,7 @@
     text-decoration: none;
     color: white;
     position: relative;
+    cursor: pointer;
 }
 
 .menu-link::after{

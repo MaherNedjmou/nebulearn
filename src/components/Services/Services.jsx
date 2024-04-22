@@ -13,7 +13,7 @@ function Services(){
     const [hasAnimated, setHasAnimated] = useState(false);
     
     return(
-        <div className="services" id="Services">
+        <div className="services" id="Courses">
             {/* left side */}
             <div className="awesome">
                 <span >Discover a World Of Knowledge</span>
