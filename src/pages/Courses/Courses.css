@@ -1,0 +1,7 @@
+.courses{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 3rem 0 3rem 2rem;
+}

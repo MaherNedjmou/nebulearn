@@ -11,7 +11,7 @@ const { Sider } = Layout;
 
 function Sidebar() {
     const [collapsed, setCollapsed] = useState(false);
-    const [userRole] = useState('specialist'); // HERE WE RETRIEVE THE USER ROLE
+    const [userRole] = useState('student'); // HERE WE RETRIEVE THE USER ROLE
 
     const toggleCollapsed = () => {
         setCollapsed(!collapsed);
@@ -57,13 +57,13 @@ function Sidebar() {
         {
             key: '7',
             icon: <MdOutlineSpeed />,
-            label: 'System\'s performance',
+            label: 'System performance',
             link: '/dashboard/performance',
         },
         {
             key: '8',
             icon: <GiNotebook />,
-            label: 'Courses management',
+            label: 'Course management',
             link: '/dashboard/course-management',
         },
     ];
