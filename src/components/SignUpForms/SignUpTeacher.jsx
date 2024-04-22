@@ -31,6 +31,7 @@ const SignUpTeacher = () => {
             const response = await axios.post('http://127.0.0.1:8000/users/multi/register/teacher', data);
             console.log(response.data);
             if (response.status === 201) {
+                localStorage.setItem('user_id', response.data.data.id),
                 navigate('/otp')
             }
         }finally{
