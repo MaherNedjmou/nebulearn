@@ -17,15 +17,18 @@ const CourseCard = ({ title, cover, description, enrolled, id }) => {
     };
 
     return (
-        <Tilt glareEnable={true} tiltMaxAngleX={20} tiltMaxAngleY={20} perspective={1000} glareColor={"var(--cyber-mauve)"} glareMaxOpacity={0.3} glareBorderRadius="20px">
-        <div className="course-card"> 
-            <span onClick={handleClick}>{title}</span>
-            <img src={cover}/>
-            <span>{description}</span>
-            <Link className="c-button" {...{onClick: handleClickLink}}> 
-                {enrolled ? 'Continue' : 'Enroll '} {!enrolled && <MdOutlineKeyboardDoubleArrowRight />}
-            </Link>
-        </div>
+        <Tilt glareEnable={true} tiltMaxAngleX={20} 
+            tiltMaxAngleY={20} perspective={1000} 
+            glareColor={"var(--cyber-mauve)"} glareMaxOpacity={0.3} 
+            glareBorderRadius="20px" tiltReverse={true}>
+            <div className="course-card"> 
+                <span onClick={handleClick}>{title}</span>
+                <img src={cover}/>
+                <span>{description}</span>
+                <Link className="c-button" {...{onClick: handleClickLink}}> 
+                    {enrolled ? 'Continue' : 'Enroll '} {!enrolled && <MdOutlineKeyboardDoubleArrowRight />}
+                </Link>
+            </div>
         </Tilt>
     );
 };
