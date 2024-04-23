@@ -55,8 +55,8 @@ const OTP = () => {
     const handleResendOTP = async () => {
         const user_id=JSON.parse(localStorage.getItem('user_id'));
         await axios.delete(`http://127.0.0.1:8000/users/multi/resend/otp/${user_id}`);
-        setTimer(60);
-        sessionStorage.setItem('otpTimer', 60);
+        setTimer(100);
+        sessionStorage.setItem('otpTimer', 100);
         setIsTimerExpired(false);
     };
 

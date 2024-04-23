@@ -22,7 +22,7 @@ const LoginForm = () => {
         const response = await axios.post('http://127.0.0.1:8000/users/multi/login', data)
         const user={
             'username':data.username,
-          }
+        }
         if (response.status === 200) {
             localStorage.setItem('user', JSON.stringify(user))
             localStorage.setItem('access', JSON.stringify(response.data.access_token))

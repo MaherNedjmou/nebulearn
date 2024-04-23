@@ -5,7 +5,8 @@ import Login from './pages/Login/Login'
 import OTP from './pages/OTP/OTP'
 import Home from './pages/Home/Home'
 import Dashboard from './pages/Dashboard/Dashboard'
-import Course from './pages/Course/Course'
+import Course from './pages/CoursePage/Course'
+import Courses from './pages/Courses/Courses'
 
 
 const App = () => {
@@ -19,6 +20,7 @@ const App = () => {
                     <Route path="/otp" element={<OTP/>}/>
                     <Route path="/dashboard/*" element={<Dashboard/>}/>
                     <Route path="/courses/:id" element={<Course/>}/>
+                    <Route path="/courses" element={<Courses/>}/>
                 </Routes>
             </div>
         </Router>

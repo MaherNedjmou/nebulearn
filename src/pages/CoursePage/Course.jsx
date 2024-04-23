@@ -7,20 +7,16 @@ const Course = () => {
     return (
         <div className='course-page'>
             <div className='course-header'>
-                <Link className='btn-back' to={'/dashboard/courses'}>Go back</Link>
+                <Link to={'/dashboard/courses'}>Go back</Link>
 
                 <div className="course-def">
-
-                    <div className="course-pic">
-                        <img src="" />
-                    </div>
+                    <img className='course-pic' src="https://images.pexels.com/photos/1624484/pexels-photo-1624484.jpeg?" />
 
                     <div className="course-info">
-                        <h1>Course Title</h1>
-                        <p>Course Description</p>
-                        <p>difficulty</p>
+                        <h1>Introduction to Java</h1>
+                        <p>Learn the basics of Java programming language</p>
+                        <p>Difficulty: Easy</p>
                     </div>
-
                 </div>
             </div>
             
@@ -29,7 +25,9 @@ const Course = () => {
                     <button className="content-btn">Lessons & Games</button>
                     <button className="content-btn">Feedback</button>
                 </div>
-
+                <div className='course-content'>
+                    
+                </div>
             </div>
         </div>
     )

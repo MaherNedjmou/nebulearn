@@ -11,7 +11,6 @@
     border-radius: 20px;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     padding: 0px 5px 0.8rem 5px;
-    cursor: default;
     text-decoration: none;
 }
 
@@ -20,6 +19,7 @@
     color: black;
     font-size: 22px;
     font-weight: 600;
+    cursor: pointer;
 }
 
 .course-card span:nth-child(3){
