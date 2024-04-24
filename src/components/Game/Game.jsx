@@ -1,11 +1,18 @@
 import React from 'react'
 import './Game.css'
 
-const Game = ({ gameId,gameTitle, content}) => {
+const Game = () => {
     return (
-        <div className="game">
-            <h2>Game: {gameTitle}</h2>
-            <p>{content}</p>
+        <div className='game'>
+
+            <div className='game-header'>
+                <h3>game title</h3>
+            </div>
+
+            <div className='game-content'>
+                {/* <p>game content</p> */}
+            </div>
+            
         </div>
     )
 }

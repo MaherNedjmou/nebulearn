@@ -3,22 +3,20 @@ import Lesson from '../../components/LessonCard/Lesson'
 import Game from '../../components/Game/Game'
 import './LessonsAndGames.css'
 
-const LessonsAndGames = ({content}) => {
-  console.log('received content:', content);
-  const lessons = content.filter(item => item.type === 'lesson');
-  const games = content.filter(game => game.type === 'game');
-
+const LessonsAndGames = () => {
+  
   return (
     <div className="lessons-and-games">
       <h2>Lessons</h2>
-      {lessons.map(lesson => (
-        <Lesson key={lesson.id} lessonData={lesson} />
-      ))}
-
+      <div className='lessons-section'>
+        <Lesson/>
+        <Lesson/>
+        <Lesson/>
+      </div>
       <h2>Games</h2>
-      {games.map(game => (
-        <Game key={game.id} gameData={game} />
-      ))}
+      <div className='games-section'>
+        <Game/>
+      </div>
     </div>
   )
 }

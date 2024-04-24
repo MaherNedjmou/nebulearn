@@ -21,4 +21,16 @@
     box-sizing: border-box;
 }
 
+::-webkit-scrollbar{
+    width: 8px;
+    height: 8px;
+}
 
+::-webkit-scrollbar-thumb{
+    background: linear-gradient(to bottom, var(--cyber-purple), var(--cyber-mauve));
+    border-radius: 14px;
+}
+
+::-webkit-scrollbar-track{
+    background: var(--cyber-light-gray);
+}

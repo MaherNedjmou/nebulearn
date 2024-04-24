@@ -1,28 +1,24 @@
-import { useState } from 'react'
 import './Lesson.css'
-const Lesson = ({lessonId, lessonTitle, content}) => {
-    // const [isOpen, setIsOpen] = useState(false)
-    // const toggleLesson = () => {
-    //     setIsOpen(!isOpen)
-    // }
+const Lesson = () => {
+
 
     return (
-        // <div className='lesson'>
-        //     <button className={`lesson-title ${isOpen ? 'open' : ''}`} onClick={toggleLesson}>
-        //         Lesson: {lessonTitle}
-        //     </button>
-        //     {isOpen && (
-        //         <div className='lesson-content'>
-        //             <pre>{content}</pre>
-        //         </div>
-        //     )}
-        // </div>
-
         <div className='lesson'>
-            <h3>Lesson: {lessonTitle}</h3>
-            <p>{content}</p>
+
+            <div className='lesson-header'>
+                <div className="play-icon">
+                    <i className='bx bx-play'></i>
+                </div>
+                <p>lesson title</p>
+            </div>
+
+            {/* <div className='lesson-content'>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Explicabo recusandae rerum dolorum, ipsa cumque ipsum minima, animi natus nihil laudantium amet obcaecati, labore atque mollitia eligendi nobis reiciendis! Quisquam, reiciendis.</p>
+            </div> */}
+
         </div>
     )
+
 }
 
 export default Lesson
