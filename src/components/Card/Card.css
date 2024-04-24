@@ -28,7 +28,9 @@
 
 .card img{
     transform: scale(0.9);
-    width: 60%;
+    width: 85%;
+    height: 50%;
+    border-radius: 16px;
 }
 
 .c-button{

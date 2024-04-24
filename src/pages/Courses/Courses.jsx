@@ -52,3 +52,48 @@ const Courses = () => {
 }
 
 export default Courses
+
+
+
+
+// partie connecter avec le back end
+
+
+// import React, { useEffect, useState } from 'react'
+// import './Courses.css'
+// import CourseCard from '../../components/CourseCard/CourseCard'
+// import axios from 'axios';
+
+// const Courses = () => {
+//     const [courses, setCourses] = useState([]);
+
+//     useEffect(() => {
+//         Load();
+//     }, []);
+    
+//     async function Load() {
+//         const result = await axios.get("http://127.0.0.1:8000/courses/get_all_courses");
+//         setCourses(result.data);
+//         console.log(result.data)
+//     }
+
+//     return (
+//         <div className='courses'>
+//             <h1>Courses</h1>
+//             <div className='card-container'>
+//                 {courses.map((course) => (
+//                     <CourseCard
+//                         key={course.id}
+//                         id={course.id}
+//                         title={course.title}
+//                         description={course.description}
+//                         cover={course.image}
+//                         enrolled={course.enrolled}
+//                     />
+//                 ))}
+//             </div>
+//         </div>
+//     )
+// }
+
+// export default Courses
