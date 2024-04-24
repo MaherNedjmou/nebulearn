@@ -24,3 +24,26 @@ const Lesson = () => {
 }
 
 export default Lesson
+
+
+
+// import './Lesson.css'
+// const Lesson = ({title, content}) => {
+
+//     return (
+//         <div className='lesson'>
+//             <div className='lesson-header'>
+//                 <div className="play-icon">
+//                     <i className='bx bx-play'></i>
+//                 </div>
+//                 <p>{title}</p>
+//             </div>
+
+//             <div className='lesson-content'>
+//                 <p>{content}</p>
+//             </div>
+//         </div>
+//     )
+// }
+
+// export default Lesson
