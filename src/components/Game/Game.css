@@ -1,0 +1,37 @@
+.game{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+    color: var(--white);
+}
+
+.game-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.5rem;
+    background-color: var(--cyber-gray);
+    border-radius: 14px;
+}
+
+.play-icon {
+    font-size: 1.5rem;
+    color: var(--cyber-purple);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cyber-light-gray);
+    width: 35px;
+    height: 35px;
+    border-radius: 12px;
+}
+
+.play-icon i{
+    font-size: 2.3rem;
+}

@@ -6,8 +6,8 @@
     justify-content: space-around;
     align-items: center;
     text-align: center;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid var(--cyber-yellow);
+    background: var(--white);
+    border: 2px solid var(--cyber-yellow);
     border-radius: 20px;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     padding: 0px 5px 0.8rem 5px;
@@ -32,4 +32,21 @@
     width: 60%;
     height: 50%;
     border-radius: 15px;
+}
+
+.btn-enroll{
+    background-color: var(--cyber-purple);
+    color: var(--white);
+    border-radius: 14px;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin-top: 1.2rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.btn-enroll:hover{
+    background-image: linear-gradient(to right, var(--cyber-blue) 0%, var(--cyber-purple) 100%);
+    border: 1px solid #4C8BF5;
 }

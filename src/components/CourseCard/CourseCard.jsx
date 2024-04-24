@@ -25,7 +25,7 @@ const CourseCard = ({ title, cover, description, enrolled, id }) => {
                 <span onClick={handleClick}>{title}</span>
                 <img src={cover}/>
                 <span>{description}</span>
-                <Link className="c-button" {...{onClick: handleClickLink}}> 
+                <Link className="btn-enroll" {...{onClick: handleClickLink}}> 
                     {enrolled ? 'Continue' : 'Enroll '} {!enrolled && <MdOutlineKeyboardDoubleArrowRight />}
                 </Link>
             </div>

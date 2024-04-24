@@ -1,4 +1,6 @@
 import './Lesson.css'
+import { MdOutlinePlayLesson } from "react-icons/md";
+
 const Lesson = () => {
 
 
@@ -7,7 +9,7 @@ const Lesson = () => {
 
             <div className='lesson-header'>
                 <div className="play-icon">
-                    <i className='bx bx-play'></i>
+                    <MdOutlinePlayLesson />
                 </div>
                 <p>lesson title</p>
             </div>

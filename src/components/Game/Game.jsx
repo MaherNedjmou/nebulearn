@@ -1,4 +1,5 @@
 import React from 'react'
+import { CgController } from "react-icons/cg";
 import './Game.css'
 
 const Game = () => {
@@ -6,13 +7,16 @@ const Game = () => {
         <div className='game'>
 
             <div className='game-header'>
-                <h3>game title</h3>
+                <div className="play-icon">
+                    <CgController />
+                </div>
+                <p>game title</p>
             </div>
 
-            <div className='game-content'>
-                {/* <p>game content</p> */}
-            </div>
-            
+            {/* <div className='lesson-content'>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Explicabo recusandae rerum dolorum, ipsa cumque ipsum minima, animi natus nihil laudantium amet obcaecati, labore atque mollitia eligendi nobis reiciendis! Quisquam, reiciendis.</p>
+            </div> */}
+
         </div>
     )
 }

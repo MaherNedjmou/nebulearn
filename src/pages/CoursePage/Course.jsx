@@ -3,6 +3,7 @@ import { Link, useParams} from 'react-router-dom';
 import { TfiBackLeft } from "react-icons/tfi";
 import Feedback from '../Feedback/Feedback';
 import LessonsAndGames from '../LessonsAndGames/LessonsAndGames';
+import { MdOutlineKeyboardDoubleArrowRight } from "react-icons/md";
 import './Course.css';
 
 const COURSE_DATA = {
@@ -16,10 +17,10 @@ const COURSE_DATA = {
         { id: 2, type: 'game', title: "Game 1", isActive: true, content: "Mock game content..." },
     ],
     feedback: [
-      { name: "User 1", feedback: "Great course! Easy to understand." },
-      { name: "User 2", feedback: "I found the lessons very helpful." },
+        { name: "User 1", feedback: "Great course! Easy to understand." },
+        { name: "User 2", feedback: "I found the lessons very helpful." },
     ],
-  };
+};
 
 const Course = () => {
     const [activeContent, setActiveContent] = useState('lessons');
@@ -28,7 +29,6 @@ const Course = () => {
     const handleButtonClick = (contentType) => {
         setActiveContent(contentType);
     };
-    console.log('course data:', COURSE_DATA.content);
 
     return (
         <div className='course-page'>
@@ -44,6 +44,9 @@ const Course = () => {
                         <h1>{COURSE_DATA.title}</h1>
                         <p>{COURSE_DATA.description}</p>
                         <p>Difficulty: {COURSE_DATA.difficulty}</p>
+                        <Link className="enroll-btn" > 
+                            Enroll <MdOutlineKeyboardDoubleArrowRight />
+                        </Link>
                     </div>
                 </div>
 

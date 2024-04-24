@@ -1,4 +1,5 @@
 .courses{
+    background-image: radial-gradient(circle farthest-corner at 10% 20%, var(--cyber-mauve) 0%, var(--cyber-dark-blue) 100.2%);
     display: flex;
     flex-direction: column;
     justify-content: center;

@@ -16,6 +16,8 @@ const LessonsAndGames = () => {
       <h2>Games</h2>
       <div className='games-section'>
         <Game/>
+        <Game/>
+        <Game/>
       </div>
     </div>
   )
