@@ -26,7 +26,7 @@ const Lesson = () => {
 export default Lesson
 
 
-
+// import { MdOutlinePlayLesson } from "react-icons/md";
 // import './Lesson.css'
 // const Lesson = ({title, content}) => {
 
@@ -34,7 +34,7 @@ export default Lesson
 //         <div className='lesson'>
 //             <div className='lesson-header'>
 //                 <div className="play-icon">
-//                     <i className='bx bx-play'></i>
+//                     <MdOutlinePlayLesson />
 //                 </div>
 //                 <p>{title}</p>
 //             </div>

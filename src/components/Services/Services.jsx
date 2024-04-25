@@ -87,12 +87,12 @@ export default Services
 //     }, []);
             
 //     async function Load() {
-//         const result1 = await axios.get("http://127.0.0.1:8000/courses/get_course/2");
+//         const result1 = await axios.get("http://127.0.0.1:8000/courses/get_course/1");
 //         setCourse1(result1.data);
 //         console.log(result1.data)
 //         const result2 = await axios.get("http://127.0.0.1:8000/courses/get_course/4");
 //         setCourse2(result2.data);
-//         const result3 = await axios.get("http://127.0.0.1:8000/courses/get_course/5");
+//         const result3 = await axios.get("http://127.0.0.1:8000/courses/get_course/6");
 //         setCourse3(result3.data);
 //     }
     

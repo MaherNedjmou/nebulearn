@@ -5,6 +5,7 @@ import Feedback from '../Feedback/Feedback';
 import LessonsAndGames from '../LessonsAndGames/LessonsAndGames';
 import { MdOutlineKeyboardDoubleArrowRight } from "react-icons/md";
 import './Course.css';
+import axiosInstance from '../../utils/axiosInstance';
 
 const COURSE_DATA = {
     id: 1,
@@ -24,10 +25,46 @@ const COURSE_DATA = {
 
 const Course = () => {
     const [activeContent, setActiveContent] = useState('lessons');
-    // const { id } = useParams();
+    const { id } = useParams();
 
     const handleButtonClick = (contentType) => {
         setActiveContent(contentType);
+    };
+
+    // const handleEnroll = async () => {
+    //     await axiosInstance.post(`course/selection`, { course_ids: [id] });
+    //     alert('Enrolled successfully!');
+    // };
+
+    const getUserRole = async () => {
+        try {
+            const response = await axiosInstance.get('role/');
+            console.log(response.data.role);
+            return response.data.role;
+            
+        } catch (error) {
+            console.error('Error fetching user role:', error);
+            throw new Error('Failed to fetch user role');
+        }
+    };
+    
+    const handleEnroll = async () => {
+        try {
+            const userType = await getUserRole();
+            let endpoint;
+
+            if (userType === 'teacher') {
+                endpoint = 'course/select';
+            } else {
+                endpoint = 'course/selection';
+            }
+    
+            await axiosInstance.post(endpoint, { course_ids: [id] });
+            alert('Enrolled successfully!');
+        } catch (error) {
+            console.error('Error enrolling:', error);
+            alert('Failed to enroll in the course');
+        }
     };
 
     return (
@@ -44,7 +81,7 @@ const Course = () => {
                         <h1>{COURSE_DATA.title}</h1>
                         <p>{COURSE_DATA.description}</p>
                         <p>Difficulty: {COURSE_DATA.difficulty}</p>
-                        <Link className="enroll-btn" > 
+                        <Link className="enroll-btn" onClick={handleEnroll}> 
                             Enroll <MdOutlineKeyboardDoubleArrowRight />
                         </Link>
                     </div>
@@ -78,13 +115,17 @@ export default Course;
 
 
 
+
+
 // import React, { useState, useEffect } from 'react';
 // import { Link, useParams} from 'react-router-dom';
 // import { TfiBackLeft } from "react-icons/tfi";
 // import Feedback from '../Feedback/Feedback';
 // import LessonsAndGames from '../LessonsAndGames/LessonsAndGames';
+// import { MdOutlineKeyboardDoubleArrowRight } from "react-icons/md";
 // import './Course.css';
 // import axios from 'axios';
+// import axiosInstance from '../../utils/axiosInstance';
 
 // const COURSE_DATA = {
 //     feedback: [
@@ -127,6 +168,42 @@ export default Course;
 //         }
 //     };
 
+    // const handleEnroll = async () => {
+    //     await axiosInstance.post(`course/selection`, { course_ids: [id] });
+    //     alert('Enrolled successfully!');
+    // };
+
+//     const getUserRole = async () => {
+//         try {
+//             const response = await axiosInstance.get('role');
+//             console.log(response.data.role);
+//             return response.data.role;
+            
+//         } catch (error) {
+//             console.error('Error fetching user role:', error);
+//             throw new Error('Failed to fetch user role');
+//         }
+//     };
+
+//     const handleEnroll = async () => {
+//         try {
+//             const userType = await getUserRole();
+//             let endpoint;
+
+//             if (userType === 'teacher') {
+//                 endpoint = 'adopt/course';
+//             } else {
+//                 endpoint = 'enroll/course';
+//             }
+
+//             await axiosInstance.post(endpoint, { course_ids: [id] });
+//             alert('Enrolled successfully!');
+//         } catch (error) {
+//             console.error('Error enrolling:', error);
+//             alert('Failed to enroll in the course');
+//         }
+//     };
+
 //     return (
 //         <div className='course-page'>
 //             <div className='course-header'>
@@ -145,6 +222,9 @@ export default Course;
 //                                 <p>Difficulty: {course.difficulty}</p>
 //                             </>
 //                         )}
+//                         <Link className="enroll-btn" onClick={handleEnroll}> 
+//                             Enroll <MdOutlineKeyboardDoubleArrowRight />
+//                         </Link>
 //                     </div>
 //                 </div>
 
