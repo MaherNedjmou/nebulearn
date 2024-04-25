@@ -56,8 +56,6 @@ export default Courses
 
 
 
-// partie connecter avec le back end
-
 
 // import React, { useEffect, useState } from 'react'
 // import './Courses.css'
