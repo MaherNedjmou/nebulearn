@@ -1,0 +1,94 @@
+import React, { useState } from 'react'
+import './AddCourseForm.css'
+import { useForm, Controller } from 'react-hook-form'
+import { yupResolver } from '@hookform/resolvers/yup'
+import * as yup from 'yup'
+import { Image, Upload } from 'antd'
+
+const schema = yup.object().shape({
+    course_title: yup.string(),
+    course_topic: yup.string(),
+    course_description: yup.string(),
+    course_difficulty: yup.string(),
+    course_cover: yup.mixed(),
+})
+
+const AddCourseForm = () => {
+    const { register, handleSubmit, formState: { errors }, control } = useForm({
+        resolver: yupResolver(schema)
+    })
+
+    const onSubmit = (data) => {
+        console.log(data)
+    }
+
+    const difficulties = [
+        { value: 'beginner', label: 'Beginner' },
+        { value: 'intermediate', label: 'Intermediate' },
+        { value: 'advanced', label: 'Advanced' },
+    ]
+
+    const [previewOpen, setPreviewOpen] = useState(false);
+    const [previewImage, setPreviewImage] = useState('');
+
+    const getBase64 = (file) => {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+        });
+    }
+
+    const handlePreview = async (file) => {
+        if (!file.url && !file.preview) {
+            file.preview = await getBase64(file.originFileObj);
+        }
+        setPreviewImage(file.url || file.preview);
+        setPreviewOpen(true);
+    };
+    
+    return (
+        <form onSubmit={handleSubmit(onSubmit)} className="add-course-form">
+            <input type="text" className='field' name='course_title' placeholder='Course Title' {...register('course_title')} />
+            <p className='error'>{errors.course_title?.message}</p>
+
+            <input type="text" className='field' name='course_topic' placeholder='Course Topic' {...register('course_topic')} />
+            <p className='error'>{errors.course_topic?.message}</p>
+
+            <select className='field' name='course_difficulty' {...register('course_difficulty')}>
+                {difficulties.map((difficulty) => (
+                    <option key={difficulty.value} value={difficulty.value}>{difficulty.label}</option>
+                ))}
+            </select>
+
+            <Controller 
+                name="course_cover"
+                control={control}
+                render={({ field }) => (
+                    <Upload className='upload-cover' listType="picture-card" maxCount={1} type='/image/*'
+                        action={"https://api.escuelajs.co/api/v1/files/upload"}     // MOCK_API , replace with your API endpoint
+                        method='POST' onChange={({ fileList }) => field.onChange(fileList[0])}
+                        onPreview={handlePreview}>
+                        Click or a drag an image
+                        <i className='bx bx-upload'></i>
+                    </Upload>
+                )}
+            />
+            {previewImage && (
+                <Image wrapperStyle={{ display: 'none'}}
+                preview={{ visible: previewOpen,
+                    onVisibleChange: (visible) => setPreviewOpen(visible),
+                    afterOpenChange: (visible) => !visible && setPreviewImage(''),
+                }}
+                src={previewImage}/>
+            )}
+            
+            <input type="text" className='field' name='course_description' placeholder='Course Description' {...register('course_description')} />
+
+            <button type='submit'>Add</button>
+        </form>
+    )
+}
+
+export default AddCourseForm

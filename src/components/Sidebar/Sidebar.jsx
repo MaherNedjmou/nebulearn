@@ -11,7 +11,7 @@ const { Sider } = Layout;
 
 function Sidebar() {
     const [collapsed, setCollapsed] = useState(false);
-    const [userRole] = useState('student'); // HERE WE RETRIEVE THE USER ROLE
+    const [userRole] = useState('specialist'); // HERE WE RETRIEVE THE USER ROLE
 
     const toggleCollapsed = () => {
         setCollapsed(!collapsed);
