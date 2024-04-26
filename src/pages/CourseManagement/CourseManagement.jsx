@@ -5,6 +5,7 @@ import Highlighter from 'react-highlight-words';
 import { MdDeleteOutline } from "react-icons/md";
 import { FaRegEdit } from "react-icons/fa";
 import { FaSearch } from "react-icons/fa";
+import { FaPlus } from 'react-icons/fa';
 import AddCourseForm from '../../components/AddCourseForm/AddCourseForm';
 
 const CourseManagement = () => {
@@ -201,8 +202,8 @@ const CourseManagement = () => {
       render: (record) => {
         return (
           <>
-            <FaRegEdit onClick={() => handleEdit(record)} className='edit-icon' style={{color: 'blue'}}/>
-            <MdDeleteOutline onClick={() => handleDelete(record)} className='delete-icon' style={{color: 'red', marginLeft: '1rem'}}/>
+            <FaRegEdit onClick={() => handleEdit(record)} className='edit-icon' style={{color: 'blue', fontSize: '1.2rem'}}/>
+            <MdDeleteOutline onClick={() => handleDelete(record)} className='delete-icon' style={{color: 'red', marginLeft: '1rem', fontSize: '1.2rem'}}/>
           </>
         )
       }
@@ -235,7 +236,9 @@ const CourseManagement = () => {
 
   return (
     <div className='course-management'>
-      <Button onClick={handleAdd}>Add Course</Button>
+      <button className='add-course-button' onClick={handleAdd}>
+        <FaPlus className='add-icon'/>
+        Add Course</button>
       <div className='course-management-body'>
         <Table 
           columns={columns}
@@ -248,6 +251,7 @@ const CourseManagement = () => {
         open={isModalVisible}
         onCancel={handleCancel}
         footer={null}
+        style={{top: 20}}
         >
         <AddCourseForm />
       </Modal>

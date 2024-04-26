@@ -5,7 +5,7 @@
     justify-content: center;
     width: 100%;
     gap: 3rem;
-    padding: 3rem 0 3rem 2rem;
+    padding: 3rem 0 3rem 5rem;
 }
 
 .course-management-header{
@@ -16,4 +16,51 @@
     width: 100%;
     margin-top: 1rem;
     gap: 1rem;
+}
+
+.add-course-button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 32px;
+    margin: 1rem auto;
+    border-radius: 5px;
+    border: 1px solid grey;
+    background-color: var(--cyber-purple);
+    color: white;
+    border-radius: 50px;
+    border: none;
+    gap: 0.5rem;
+}
+
+.add-course-button:hover{
+    background-image: linear-gradient(to right, var(--cyber-blue) 0%, var(--cyber-purple) 100%);
+    border: 1px solid #4C8BF5;
+    cursor: pointer;
+}
+
+.ant-modal .ant-modal-content {
+    background-image: radial-gradient(125% 125% at 50% 0%, var(--cyber-dark-blue) 50% , var(--cyber-purple));
+    border-radius: 20px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.ant-modal .ant-modal-title {
+    margin: 0;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    background: var(--cyber-dark-blue);
+    text-align: center;
+}
+
+.ant-modal .ant-modal-close{
+    color: white;
+}
+
+.ant-modal .ant-modal-close:hover{
+    color:var(--cyber-yellow);
 }

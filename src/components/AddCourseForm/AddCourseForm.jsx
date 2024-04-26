@@ -6,20 +6,21 @@ import * as yup from 'yup'
 import { Image, Upload } from 'antd'
 
 const schema = yup.object().shape({
-    course_title: yup.string(),
-    course_topic: yup.string(),
+    course_title: yup.string().required('Course title is required'),
+    course_topic: yup.string().required('Course topic is required'),
+    course_difficulty: yup.string().required('Course difficulty is required'),
     course_description: yup.string(),
-    course_difficulty: yup.string(),
     course_cover: yup.mixed(),
 })
 
 const AddCourseForm = () => {
-    const { register, handleSubmit, formState: { errors }, control } = useForm({
+    const { register, handleSubmit, formState: { errors }, control, reset } = useForm({
         resolver: yupResolver(schema)
     })
 
     const onSubmit = (data) => {
         console.log(data)
+        reset()
     }
 
     const difficulties = [
@@ -50,27 +51,29 @@ const AddCourseForm = () => {
     
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="add-course-form">
-            <input type="text" className='field' name='course_title' placeholder='Course Title' {...register('course_title')} />
+            <input type="text" className='field-add-course' name='course_title' placeholder='Course Title' {...register('course_title')} />
             <p className='error'>{errors.course_title?.message}</p>
 
-            <input type="text" className='field' name='course_topic' placeholder='Course Topic' {...register('course_topic')} />
+            <input type="text" className='field-add-course' name='course_topic' placeholder='Course Topic' {...register('course_topic')} />
             <p className='error'>{errors.course_topic?.message}</p>
 
-            <select className='field' name='course_difficulty' {...register('course_difficulty')}>
+            <select className='field-add-course' name='course_difficulty' {...register('course_difficulty')}>
                 {difficulties.map((difficulty) => (
                     <option key={difficulty.value} value={difficulty.value}>{difficulty.label}</option>
                 ))}
             </select>
+
+            <textarea type="text" className='textarea-add-course' name='course_description' placeholder='Course Description' {...register('course_description')} />
 
             <Controller 
                 name="course_cover"
                 control={control}
                 render={({ field }) => (
                     <Upload className='upload-cover' listType="picture-card" maxCount={1} type='/image/*'
-                        action={"https://api.escuelajs.co/api/v1/files/upload"}     // MOCK_API , replace with your API endpoint
+                        action={"https://api.escuelajs.co/api/v1/files/upload"}     // MOCK_API , replace with your API endpoint (where storing images)
                         method='POST' onChange={({ fileList }) => field.onChange(fileList[0])}
-                        onPreview={handlePreview}>
-                        Click or a drag an image
+                        onPreview={handlePreview} >
+                        Click or a drag a cover
                         <i className='bx bx-upload'></i>
                     </Upload>
                 )}
@@ -84,9 +87,7 @@ const AddCourseForm = () => {
                 src={previewImage}/>
             )}
             
-            <input type="text" className='field' name='course_description' placeholder='Course Description' {...register('course_description')} />
-
-            <button type='submit'>Add</button>
+            <button type='submit' className='add-course-btn'>Add</button>
         </form>
     )
 }
