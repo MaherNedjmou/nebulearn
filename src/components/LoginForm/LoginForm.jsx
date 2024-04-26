@@ -27,7 +27,7 @@ const LoginForm = () => {
             localStorage.setItem('user', JSON.stringify(user))
             localStorage.setItem('access', JSON.stringify(response.data.access_token))
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
-            navigate('/')
+            navigate('/dashboard')
         }
     }
     

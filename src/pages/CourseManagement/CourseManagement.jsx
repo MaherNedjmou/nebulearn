@@ -1,281 +1,154 @@
-import React, { useState, useEffect, useRef } from 'react'
-import './CourseManagement.css'
-import { Table, Button, Modal, Input, Space, Tag } from 'antd'
-import Highlighter from 'react-highlight-words';
-import { MdDeleteOutline } from "react-icons/md";
-import { FaRegEdit } from "react-icons/fa";
-import { FaSearch } from "react-icons/fa";
-import AddCourseForm from '../../components/AddCourseForm/AddCourseForm';
-
-const CourseManagement = () => {
-  const [dataSource, setDataSource] = useState([
-    {
-      key: 1,
-      id: 1,
-      title: 'Introduction to Java',
-      topic: 'Programming Language',
-      difficulty: 'beginner',
-      description: 'description 1: this is the description of course 1 il est tres jaaj ',
-    },
-    {
-      key: 2,
-      id: 2,
-      title: 'course 2',
-      topic: 'topic 2',
-      difficulty: 'intermediate',
-      description: 'description 2',
-    },
-    {
-      key: 3,
-      id: 3,
-      title: 'course 3',
-      topic: 'topic 3',
-      difficulty: 'advanced',
-      description: 'description 3',
-    },
-  ])
-
-  const [searchText, setSearchText] = useState('');
-  const [searchedColumn, setSearchedColumn] = useState('');
-  const searchInput = useRef(null);
-
-  const [isModalVisible, setIsModalVisible] = useState(false);
-
-  const handleSearch = (selectedKeys, confirm, dataIndex) => {
-    confirm();
-    setSearchText(selectedKeys[0]);
-    setSearchedColumn(dataIndex);
-  };
-
-  const handleReset = (clearFilters) => {
-    clearFilters();
-    setSearchText('');
-  };
-  
-
-  const getColumnSearchProps = (dataIndex) => ({
-    filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters, close }) => (
-      <div
-        style={{
-          padding: 8,
-        }}
-        onKeyDown={(e) => e.stopPropagation()}
-      >
-        <Input
-          ref={searchInput}
-          placeholder={`Search ${dataIndex}`}
-          value={selectedKeys[0]}
-          onChange={(e) => setSelectedKeys(e.target.value ? [e.target.value] : [])}
-          onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
-          style={{
-            border: '1px solid var(--cyber-purple)',
-            marginBottom: 8,
-            display: 'block',
-          }}
-        />
-        <Space>
-          <Button
-            type="primary"
-            onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
-            icon={<FaSearch/>}
-            size="small"
-            style={{
-              backgroundColor: 'var(--cyber-purple)',
-              width: 90,
-            }}
-          >
-            Search
-          </Button>
-          <Button
-            onClick={() => clearFilters && handleReset(clearFilters)}
-            size="small"
-            style={{
-              width: 90,
-            }}
-          >
-            Reset
-          </Button>
-          <Button
-            type="link"
-            size="small"
-            onClick={() => {
-              confirm({
-                closeDropdown: false,
-              });
-              setSearchText(selectedKeys[0]);
-              setSearchedColumn(dataIndex);
-            }}
-          >
-            Filter
-          </Button>
-          <Button
-            type="link"
-            size="small"
-            onClick={() => {
-              close();
-            }}
-          >
-            close
-          </Button>
-        </Space>
-      </div>
-    ),
-    filterIcon: (filtered) => (
-      <FaSearch 
-        style={{
-          color: filtered ? 'var(--white)' : undefined,
-        }}
-      />
-    ),
-    onFilter: (value, record) =>
-      record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()),
-    onFilterDropdownOpenChange: (visible) => {
-      if (visible) {
-        setTimeout(() => searchInput.current?.select(), 100);
-      }
-    },
-    render: (text) =>
-      searchedColumn === dataIndex ? (
-        <Highlighter
-          highlightStyle={{
-            backgroundColor: '#ffc069',
-            padding: 0,
-          }}
-          searchWords={[searchText]}
-          autoEscape
-          textToHighlight={text ? text.toString() : ''}
-        />
-      ) : (
-        text
-      ),
-  });
-
-  const columns = [
-    {
-      key: '1',
-      title: 'ID',
-      dataIndex: 'id',
-    },
-    {
-      key: '2',
-      title: 'Title',
-      dataIndex: 'title',
-      sorter: (a, b) => a.title.localeCompare(b.title),
-      ...getColumnSearchProps('title'),
-    },
-    {
-      key: '3',
-      title: 'Topic',
-      dataIndex: 'topic',
-    },
-    {
-      key: '4',
-      title: 'Difficulty',
-      dataIndex: 'difficulty',
-      filters: [
-        {
-          text: 'Begginner',
-          value: 'begginner',
-        },
-        {
-          text: 'Intermediate',
-          value: 'intermediate',
-        },
-        {
-          text: 'Advanced',
-          value: 'advanced',
-        }
-      ],
-      onFilter: (value, record) => record.difficulty === value,
-      render: (text) => <Tag color={text === 'beginner' ? 'green' : text === 'intermediate' ? 'yellow' : 'red'}>{text}</Tag>,
-    },
-    {
-      key: '5',
-      title: 'Description',
-      dataIndex: 'description',
-      render: (text) => <p style={{width: '300px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{text}</p>,
-    },
-    {
-      key: '6',
-      title: 'Action',
-      render: (record) => {
-        return (
-          <>
-            <FaRegEdit onClick={() => handleEdit(record)} className='edit-icon' style={{color: 'blue'}}/>
-            <MdDeleteOutline onClick={() => handleDelete(record)} className='delete-icon' style={{color: 'red', marginLeft: '1rem'}}/>
-          </>
-        )
-      }
-    }
-  ]
-
-  const handleAdd = () => {
-    setIsModalVisible(true);
-  }
-
-  const handleCancel = () => {
-    setIsModalVisible(false);
-  }
-
-  const handleDelete = (record) => {
-    Modal.confirm({
-      title: 'Are you sure you want to delete this course?',
-      okText: 'Yes',
-      okType: 'danger',
-      onOk: () => {
-        setDataSource(dataSource.filter((item) => item.id !== record.id))
-      }
-    })
-  }
-
-  const handleEdit = () => {
-    
-  }
-
-
-  return (
-    <div className='course-management'>
-      <Button onClick={handleAdd}>Add Course</Button>
-      <div className='course-management-body'>
-        <Table 
-          columns={columns}
-          dataSource={dataSource}
-          style={{width: 'auto'}}>
-        </Table>
-      </div>
-      <Modal
-        title="Add Course"
-        open={isModalVisible}
-        onCancel={handleCancel}
-        footer={null}
-        >
-        <AddCourseForm />
-      </Modal>
-    </div>
-  )
-}
-
-export default CourseManagement
-
-
-// import React, { useState, useEffect } from 'react'
+// import React, { useState, useEffect, useRef } from 'react'
 // import './CourseManagement.css'
-// import { Table, Button, Modal } from 'antd'
+// import { Table, Button, Modal, Input, Space, Tag } from 'antd'
+// import Highlighter from 'react-highlight-words';
 // import { MdDeleteOutline } from "react-icons/md";
 // import { FaRegEdit } from "react-icons/fa";
-// import axios from 'axios';
+// import { FaSearch } from "react-icons/fa";
+// import AddCourseForm from '../../components/AddCourseForm/AddCourseForm';
 
 // const CourseManagement = () => {
-//   const [courses, setCourses] = useState([]);
+//   const [dataSource, setDataSource] = useState([
+//     {
+//       key: 1,
+//       id: 1,
+//       title: 'Introduction to Java',
+//       topic: 'Programming Language',
+//       difficulty: 'beginner',
+//       description: 'description 1: this is the description of course 1 il est tres jaaj ',
+//     },
+//     {
+//       key: 2,
+//       id: 2,
+//       title: 'course 2',
+//       topic: 'topic 2',
+//       difficulty: 'intermediate',
+//       description: 'description 2',
+//     },
+//     {
+//       key: 3,
+//       id: 3,
+//       title: 'course 3',
+//       topic: 'topic 3',
+//       difficulty: 'advanced',
+//       description: 'description 3',
+//     },
+//   ])
 
-//   useEffect(() => {
-//       Load();
-//   }, []);
+//   const [searchText, setSearchText] = useState('');
+//   const [searchedColumn, setSearchedColumn] = useState('');
+//   const searchInput = useRef(null);
+
+//   const [isModalVisible, setIsModalVisible] = useState(false);
+
+//   const handleSearch = (selectedKeys, confirm, dataIndex) => {
+//     confirm();
+//     setSearchText(selectedKeys[0]);
+//     setSearchedColumn(dataIndex);
+//   };
+
+//   const handleReset = (clearFilters) => {
+//     clearFilters();
+//     setSearchText('');
+//   };
   
-//   async function Load() {
-//       const result = await axios.get("http://127.0.0.1:8000/courses/get_all_courses");
-//       setCourses(result.data);
-//   }
+
+//   const getColumnSearchProps = (dataIndex) => ({
+//     filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters, close }) => (
+//       <div
+//         style={{
+//           padding: 8,
+//         }}
+//         onKeyDown={(e) => e.stopPropagation()}
+//       >
+//         <Input
+//           ref={searchInput}
+//           placeholder={`Search ${dataIndex}`}
+//           value={selectedKeys[0]}
+//           onChange={(e) => setSelectedKeys(e.target.value ? [e.target.value] : [])}
+//           onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
+//           style={{
+//             border: '1px solid var(--cyber-purple)',
+//             marginBottom: 8,
+//             display: 'block',
+//           }}
+//         />
+//         <Space>
+//           <Button
+//             type="primary"
+//             onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
+//             icon={<FaSearch/>}
+//             size="small"
+//             style={{
+//               backgroundColor: 'var(--cyber-purple)',
+//               width: 90,
+//             }}
+//           >
+//             Search
+//           </Button>
+//           <Button
+//             onClick={() => clearFilters && handleReset(clearFilters)}
+//             size="small"
+//             style={{
+//               width: 90,
+//             }}
+//           >
+//             Reset
+//           </Button>
+//           <Button
+//             type="link"
+//             size="small"
+//             onClick={() => {
+//               confirm({
+//                 closeDropdown: false,
+//               });
+//               setSearchText(selectedKeys[0]);
+//               setSearchedColumn(dataIndex);
+//             }}
+//           >
+//             Filter
+//           </Button>
+//           <Button
+//             type="link"
+//             size="small"
+//             onClick={() => {
+//               close();
+//             }}
+//           >
+//             close
+//           </Button>
+//         </Space>
+//       </div>
+//     ),
+//     filterIcon: (filtered) => (
+//       <FaSearch 
+//         style={{
+//           color: filtered ? 'var(--white)' : undefined,
+//         }}
+//       />
+//     ),
+//     onFilter: (value, record) =>
+//       record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()),
+//     onFilterDropdownOpenChange: (visible) => {
+//       if (visible) {
+//         setTimeout(() => searchInput.current?.select(), 100);
+//       }
+//     },
+//     render: (text) =>
+//       searchedColumn === dataIndex ? (
+//         <Highlighter
+//           highlightStyle={{
+//             backgroundColor: '#ffc069',
+//             padding: 0,
+//           }}
+//           searchWords={[searchText]}
+//           autoEscape
+//           textToHighlight={text ? text.toString() : ''}
+//         />
+//       ) : (
+//         text
+//       ),
+//   });
 
 //   const columns = [
 //     {
@@ -287,6 +160,8 @@ export default CourseManagement
 //       key: '2',
 //       title: 'Title',
 //       dataIndex: 'title',
+//       sorter: (a, b) => a.title.localeCompare(b.title),
+//       ...getColumnSearchProps('title'),
 //     },
 //     {
 //       key: '3',
@@ -297,11 +172,28 @@ export default CourseManagement
 //       key: '4',
 //       title: 'Difficulty',
 //       dataIndex: 'difficulty',
+//       filters: [
+//         {
+//           text: 'Begginner',
+//           value: 'begginner',
+//         },
+//         {
+//           text: 'Intermediate',
+//           value: 'intermediate',
+//         },
+//         {
+//           text: 'Advanced',
+//           value: 'advanced',
+//         }
+//       ],
+//       onFilter: (value, record) => record.difficulty === value,
+//       render: (text) => <Tag color={text === 'beginner' ? 'green' : text === 'intermediate' ? 'yellow' : 'red'}>{text}</Tag>,
 //     },
 //     {
 //       key: '5',
 //       title: 'Description',
 //       dataIndex: 'description',
+//       render: (text) => <p style={{width: '300px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{text}</p>,
 //     },
 //     {
 //       key: '6',
@@ -309,7 +201,7 @@ export default CourseManagement
 //       render: (record) => {
 //         return (
 //           <>
-//             <FaRegEdit onClick={() => handleEdit(record)} className='edit-icon'/>
+//             <FaRegEdit onClick={() => handleEdit(record)} className='edit-icon' style={{color: 'blue'}}/>
 //             <MdDeleteOutline onClick={() => handleDelete(record)} className='delete-icon' style={{color: 'red', marginLeft: '1rem'}}/>
 //           </>
 //         )
@@ -317,34 +209,142 @@ export default CourseManagement
 //     }
 //   ]
 
+//   const handleAdd = () => {
+//     setIsModalVisible(true);
+//   }
+
+//   const handleCancel = () => {
+//     setIsModalVisible(false);
+//   }
+
 //   const handleDelete = (record) => {
 //     Modal.confirm({
 //       title: 'Are you sure you want to delete this course?',
 //       okText: 'Yes',
 //       okType: 'danger',
-//       onOk: async () => {
-//         await axios.delete(`http://127.0.0.1:8000/courses/delete/${record.id}`);
-//         setCourses(courses.filter((item) => item.id !== record.id));
+//       onOk: () => {
+//         setDataSource(dataSource.filter((item) => item.id !== record.id))
 //       }
 //     })
 //   }
 
-//   const handleEdit = async () => {
+//   const handleEdit = () => {
     
 //   }
 
+
 //   return (
 //     <div className='course-management'>
-
-//       <Button>Add Course</Button>
+//       <Button onClick={handleAdd}>Add Course</Button>
 //       <div className='course-management-body'>
 //         <Table 
 //           columns={columns}
-//           dataSource={courses}>
+//           dataSource={dataSource}
+//           style={{width: 'auto'}}>
 //         </Table>
-//       </div>    
+//       </div>
+//       <Modal
+//         title="Add Course"
+//         open={isModalVisible}
+//         onCancel={handleCancel}
+//         footer={null}
+//         >
+//         <AddCourseForm />
+//       </Modal>
 //     </div>
 //   )
 // }
 
 // export default CourseManagement
+
+
+import React, { useState, useEffect } from 'react'
+import './CourseManagement.css'
+import { Table, Button, Modal } from 'antd'
+import { MdDeleteOutline } from "react-icons/md";
+import { FaRegEdit } from "react-icons/fa";
+import axios from 'axios';
+
+const CourseManagement = () => {
+  const [courses, setCourses] = useState([]);
+
+  useEffect(() => {
+      Load();
+  }, []);
+  
+  async function Load() {
+      const result = await axios.get("http://127.0.0.1:8000/courses/get_all_courses");
+      setCourses(result.data);
+  }
+
+  const columns = [
+    {
+      key: '1',
+      title: 'ID',
+      dataIndex: 'id',
+    },
+    {
+      key: '2',
+      title: 'Title',
+      dataIndex: 'title',
+    },
+    {
+      key: '3',
+      title: 'Topic',
+      dataIndex: 'topic',
+    },
+    {
+      key: '4',
+      title: 'Difficulty',
+      dataIndex: 'difficulty',
+    },
+    {
+      key: '5',
+      title: 'Description',
+      dataIndex: 'description',
+    },
+    {
+      key: '6',
+      title: 'Action',
+      render: (record) => {
+        return (
+          <>
+            <FaRegEdit onClick={() => handleEdit(record)} className='edit-icon'/>
+            <MdDeleteOutline onClick={() => handleDelete(record)} className='delete-icon' style={{color: 'red', marginLeft: '1rem'}}/>
+          </>
+        )
+      }
+    }
+  ]
+
+  const handleDelete = (record) => {
+    Modal.confirm({
+      title: 'Are you sure you want to delete this course?',
+      okText: 'Yes',
+      okType: 'danger',
+      onOk: async () => {
+        await axios.delete(`http://127.0.0.1:8000/courses/delete/${record.id}`);
+        setCourses(courses.filter((item) => item.id !== record.id));
+      }
+    })
+  }
+
+  const handleEdit = async () => {
+    
+  }
+
+  return (
+    <div className='course-management'>
+
+      <Button>Add Course</Button>
+      <div className='course-management-body'>
+        <Table 
+          columns={columns}
+          dataSource={courses}>
+        </Table>
+      </div>    
+    </div>
+  )
+}
+
+export default CourseManagement
