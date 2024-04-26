@@ -109,6 +109,11 @@
     cursor: pointer;
 }
 
+.content-btn:hover{
+    color: var(--black);
+    border-bottom: var(--cyber-pink) 3px solid;
+}
+
 .content-btns .active{
     border-bottom: var(--cyber-purple) 3px solid;
     color: var(--black);

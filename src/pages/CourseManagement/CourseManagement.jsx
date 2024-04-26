@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useRef } from 'react'
 import './CourseManagement.css'
 import { Table, Button, Modal, Input, Space, Tag } from 'antd'
 import Highlighter from 'react-highlight-words';

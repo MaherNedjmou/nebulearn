@@ -7,7 +7,7 @@ import Home from './pages/Home/Home'
 import Dashboard from './pages/Dashboard/Dashboard'
 import Course from './pages/CoursePage/Course'
 import Courses from './pages/Courses/Courses'
-
+import Statistics from './pages/Statistics/Statistics'
 
 const App = () => {
     return (
