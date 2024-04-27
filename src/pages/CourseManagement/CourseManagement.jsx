@@ -262,12 +262,21 @@ const CourseManagement = () => {
 export default CourseManagement
 
 
-// import React, { useState, useEffect } from 'react'
+
+
+
+
+
+// import React, { useState, useEffect, useRef } from 'react'
 // import './CourseManagement.css'
-// import { Table, Button, Modal } from 'antd'
+// import { Table, Button, Modal, Input, Space, Tag } from 'antd'
+// import Highlighter from 'react-highlight-words';
 // import { MdDeleteOutline } from "react-icons/md";
 // import { FaRegEdit } from "react-icons/fa";
+// import { FaSearch } from "react-icons/fa";
+// import { FaPlus } from 'react-icons/fa';
 // import axios from 'axios';
+// import AddCourseForm from '../../components/AddCourseForm/AddCourseForm';
 
 // const CourseManagement = () => {
 //   const [courses, setCourses] = useState([]);
@@ -275,11 +284,126 @@ export default CourseManagement
 //   useEffect(() => {
 //       Load();
 //   }, []);
-  
+
 //   async function Load() {
 //       const result = await axios.get("http://127.0.0.1:8000/courses/get_all_courses");
 //       setCourses(result.data);
 //   }
+
+//   const [searchText, setSearchText] = useState('');
+//   const [searchedColumn, setSearchedColumn] = useState('');
+//   const searchInput = useRef(null);
+
+//   const [isModalVisible, setIsModalVisible] = useState(false);
+
+//   const handleSearch = (selectedKeys, confirm, dataIndex) => {
+//     confirm();
+//     setSearchText(selectedKeys[0]);
+//     setSearchedColumn(dataIndex);
+//   };
+
+//   const handleReset = (clearFilters) => {
+//     clearFilters();
+//     setSearchText('');
+//   };
+  
+
+//   const getColumnSearchProps = (dataIndex) => ({
+//     filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters, close }) => (
+//       <div
+//         style={{
+//           padding: 8,
+//         }}
+//         onKeyDown={(e) => e.stopPropagation()}
+//       >
+//         <Input
+//           ref={searchInput}
+//           placeholder={`Search ${dataIndex}`}
+//           value={selectedKeys[0]}
+//           onChange={(e) => setSelectedKeys(e.target.value ? [e.target.value] : [])}
+//           onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
+//           style={{
+//             border: '1px solid var(--cyber-purple)',
+//             marginBottom: 8,
+//             display: 'block',
+//           }}
+//         />
+//         <Space>
+//           <Button
+//             type="primary"
+//             onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
+//             icon={<FaSearch/>}
+//             size="small"
+//             style={{
+//               backgroundColor: 'var(--cyber-purple)',
+//               width: 90,
+//             }}
+//           >
+//             Search
+//           </Button>
+//           <Button
+//             onClick={() => clearFilters && handleReset(clearFilters)}
+//             size="small"
+//             style={{
+//               width: 90,
+//             }}
+//           >
+//             Reset
+//           </Button>
+//           <Button
+//             type="link"
+//             size="small"
+//             onClick={() => {
+//               confirm({
+//                 closeDropdown: false,
+//               });
+//               setSearchText(selectedKeys[0]);
+//               setSearchedColumn(dataIndex);
+//             }}
+//           >
+//             Filter
+//           </Button>
+//           <Button
+//             type="link"
+//             size="small"
+//             onClick={() => {
+//               close();
+//             }}
+//           >
+//             close
+//           </Button>
+//         </Space>
+//       </div>
+//     ),
+//     filterIcon: (filtered) => (
+//       <FaSearch 
+//         style={{
+//           color: filtered ? 'var(--white)' : undefined,
+//         }}
+//       />
+//     ),
+//     onFilter: (value, record) =>
+//       record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()),
+//     onFilterDropdownOpenChange: (visible) => {
+//       if (visible) {
+//         setTimeout(() => searchInput.current?.select(), 100);
+//       }
+//     },
+//     render: (text) =>
+//       searchedColumn === dataIndex ? (
+//         <Highlighter
+//           highlightStyle={{
+//             backgroundColor: '#ffc069',
+//             padding: 0,
+//           }}
+//           searchWords={[searchText]}
+//           autoEscape
+//           textToHighlight={text ? text.toString() : ''}
+//         />
+//       ) : (
+//         text
+//       ),
+//   });
 
 //   const columns = [
 //     {
@@ -291,6 +415,8 @@ export default CourseManagement
 //       key: '2',
 //       title: 'Title',
 //       dataIndex: 'title',
+//       sorter: (a, b) => a.title.localeCompare(b.title),
+//       ...getColumnSearchProps('title'),
 //     },
 //     {
 //       key: '3',
@@ -301,11 +427,28 @@ export default CourseManagement
 //       key: '4',
 //       title: 'Difficulty',
 //       dataIndex: 'difficulty',
+//       filters: [
+//         {
+//           text: 'Begginner',
+//           value: 'begginner',
+//         },
+//         {
+//           text: 'Intermediate',
+//           value: 'intermediate',
+//         },
+//         {
+//           text: 'Advanced',
+//           value: 'advanced',
+//         }
+//       ],
+//       onFilter: (value, record) => record.difficulty === value,
+//       render: (text) => <Tag color={text === 'beginner' ? 'green' : text === 'intermediate' ? 'yellow' : 'red'}>{text}</Tag>,
 //     },
 //     {
 //       key: '5',
 //       title: 'Description',
 //       dataIndex: 'description',
+//       render: (text) => <p style={{width: '300px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{text}</p>,
 //     },
 //     {
 //       key: '6',
@@ -313,13 +456,21 @@ export default CourseManagement
 //       render: (record) => {
 //         return (
 //           <>
-//             <FaRegEdit onClick={() => handleEdit(record)} className='edit-icon'/>
-//             <MdDeleteOutline onClick={() => handleDelete(record)} className='delete-icon' style={{color: 'red', marginLeft: '1rem'}}/>
+//             <FaRegEdit onClick={() => handleEdit(record)} className='edit-icon' style={{color: 'blue', fontSize: '1.2rem'}}/>
+//             <MdDeleteOutline onClick={() => handleDelete(record)} className='delete-icon' style={{color: 'red', marginLeft: '1rem', fontSize: '1.2rem'}}/>
 //           </>
 //         )
 //       }
 //     }
 //   ]
+
+//   const handleAdd = () => {
+//     setIsModalVisible(true);
+//   }
+
+//   const handleCancel = () => {
+//     setIsModalVisible(false);
+//   }
 
 //   const handleDelete = (record) => {
 //     Modal.confirm({
@@ -333,20 +484,31 @@ export default CourseManagement
 //     })
 //   }
 
-//   const handleEdit = async () => {
+//   const handleEdit = () => {
     
 //   }
 
 //   return (
 //     <div className='course-management'>
-
-//       <Button>Add Course</Button>
+//       <button className='add-course-button' onClick={handleAdd}>
+//         <FaPlus className='add-icon'/> Add Course
+//       </button>
 //       <div className='course-management-body'>
 //         <Table 
 //           columns={columns}
-//           dataSource={courses}>
+//           dataSource={courses}
+//           style={{width: 'auto'}}>
 //         </Table>
-//       </div>    
+//       </div>
+//       <Modal
+//         title="Add Course"
+//         open={isModalVisible}
+//         onCancel={handleCancel}
+//         footer={null}
+//         style={{top: 20}}
+//         >
+//         <AddCourseForm />
+//       </Modal>
 //     </div>
 //   )
 // }

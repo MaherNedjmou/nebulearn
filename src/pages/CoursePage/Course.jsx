@@ -168,10 +168,10 @@ export default Course;
 //         }
 //     };
 
-    // const handleEnroll = async () => {
-    //     await axiosInstance.post(`course/selection`, { course_ids: [id] });
-    //     alert('Enrolled successfully!');
-    // };
+//     // const handleEnroll = async () => {
+//     //     await axiosInstance.post(`course/selection`, { course_ids: [id] });
+//     //     alert('Enrolled successfully!');
+//     // };
 
 //     const getUserRole = async () => {
 //         try {
