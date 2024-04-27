@@ -13,24 +13,25 @@ const Statistics = () => {
                 <div className="left-side">
                     <div className="nbr-students">
                         <div className="reg-students">
-                            <h3>Registered Students</h3>
-                            <h1>500</h1>
+                            <h2>Registered Students</h2>
+                            <h1 className='colored-span'>500</h1>
                         </div>
                         <div className="act-students"> 
-                            <h3>Active Students</h3>
-                            <h1>300</h1>
+                            <h2>Active Students</h2>
+                            <h1 className='colored-span'>300</h1>
                         </div>
                     </div>
                     <div className="high-scores">
                         <div className='left'>
-                            <h3>Highest Scores</h3>
+
+                            <h2>Highest Scores</h2>
                             <ScoreCard/>
                             <ScoreCard/>
                             <ScoreCard/>
                         </div>
                         <div className='right'>
-                            <h3>average Score</h3>
-                            <h1>2004</h1>
+                            <h1>Average Score</h1>
+                            <h1 className='colored-span'>2004</h1>
                         </div>
                     </div>
                 </div>
@@ -46,13 +47,8 @@ const Statistics = () => {
             </div>
 
             <div className="lower-section">
-                <div className="pie-chart-stat">
-                    <PieChartCompo/>
-                </div>
-
-                <div className="line-chart-stat">  
-                    <LineChartCompo/>
-                </div>
+                <PieChartCompo/>
+                <LineChartCompo/>
             </div>
         </div>
     )

@@ -5,10 +5,13 @@
     justify-content: center;
     width: 100vw;
     min-height: 100vh;
-    background-color: aqua;
-    gap: 2rem;
+    gap: 1rem;
     padding-left: 5rem;
-    
+    padding-bottom: 1rem;
+    background-image: radial-gradient( 125% 125% at 50% 0%,
+    black 0%,
+    #240046 30%,
+    black 80%)
 }
 
 .upper-section {
@@ -18,8 +21,6 @@
     justify-content: center;
     width: 90%;
     gap: 2rem;
-    padding: 2rem 0 2rem 0;
-    background-color: aquamarine;
     height: auto;
     margin-top:1rem;
 }
@@ -31,8 +32,6 @@
     justify-content: center;
     width: 90%;
     gap: 2rem;
-    padding: 2rem 0 2rem 0;
-    background-color: crimson;
     height: auto;
 }
 
@@ -43,11 +42,11 @@
     justify-content: space-between;
     width: 100%;
     gap: 2rem;
-    padding: 2rem 0 2rem 0;
-    background-color: black;
     height: auto;
+    color:var(--white);
 }
 
+.upper-section .left-side .nbr-students .act-students,
 .upper-section .left-side .nbr-students .reg-students {
     display: flex;
     flex-direction: column;
@@ -56,21 +55,12 @@
     width: 50%;
     gap: 2rem;
     padding: 2rem 0 2rem 0;
-    background-color: yellow;
     height: auto;
+    background: transparent;
+    border-radius: 14px;
+    border: 1.5px solid #565A73;
 }
 
-.upper-section .left-side .nbr-students .act-students {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 50%;
-    gap: 2rem;
-    padding: 2rem 0 2rem 0;
-    background-color: yellow;
-    height: auto;
-}
 
 .upper-section .left-side .high-scores {
     display: flex;
@@ -79,9 +69,11 @@
     justify-content: space-between;
     width: 100%;
     gap: 2rem;
-    padding: 2rem 0 2rem 0;
-    background-color: black;
     height: auto;
+    border-radius: 14px;
+    background: transparent;
+    border: 1.5px solid #565A73;
+    color:var(--white);
 }
 
 .upper-section .left-side .high-scores .left {
@@ -89,10 +81,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 50%;
+    width: 60%;
     gap: 2rem;
     padding: 2rem 0 2rem 0;
-    background-color: royalblue;
     height: auto;
 }
 
@@ -104,7 +95,6 @@
     width: 50%;
     gap: 2rem;
     padding: 2rem 0 2rem 0;
-    background-color: royalblue;
     height: auto;
 }
 
@@ -116,19 +106,39 @@
     width: 50%;
     gap: 2rem;
     padding: 2rem 0 2rem 0;
-    background-color: crimson;
-    height: 50vh;
+    height: 100%;
+    border-radius: 14px;
+    background: transparent;
+    border: 1.5px solid #565A73;
+    color:var(--white);
 }
 
 .lower-section {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: space-between;
     width: 90%;
     gap: 2rem;
-    padding: 2rem 0 2rem 0;
-    background-color: aquamarine;
     height: auto;
+}
+
+.lower-section :nth-child(1){
+    width: 35%;
+    padding: 0.5rem;
+}
+
+.lower-section :nth-child(1) h2{
+    width: 100%;
+}
+
+.lower-section :nth-child(2){
+    width: 65%;
+    padding: 0.5rem;
+}
+
+.lower-section :nth-child(2) h2{
+    width: 100%;
+    margin-bottom: 1.2rem;
 }
 
