@@ -4,12 +4,12 @@ import ScoreCard from '../../components/ScoreCard/ScoreCard'
 import CourseStat from '../../components/CourseStat/CourseStat'
 import PieChartCompo from '../../components/PieChartCompo/PieChartCompo'
 import LineChartCompo from '../../components/LineChartCompo/LineChartCompo'
-
+import ParticlesComponent from '../../components/ParticlesBg/ParticlesBg'
 const Statistics = () => {
     return (
         <div className='statistics'>
+            <ParticlesComponent/>
             <div className="upper-section">
-
                 <div className="left-side">
                     <div className="nbr-students">
                         <div className="reg-students">

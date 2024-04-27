@@ -8,10 +8,9 @@
     gap: 1rem;
     padding-left: 5rem;
     padding-bottom: 1rem;
-    background-image: radial-gradient( 125% 125% at 50% 0%,
-    black 0%,
-    #240046 30%,
-    black 80%)
+    background-image: radial-gradient( 125% 125% at 50% 0%, black 0%, #240046 30%, black 80%);
+    position: relative;
+    z-index: 1;
 }
 
 .upper-section {
@@ -141,4 +140,3 @@
     width: 100%;
     margin-bottom: 1.2rem;
 }
-
