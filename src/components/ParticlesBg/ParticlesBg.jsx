@@ -8,7 +8,6 @@ import './ParticlesBg.css';
 const ParticlesComponent = (props) => {
 
   const [init, setInit] = useState(false);
-  // this should be run only once per application lifetime
   useEffect(() => {
     initParticlesEngine(async (engine) => {
       await loadSlim(engine);
@@ -70,7 +69,7 @@ const ParticlesComponent = (props) => {
           density: {
             enable: true,
           },
-          value: 150,
+          value: 440,
         },
         opacity: {
           value: 1.0,

@@ -6,7 +6,7 @@
     justify-content: space-around;
     align-items: center;
     text-align: center;
-    background: var(--white);
+    background: rgba(255, 255, 255, 0.842);
     border: 2px solid var(--cyber-yellow);
     border-radius: 20px;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -23,7 +23,7 @@
 }
 
 .course-card span:nth-child(3){
-    color: var(--cyber-light-gray);
+    color: var(--cyber-gray);
     font-size: 16px;
 }
 

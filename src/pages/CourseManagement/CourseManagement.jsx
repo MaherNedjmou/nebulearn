@@ -7,6 +7,7 @@ import { FaRegEdit } from "react-icons/fa";
 import { FaSearch } from "react-icons/fa";
 import { FaPlus } from 'react-icons/fa';
 import AddCourseForm from '../../components/AddCourseForm/AddCourseForm';
+import EditCourseForm from '../../components/EditCourseForm/EditCourseForm';
 
 const CourseManagement = () => {
   const [dataSource, setDataSource] = useState([
@@ -41,6 +42,7 @@ const CourseManagement = () => {
   const searchInput = useRef(null);
 
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isEditModalVisible, setIsEditModalVisible] = useState(false);
 
   const handleSearch = (selectedKeys, confirm, dataIndex) => {
     confirm();
@@ -52,6 +54,7 @@ const CourseManagement = () => {
     clearFilters();
     setSearchText('');
   };
+  
   
 
   const getColumnSearchProps = (dataIndex) => ({
@@ -229,8 +232,12 @@ const CourseManagement = () => {
     })
   }
 
-  const handleEdit = () => {
-    
+  const handleEdit = (record) => {
+    setIsEditModalVisible(true);
+    setSelectedCourse(record);
+  }
+  const handleCancelEdit = () => {
+    setIsEditModalVisible(false);
   }
 
 
@@ -254,6 +261,15 @@ const CourseManagement = () => {
         style={{top: 20}}
         >
         <AddCourseForm />
+      </Modal>
+      <Modal
+        title="Edit Course"
+        open={isEditModalVisible}
+        onCancel={handleCancelEdit}
+        footer={null}
+        style={{top: 20}}
+      >
+        <EditCourseForm/>
       </Modal>
     </div>
   )

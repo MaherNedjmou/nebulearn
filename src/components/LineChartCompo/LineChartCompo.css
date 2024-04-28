@@ -1,5 +1,5 @@
 .line-chart{
     border-radius: 14px;
-    border: 1.5px solid #565A73;
+    border: 1px solid var(--cyber-yellow);
     color: var(--white);
 }

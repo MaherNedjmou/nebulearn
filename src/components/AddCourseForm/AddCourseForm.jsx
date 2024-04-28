@@ -19,6 +19,8 @@ const AddCourseForm = () => {
     })
 
     const onSubmit = (data) => {
+        const courseCover= data.course_cover.name
+        data.course_cover = `/course_images/${courseCover}`
         console.log(data)
         reset()
     }
@@ -58,6 +60,7 @@ const AddCourseForm = () => {
             <p className='error'>{errors.course_topic?.message}</p>
 
             <select className='field-add-course' name='course_difficulty' {...register('course_difficulty')}>
+                <option value='' disabled>Select Course Difficulty</option>
                 {difficulties.map((difficulty) => (
                     <option key={difficulty.value} value={difficulty.value}>{difficulty.label}</option>
                 ))}

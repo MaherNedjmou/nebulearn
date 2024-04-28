@@ -64,3 +64,10 @@
 .ant-modal .ant-modal-close:hover{
     color:var(--cyber-yellow);
 }
+
+:where(.css-dev-only-do-not-override-1kuana8).ant-modal-confirm .ant-modal-confirm-title {
+    color: var(--white);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.5;
+}

@@ -57,7 +57,7 @@
     height: auto;
     background: transparent;
     border-radius: 14px;
-    border: 1.5px solid #565A73;
+    border: 1px solid var(--cyber-yellow);
 }
 
 
@@ -71,7 +71,7 @@
     height: auto;
     border-radius: 14px;
     background: transparent;
-    border: 1.5px solid #565A73;
+    border: 1px solid var(--cyber-yellow);
     color:var(--white);
 }
 
@@ -108,7 +108,7 @@
     height: 100%;
     border-radius: 14px;
     background: transparent;
-    border: 1.5px solid #565A73;
+    border: 1px solid var(--cyber-yellow);
     color:var(--white);
 }
 
