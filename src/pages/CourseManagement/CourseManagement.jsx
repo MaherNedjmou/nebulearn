@@ -231,11 +231,13 @@ const CourseManagement = () => {
       }
     })
   }
+  
 
   const handleEdit = (record) => {
     setIsEditModalVisible(true);
-    setSelectedCourse(record);
+    // setSelectedCourse(record);
   }
+
   const handleCancelEdit = () => {
     setIsEditModalVisible(false);
   }

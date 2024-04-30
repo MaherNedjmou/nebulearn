@@ -124,25 +124,25 @@ const AddCourseForm = () => {
         setImage(e.target.files[0]); 
     };
 
-    // const onSubmit = async (data) => {
-    //     try {
-    //         const formData = new FormData();
-    //         for (const key in data) {
-    //             formData.append(key, data[key]);
-    //         }
-    //         formData.append('image', image); 
+    const onSubmit = async (data) => {
+        // try {
+        //     const formData = new FormData();
+        //     for (const key in data) {
+        //         formData.append(key, data[key]);
+        //     }
+        //     formData.append('image', image); 
 
-    //         const response = await axios.post('http://127.0.0.1:8000/courses/create', formData, {
-    //             headers: {
-    //                 'Content-Type': 'multipart/form-data'
-    //             }
-    //         });
-    //         console.log(response.data);
-    //         reset();
-    //     } catch (error) {
-    //         console.error('Error uploading course data:', error);
-    //     }
-    // };
+        //     const response = await axios.post('http://127.0.0.1:8000/courses/create', formData, {
+        //         headers: {
+        //             'Content-Type': 'multipart/form-data'
+        //         }
+        //     });
+        //     console.log(response.data);
+        //     reset();
+        // } catch (error) {
+        //     console.error('Error uploading course data:', error);
+        // }
+    };
 
     const difficulties = [
         { value: 'beginner', label: 'Beginner' },
