@@ -305,6 +305,7 @@ export default CourseManagement
 // import { FaPlus } from 'react-icons/fa';
 // import axios from 'axios';
 // import AddCourseForm from '../../components/AddCourseForm/AddCourseForm';
+// import EditCourseForm from '../../components/EditCourseForm/EditCourseForm';
 
 // const CourseManagement = () => {
 //   const [courses, setCourses] = useState([]);
@@ -323,6 +324,8 @@ export default CourseManagement
 //   const searchInput = useRef(null);
 
 //   const [isModalVisible, setIsModalVisible] = useState(false);
+//   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
+//   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
 //   const handleSearch = (selectedKeys, confirm, dataIndex) => {
 //     confirm();
@@ -334,6 +337,7 @@ export default CourseManagement
 //     clearFilters();
 //     setSearchText('');
 //   };
+  
   
 
 //   const getColumnSearchProps = (dataIndex) => ({
@@ -484,7 +488,7 @@ export default CourseManagement
 //       render: (record) => {
 //         return (
 //           <>
-//             <FaRegEdit onClick={() => handleEdit(record)} className='edit-icon' style={{color: 'blue', fontSize: '1.2rem'}}/>
+//             <FaRegEdit onClick={() => handleEdit(record.id)} className='edit-icon' style={{color: 'blue', fontSize: '1.2rem'}}/>
 //             <MdDeleteOutline onClick={() => handleDelete(record)} className='delete-icon' style={{color: 'red', marginLeft: '1rem', fontSize: '1.2rem'}}/>
 //           </>
 //         )
@@ -498,6 +502,7 @@ export default CourseManagement
 
 //   const handleCancel = () => {
 //     setIsModalVisible(false);
+//     setIsEditModalOpen(false);
 //   }
 
 //   const handleDelete = (record) => {
@@ -512,15 +517,28 @@ export default CourseManagement
 //     })
 //   }
 
-//   const handleEdit = () => {
-    
+//   const [selectedCourse, setSelectedCourse] = useState(null);
+  
+//   const getCourseData = (courseId) => {
+//     return courses.find((course) => course.id === courseId);
+//   };
+
+//   const handleEdit = (courseId) => {
+//     const course = getCourseData(courseId);
+//     setSelectedCourse(course);
+//     setIsEditModalVisible(true);
 //   }
+
+//   const handleCancelEdit = () => {
+//     setIsEditModalVisible(false);
+//   }
+
 
 //   return (
 //     <div className='course-management'>
 //       <button className='add-course-button' onClick={handleAdd}>
-//         <FaPlus className='add-icon'/> Add Course
-//       </button>
+//         <FaPlus className='add-icon'/>
+//         Add Course</button>
 //       <div className='course-management-body'>
 //         <Table 
 //           columns={columns}
@@ -537,6 +555,17 @@ export default CourseManagement
 //         >
 //         <AddCourseForm />
 //       </Modal>
+//       {isEditModalVisible && 
+//             <Modal
+//             title="Edit Course"
+//             open={isEditModalVisible}
+//             onCancel={handleCancelEdit}
+//             footer={null}
+//             style={{top: 20}}
+//           >
+//             {selectedCourse && <EditCourseForm course={selectedCourse} />}
+//           </Modal>}
+
 //     </div>
 //   )
 // }
