@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import './EditCourseForm.css';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -12,34 +12,12 @@ const schema = yup.object().shape({
     description: yup.string(),
 });
 
-const EditCourseForm = () => {
-    const [image, setImage] = useState(null); 
+const EditCourseForm = ({ course }) => {
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: yupResolver(schema)
     });
 
-    const handleImageChange = (e) => {
-        setImage(e.target.files[0]); 
-    };
-
     const onSubmit = async (data) => {
-        // try {
-        //     const formData = new FormData();
-        //     for (const key in data) {
-        //         formData.append(key, data[key]);
-        //     }
-        //     formData.append('image', image); 
-
-        //     const response = await axios.post('http://127.0.0.1:8000/courses/create', formData, {
-        //         headers: {
-        //             'Content-Type': 'multipart/form-data'
-        //         }
-        //     });
-        //     console.log(response.data);
-        //     reset();
-        // } catch (error) {
-        //     console.error('Error uploading course data:', error);
-        // }
         console.log(data);
     };
 
@@ -49,26 +27,83 @@ const EditCourseForm = () => {
         { value: 'advanced', label: 'Advanced' },
     ];
 
+    const [image, setImage] = useState(null);
+    const hiddenFileInput = useRef(null);
+
+    const handleImageChange = (event) => {
+        const file = event.target.files[0];
+        const imgname = event.target.files[0].name;
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onloadend = () => {
+            const img = new Image();
+            img.src = reader.result;
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                const maxSize = Math.max(img.width, img.height);
+                canvas.width = maxSize;
+                canvas.height = maxSize;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(
+                    img,
+                    (maxSize - img.width) / 2,
+                    (maxSize - img.height) / 2
+                );
+                canvas.toBlob(
+                    (blob) => {
+                        const file = new File([blob], imgname, {
+                        type: "image/png",
+                        lastModified: Date.now(),
+                        }); 
+                        console.log(file);
+                        setImage(file);
+                    },
+                    "image/jpeg",
+                    0.8
+                );
+            };
+        };
+    };
+
+
     return (
         <div>
             <form onSubmit={handleSubmit(onSubmit)} className="add-course-form">
-                <input type="text" className='field-add-course' {...register('title')} placeholder="Course Title" />
+                <input type="text" className='field-add-course' {...register('title', { value: course.title })} placeholder="Course Title" />
                 {errors.title && <p>{errors.title.message}</p>}
 
-                <input type="text" className='field-add-course' {...register('topic')} placeholder="Course Topic" />
+                <input type="text" className='field-add-course' {...register('topic', { value: course.topic })} placeholder="Course Topic" />
                 {errors.topic && <p>{errors.topic.message}</p>}
 
-                <select className='field-add-course' {...register('difficulty')}>
-                    <option value={''} disabled selected>Select Difficulty</option>
+                <select className='field-add-course' {...register('difficulty', { value: course.difficulty} )} defaultValue={''}>
+                    <option disabled>Select Difficulty</option>
                     {difficulties.map(difficulty => (
                         <option key={difficulty.value} value={difficulty.value}>{difficulty.label}</option>
                     ))}
                 </select>
                 {errors.difficulty && <p>{errors.difficulty.message}</p>}
 
-                <textarea type="text" className='textarea-add-course' name='description' placeholder='Course Description' {...register('description')} />
+                <textarea type="text" className='textarea-add-course' name='description' placeholder='Course Description' {...register('description', { value: course.description })} />
 
-                <input type="file" accept="image/*" onChange={handleImageChange} />
+                <div className="box-decoration">
+                    <label htmlFor="image-upload-input" className="image-upload-label">
+                        {image ? image.name : "Choose a course cover"}
+                    </label>
+                    <div style={{ cursor: "pointer" }}>
+                        {image ? (
+                            <img src={URL.createObjectURL(image)} alt="upload image" className="img-display-after" />
+                        ) : (
+                            <img src="./photo.png" alt="upload image" className="img-display-before" />
+                        )}
+                        <input
+                            id="image-upload-input"
+                            type="file"
+                            onChange={handleImageChange}
+                            ref={hiddenFileInput}
+                            style={{ display: "none" }}
+                        />
+                    </div>
+                </div>
 
                 <button type="submit" className='add-course-btn'>Add</button>
             </form>

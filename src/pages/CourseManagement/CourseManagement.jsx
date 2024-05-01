@@ -17,7 +17,7 @@ const CourseManagement = () => {
       title: 'Introduction to Java',
       topic: 'Programming Language',
       difficulty: 'beginner',
-      description: 'description 1: this is the description of course 1 il est tres jaaj ',
+      description: 'description 1: this is the description of course 1 doing it for the tests ',
     },
     {
       key: 2,
@@ -43,6 +43,7 @@ const CourseManagement = () => {
 
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   const handleSearch = (selectedKeys, confirm, dataIndex) => {
     confirm();
@@ -205,7 +206,7 @@ const CourseManagement = () => {
       render: (record) => {
         return (
           <>
-            <FaRegEdit onClick={() => handleEdit(record)} className='edit-icon' style={{color: 'blue', fontSize: '1.2rem'}}/>
+            <FaRegEdit onClick={() => handleEdit(record.id)} className='edit-icon' style={{color: 'blue', fontSize: '1.2rem'}}/>
             <MdDeleteOutline onClick={() => handleDelete(record)} className='delete-icon' style={{color: 'red', marginLeft: '1rem', fontSize: '1.2rem'}}/>
           </>
         )
@@ -219,6 +220,7 @@ const CourseManagement = () => {
 
   const handleCancel = () => {
     setIsModalVisible(false);
+    setIsEditModalOpen(false);
   }
 
   const handleDelete = (record) => {
@@ -231,11 +233,17 @@ const CourseManagement = () => {
       }
     })
   }
-  
 
-  const handleEdit = (record) => {
+  const [selectedCourse, setSelectedCourse] = useState(null);
+  
+  const getCourseData = (courseId) => {
+    return dataSource.find((course) => course.id === courseId);
+  };
+
+  const handleEdit = (courseId) => {
+    const course = getCourseData(courseId);
+    setSelectedCourse(course);
     setIsEditModalVisible(true);
-    // setSelectedCourse(record);
   }
 
   const handleCancelEdit = () => {
@@ -264,15 +272,17 @@ const CourseManagement = () => {
         >
         <AddCourseForm />
       </Modal>
-      <Modal
-        title="Edit Course"
-        open={isEditModalVisible}
-        onCancel={handleCancelEdit}
-        footer={null}
-        style={{top: 20}}
-      >
-        <EditCourseForm/>
-      </Modal>
+      {isEditModalVisible && 
+            <Modal
+            title="Edit Course"
+            open={isEditModalVisible}
+            onCancel={handleCancelEdit}
+            footer={null}
+            style={{top: 20}}
+          >
+            {selectedCourse && <EditCourseForm course={selectedCourse} />}
+          </Modal>}
+
     </div>
   )
 }

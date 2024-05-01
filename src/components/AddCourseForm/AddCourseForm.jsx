@@ -1,106 +1,4 @@
-// import React, { useState } from 'react'
-// import './AddCourseForm.css'
-// import { useForm, Controller } from 'react-hook-form'
-// import { yupResolver } from '@hookform/resolvers/yup'
-// import * as yup from 'yup'
-// import { Image, Upload } from 'antd'
-
-// const schema = yup.object().shape({
-//     course_title: yup.string().required('Course title is required'),
-//     course_topic: yup.string().required('Course topic is required'),
-//     course_difficulty: yup.string().required('Course difficulty is required'),
-//     course_description: yup.string(),
-//     course_cover: yup.mixed(),
-// })
-
-// const AddCourseForm = () => {
-//     const { register, handleSubmit, formState: { errors }, control, reset } = useForm({
-//         resolver: yupResolver(schema)
-//     })
-
-//     const onSubmit = (data) => {
-//         const courseCover= data.course_cover.name
-//         data.course_cover = `/course_images/${courseCover}`
-//         console.log(data)
-//         reset()
-//     }
-
-//     const difficulties = [
-//         { value: 'beginner', label: 'Beginner' },
-//         { value: 'intermediate', label: 'Intermediate' },
-//         { value: 'advanced', label: 'Advanced' },
-//     ]
-
-//     const [previewOpen, setPreviewOpen] = useState(false);
-//     const [previewImage, setPreviewImage] = useState('');
-
-//     const getBase64 = (file) => {
-//         return new Promise((resolve, reject) => {
-//             const reader = new FileReader();
-//             reader.readAsDataURL(file);
-//             reader.onload = () => resolve(reader.result);
-//             reader.onerror = error => reject(error);
-//         });
-//     }
-
-//     const handlePreview = async (file) => {
-//         if (!file.url && !file.preview) {
-//             file.preview = await getBase64(file.originFileObj);
-//         }
-//         setPreviewImage(file.url || file.preview);
-//         setPreviewOpen(true);
-//     };
-    
-//     return (
-//         <form onSubmit={handleSubmit(onSubmit)} className="add-course-form">
-//             <input type="text" className='field-add-course' name='course_title' placeholder='Course Title' {...register('course_title')} />
-//             <p className='error'>{errors.course_title?.message}</p>
-
-//             <input type="text" className='field-add-course' name='course_topic' placeholder='Course Topic' {...register('course_topic')} />
-//             <p className='error'>{errors.course_topic?.message}</p>
-
-//             <select className='field-add-course' name='course_difficulty' {...register('course_difficulty')}>
-//                 <option value='' disabled>Select Course Difficulty</option>
-//                 {difficulties.map((difficulty) => (
-//                     <option key={difficulty.value} value={difficulty.value}>{difficulty.label}</option>
-//                 ))}
-//             </select>
-
-//             <textarea type="text" className='textarea-add-course' name='course_description' placeholder='Course Description' {...register('course_description')} />
-
-//             <Controller 
-//                 name="course_cover"
-//                 control={control}
-//                 render={({ field }) => (
-//                     <Upload className='upload-cover' listType="picture-card" maxCount={1} type='/image/*'
-//                         action={"https://api.escuelajs.co/api/v1/files/upload"}     // MOCK_API , replace with your API endpoint (where storing images)
-//                         method='POST' onChange={({ fileList }) => field.onChange(fileList[0])}
-//                         onPreview={handlePreview} >
-//                         Click or a drag a cover
-//                         <i className='bx bx-upload'></i>
-//                     </Upload>
-//                 )}
-//             />
-//             {previewImage && (
-//                 <Image wrapperStyle={{ display: 'none'}}
-//                 preview={{ visible: previewOpen,
-//                     onVisibleChange: (visible) => setPreviewOpen(visible),
-//                     afterOpenChange: (visible) => !visible && setPreviewImage(''),
-//                 }}
-//                 src={previewImage}/>
-//             )}
-            
-//             <button type='submit' className='add-course-btn'>Add</button>
-//         </form>
-//     )
-// }
-
-// export default AddCourseForm
-
-
-
-
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import './AddCourseForm.css';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -115,15 +13,9 @@ const schema = yup.object().shape({
 });
 
 const AddCourseForm = () => {
-    const [image, setImage] = useState(null); 
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: yupResolver(schema)
     });
-
-    const handleImageChange = (e) => {
-        setImage(e.target.files[0]); 
-    };
-
     const onSubmit = async (data) => {
         // try {
         //     const formData = new FormData();
@@ -150,27 +42,85 @@ const AddCourseForm = () => {
         { value: 'advanced', label: 'Advanced' },
     ];
 
+    const [image, setImage] = useState(null);
+    const hiddenFileInput = useRef(null);
+  
+    const handleImageChange = (event) => {
+      const file = event.target.files[0];
+      const imgname = event.target.files[0].name;
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onloadend = () => {
+        const img = new Image();
+        img.src = reader.result;
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxSize = Math.max(img.width, img.height);
+          canvas.width = maxSize;
+          canvas.height = maxSize;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(
+            img,
+            (maxSize - img.width) / 2,
+            (maxSize - img.height) / 2
+          );
+          canvas.toBlob(
+            (blob) => {
+              const file = new File([blob], imgname, {
+                type: "image/png",
+                lastModified: Date.now(),
+              });
+  
+              console.log(file);
+              setImage(file);
+            },
+            "image/jpeg",
+            0.8
+          );
+        };
+      };
+    };
+
     return (
         <div>
             <form onSubmit={handleSubmit(onSubmit)} className="add-course-form">
                 <input type="text" className='field-add-course' {...register('title')} placeholder="Course Title" />
-                {errors.title && <p>{errors.title.message}</p>}
+                {errors.title && <p className='error'>{errors.title.message}</p>}
 
                 <input type="text" className='field-add-course' {...register('topic')} placeholder="Course Topic" />
-                {errors.topic && <p>{errors.topic.message}</p>}
+                {errors.topic && <p className='error'>{errors.topic.message}</p>}
 
-                <select className='field-add-course' {...register('difficulty')}>
-                    <option value={''} disabled selected>Select Difficulty</option>
+                <select className='field-add-course' {...register('difficulty')} defaultValue={''}>
+                    <option disabled>Select Difficulty</option>
                     {difficulties.map(difficulty => (
                         <option key={difficulty.value} value={difficulty.value}>{difficulty.label}</option>
                     ))}
                 </select>
-                {errors.difficulty && <p>{errors.difficulty.message}</p>}
+                {errors.difficulty && <p className='error'>{errors.difficulty.message}</p>}
 
                 <textarea type="text" className='textarea-add-course' name='description' placeholder='Course Description' {...register('description')} />
 
-                <input type="file" accept="image/*" onChange={handleImageChange} />
+                {/* <input type="file" className='field-add-course' onChange={handleImageChange}/> */}
 
+                <div className="box-decoration">
+                  <label htmlFor="image-upload-input" className="image-upload-label">
+                    {image ? image.name : "Choose a course cover"}
+                  </label>
+                  <div style={{ cursor: "pointer" }}>
+                    {image ? (
+                      <img src={URL.createObjectURL(image)} alt="upload image" className="img-display-after" />
+                    ) : (
+                      <img src="./photo.png" alt="upload image" className="img-display-before" />
+                    )}
+                    <input
+                      id="image-upload-input"
+                      type="file"
+                      onChange={handleImageChange}
+                      ref={hiddenFileInput}
+                      style={{ display: "none" }}
+                    />
+                  </div>
+                </div>
                 <button type="submit" className='add-course-btn'>Add</button>
             </form>
         </div>
