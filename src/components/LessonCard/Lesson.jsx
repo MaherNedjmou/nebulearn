@@ -22,12 +22,20 @@ const customStyles = {
     },
 };
 
-const Lesson = ({ type, createdTime, title, estimatedTime, onClickLesson}) => {
+const Lesson = ({content, title, estimatedTime, onClickLesson, onComplete, index}) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isCompleted, setIsCompleted] = useState(false);
 
     const handleClick = () => {
         setIsModalOpen(!isModalOpen);
         onClickLesson && onClickLesson(); 
+    };
+
+    const handleLessonCompletion = () => {
+        if (!isCompleted) { 
+            onComplete(index);
+            setIsCompleted(true);
+        }
     };
 
     return (
@@ -47,7 +55,7 @@ const Lesson = ({ type, createdTime, title, estimatedTime, onClickLesson}) => {
                 style={customStyles}
                 contentLabel="Lesson Content"
             >
-                <LessonContent content={<LessonContent />} onClose={() => setIsModalOpen(false)} /> 
+                <LessonContent content={content} onClose={() => setIsModalOpen(false)} onComplete={handleLessonCompletion} /> 
             </Modal>
         </div>
     );

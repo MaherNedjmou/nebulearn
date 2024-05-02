@@ -44,13 +44,20 @@ const lessonsAndGamesData = [
 
 
 const LessonsAndGames = () => {
+  const [unlockedIndex, setUnlockedIndex] = useState(0);
+  const [completedIndexes, setCompletedIndexes] = useState([]);
 
-  const [completedItems, setCompletedItems] = useState([]);
+
   lessonsAndGamesData.sort((a, b) => new Date(a.createdTime) - new Date(b.createdTime));
-
-  const isCompleted = (item) => {
-    return completedItems.some((completedItem) => completedItem.key === item.key);
-  }
+  
+  const handleItemCompletion = (completedItemIndex) => {
+    if (completedItemIndex === unlockedIndex && !completedIndexes.includes(completedItemIndex)) {
+      setUnlockedIndex(unlockedIndex + 1);
+      setCompletedIndexes([...completedIndexes, completedItemIndex]);
+    }
+  };
+  
+  
   
 
   return (
@@ -58,8 +65,10 @@ const LessonsAndGames = () => {
       <div className='content-section'>
         <ul>
           {lessonsAndGamesData.map((item, index) => (
-            <li key={item.createdTime} className={index === 0 || isCompleted(item) ? '' : 'locked-item'}>
-              {item.type === 'lesson' ? <Lesson {...item} /> : <Game {...item}/>}
+            <li key={item.createdTime} className={index > unlockedIndex && !completedIndexes.includes(index - 1) ? 'locked-item' : ''}>
+              {item.type === 'lesson' ? 
+              <Lesson {...item} onComplete={handleItemCompletion} index={index}/> : 
+              <Game {...item} onComplete={handleItemCompletion} index={index}/>}
             </li>
           ))}
         </ul>

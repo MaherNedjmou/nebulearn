@@ -35,4 +35,5 @@
 .locked-item {
     pointer-events: none;
     opacity: 0.5;
+    text-decoration: line-through;
 }

@@ -1,10 +1,10 @@
 import './LessonContent.css'
 
-const LessonContent = ({ content, onClose }) => {
+const LessonContent = ({ content, onClose, onComplete }) => {
   return (
     <div className='lesson-content'>
-      LESSON CONTENT
-      <button onClick={onClose}>Done</button>
+      {content}
+      <button onClick={()=>{onClose(); onComplete()}}>Done</button>
     </div>
   )
 }

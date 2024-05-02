@@ -1,10 +1,10 @@
 import './GameContent.css'
 
-const GameContent = ({ content , onClose}) => {
+const GameContent = ({ content , onClose, onComplete}) => {
   return (
     <div className='game-content'>
-      GAME CONTENT
-      <button onClick={onClose}>Close</button>
+      {content}
+      <button onClick={()=>{onClose(); onComplete()}}>Done</button>
     </div>
   )
 }
