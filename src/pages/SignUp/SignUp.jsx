@@ -33,7 +33,7 @@ const SignUp = () => {
                     >
                         {role === "student" ? <SignUpStudent /> : <SignUpTeacher />}
                     </motion.div>
-                    <p className='login-link'>Already have an account?<Link to={'/login'}> Log in</Link></p>
+                    <p className='login-link'>Already have an account? <Link to={'/login'}>Log in</Link></p>
                 </div>
                 <Link className='take-me-home' to={'/'} >
                     <i className='bx bxs-home'></i>
