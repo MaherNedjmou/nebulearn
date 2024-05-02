@@ -1,49 +1,56 @@
+import { useState } from 'react';
 import './Lesson.css'
 import { MdOutlinePlayLesson } from "react-icons/md";
+import Modal from 'react-modal'; 
+import LessonContent from '../LessonContent/LessonContent';
 
-const Lesson = () => {
 
+Modal.setAppElement('#root'); 
+const customStyles = {
+    content: {
+        top: '50%',
+        left: '50%',
+        right: 'auto',
+        bottom: 'auto',
+        marginRight: '-50%',
+        transform: 'translate(-50%, -50%)',
+        border: 'none',
+        width: '80%',
+        height: '80%',
+        boxShadow: '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
+        background: 'var(--cyber-light-gray)'
+    },
+};
+
+const Lesson = ({ type, createdTime, title, estimatedTime, onClickLesson}) => {
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const handleClick = () => {
+        setIsModalOpen(!isModalOpen);
+        onClickLesson && onClickLesson(); 
+    };
 
     return (
         <div className='lesson'>
-
             <div className='lesson-header'>
-                <div className="play-icon">
-                    <MdOutlinePlayLesson />
+                <div className="lesson-left">
+                    <div className="play-icon" onClick={handleClick}>
+                        <MdOutlinePlayLesson />
+                    </div>
+                    <p>Lesson : {title}</p>
                 </div>
-                <p>lesson title</p>
+                <p style={{ marginRight: '1rem' }}>{estimatedTime}</p>
             </div>
-
-            {/* <div className='lesson-content'>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Explicabo recusandae rerum dolorum, ipsa cumque ipsum minima, animi natus nihil laudantium amet obcaecati, labore atque mollitia eligendi nobis reiciendis! Quisquam, reiciendis.</p>
-            </div> */}
-
+            <Modal
+                isOpen={isModalOpen}
+                onRequestClose={() => setIsModalOpen(false)}
+                style={customStyles}
+                contentLabel="Lesson Content"
+            >
+                <LessonContent content={<LessonContent />} onClose={() => setIsModalOpen(false)} /> 
+            </Modal>
         </div>
-    )
+    );
+};
 
-}
-
-export default Lesson
-
-
-// import { MdOutlinePlayLesson } from "react-icons/md";
-// import './Lesson.css'
-// const Lesson = ({title, content}) => {
-
-//     return (
-//         <div className='lesson'>
-//             <div className='lesson-header'>
-//                 <div className="play-icon">
-//                     <MdOutlinePlayLesson />
-//                 </div>
-//                 <p>{title}</p>
-//             </div>
-
-//             <div className='lesson-content'>
-//                 <p>{content}</p>
-//             </div>
-//         </div>
-//     )
-// }
-
-// export default Lesson
+export default Lesson;

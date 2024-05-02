@@ -1,5 +1,5 @@
 .courses{
-    background-image: radial-gradient( 125% 125% at 50% 0%, var(--cyber-purple) 0%, #240046 30%, var(--cyber-purple) 80%);
+    background: radial-gradient( 125% 125% at 50% 80%, var(--cyber-purple) 0%, #240046 50%, var(--cyber-purple) 100%) fixed no-repeat center center;
     display: flex;
     flex-direction: column;
     justify-content: center;

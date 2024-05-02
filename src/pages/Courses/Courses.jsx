@@ -1,6 +1,7 @@
 import React from 'react'
 import './Courses.css'
 import CourseCard from '../../components/CourseCard/CourseCard'
+import ParticlesComponent from '../../components/ParticlesBg/ParticlesBg'
 
 const Courses = () => {
     const courses = [
@@ -41,6 +42,7 @@ const Courses = () => {
     ]
     return (
         <div className='courses'>
+            <ParticlesComponent/>
             <h1>Courses</h1>
             <div className='card-container'>
                 {courses.map((course) => (

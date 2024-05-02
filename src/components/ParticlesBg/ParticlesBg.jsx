@@ -69,7 +69,7 @@ const ParticlesComponent = (props) => {
           density: {
             enable: true,
           },
-          value: 440,
+          value: 400,
         },
         opacity: {
           value: 1.0,

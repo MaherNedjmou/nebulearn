@@ -12,6 +12,7 @@
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     padding: 0px 5px 0.8rem 5px;
     text-decoration: none;
+    z-index: 2;
 }
 
 .course-card span:nth-child(1){
@@ -48,5 +49,4 @@
 
 .btn-enroll:hover{
     background-image: linear-gradient(to right, var(--cyber-blue) 0%, var(--cyber-purple) 100%);
-    border: 1px solid #4C8BF5;
 }

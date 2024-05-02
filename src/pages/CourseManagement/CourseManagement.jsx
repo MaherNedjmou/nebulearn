@@ -41,9 +41,9 @@ const CourseManagement = () => {
   const [searchedColumn, setSearchedColumn] = useState('');
   const searchInput = useRef(null);
 
-  const [isModalVisible, setIsModalVisible] = useState(false);
-  const [isEditModalVisible, setIsEditModalVisible] = useState(false);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isModalVisible, setIsModalVisible] = useState(false);            
+  const [isEditModalVisible, setIsEditModalVisible] = useState(false);     
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);            
 
   const handleSearch = (selectedKeys, confirm, dataIndex) => {
     confirm();
@@ -220,7 +220,6 @@ const CourseManagement = () => {
 
   const handleCancel = () => {
     setIsModalVisible(false);
-    setIsEditModalOpen(false);
   }
 
   const handleDelete = (record) => {
@@ -240,7 +239,7 @@ const CourseManagement = () => {
     return dataSource.find((course) => course.id === courseId);
   };
 
-  const handleEdit = (courseId) => {
+  const handleEdit = (courseId) => {          //edit course button => table line 209
     const course = getCourseData(courseId);
     setSelectedCourse(course);
     setIsEditModalVisible(true);
@@ -248,6 +247,7 @@ const CourseManagement = () => {
 
   const handleCancelEdit = () => {
     setIsEditModalVisible(false);
+    setIsEditModalOpen(false);
   }
 
 

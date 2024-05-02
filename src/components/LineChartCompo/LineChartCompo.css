@@ -2,4 +2,5 @@
     border-radius: 14px;
     border: 1px solid var(--cyber-yellow);
     color: var(--white);
+    z-index: 2;
 }
