@@ -323,9 +323,9 @@ export default CourseManagement
 //   const [searchedColumn, setSearchedColumn] = useState('');
 //   const searchInput = useRef(null);
 
-//   const [isModalVisible, setIsModalVisible] = useState(false);
-//   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
-//   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+//   const [isModalVisible, setIsModalVisible] = useState(false);            
+//   const [isEditModalVisible, setIsEditModalVisible] = useState(false);     
+//   const [isEditModalOpen, setIsEditModalOpen] = useState(false); 
 
 //   const handleSearch = (selectedKeys, confirm, dataIndex) => {
 //     confirm();
@@ -502,7 +502,6 @@ export default CourseManagement
 
 //   const handleCancel = () => {
 //     setIsModalVisible(false);
-//     setIsEditModalOpen(false);
 //   }
 
 //   const handleDelete = (record) => {
@@ -531,6 +530,7 @@ export default CourseManagement
 
 //   const handleCancelEdit = () => {
 //     setIsEditModalVisible(false);
+//     setIsEditModalOpen(false);
 //   }
 
 

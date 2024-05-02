@@ -78,3 +78,42 @@ const LessonsAndGames = () => {
 }
 
 export default LessonsAndGames
+
+
+
+
+
+
+// import { useState, useEffect } from 'react';
+// import Lesson from '../../components/LessonCard/Lesson'
+// import Game from '../../components/Game/Game'
+// import './LessonsAndGames.css'
+
+
+
+// const LessonsAndGames = ({lessons}) => {
+
+//   const [completedItems, setCompletedItems] = useState([]);
+//   lessonsAndGamesData.sort((a, b) => new Date(a.createdTime) - new Date(b.createdTime));
+
+//   const isCompleted = (item) => {
+//     return completedItems.some((completedItem) => completedItem.key === item.key);
+//   }
+  
+
+//   return (
+//     <div className="lessons-and-games">
+//       <div className='content-section'>
+//         <ul>
+//           {lessons.map((item, index) => (
+//             <li key={item.createdTime} className={index === 0 || isCompleted(item) ? '' : 'locked-item'}>
+//               {item.type === 'lesson' ? <Lesson {...item} /> : <Game {...item}/>}
+//             </li>
+//           ))}
+//         </ul>
+//       </div>
+//     </div>
+//   )
+// }
+
+// export default LessonsAndGames

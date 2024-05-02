@@ -13,12 +13,30 @@ const schema = yup.object().shape({
 });
 
 const EditCourseForm = ({ course }) => {
-    const { register, handleSubmit, formState: { errors } } = useForm({
+    const { register, handleSubmit, formState: { errors }, reset } = useForm({
         resolver: yupResolver(schema)
     });
 
     const onSubmit = async (data) => {
-        console.log(data);
+        // try {
+        //     const formData = new FormData();
+        //     for (const key in data) {
+        //         formData.append(key, data[key]);
+        //     }
+        //     formData.append('image', image); 
+
+        //     const response = await axios.put(`http://127.0.0.1:8000/courses/update/${course.id}`, formData, {
+        //         headers: {
+        //             'Content-Type': 'multipart/form-data'
+        //         }
+        //     });
+        //     console.log(response.data);
+        //     reset(); 
+        //     setImage(null); 
+        //     alert('Course updated successfully');
+        // } catch (error) {
+        //     console.error('Error uploading course data:', error);
+        // }
     };
 
     const difficulties = [
@@ -76,7 +94,6 @@ const EditCourseForm = ({ course }) => {
                 {errors.topic && <p>{errors.topic.message}</p>}
 
                 <select className='field-add-course' {...register('difficulty', { value: course.difficulty} )} defaultValue={''}>
-                    <option disabled>Select Difficulty</option>
                     {difficulties.map(difficulty => (
                         <option key={difficulty.value} value={difficulty.value}>{difficulty.label}</option>
                     ))}
