@@ -3,7 +3,6 @@ import Lesson from '../../components/LessonCard/Lesson'
 import Game from '../../components/Game/Game'
 import './LessonsAndGames.css'
 
-
 const lessonsAndGamesData = [
   {
     key:'1',
@@ -41,15 +40,16 @@ const lessonsAndGamesData = [
 
 
 const LessonsAndGames = () => {
+
   const [unlockedIndex, setUnlockedIndex] = useState(() => {
-    // Check local storage for unlockedIndex (initial value)
-    const storedIndex = localStorage.getItem('unlockedIndex');
+    
+    const storedIndex = sessionStorage.getItem('unlockedIndex');
     return storedIndex ? parseInt(storedIndex) : 0;
   });
 
   const [completedIndexes, setCompletedIndexes] = useState(() => {
-    // Check local storage for completedIndexes (initial value)
-    const storedIndexes = localStorage.getItem('completedIndexes');
+    
+    const storedIndexes = sessionStorage.getItem('completedIndexes');
     return storedIndexes ? JSON.parse(storedIndexes) : [];
   });
 
@@ -61,8 +61,8 @@ const LessonsAndGames = () => {
       setUnlockedIndex(unlockedIndex + 1);
       setCompletedIndexes([...completedIndexes, completedItemIndex]);
     }
-    localStorage.setItem('unlockedIndex', unlockedIndex + 1);
-    localStorage.setItem('completedIndexes', JSON.stringify([...completedIndexes, completedItemIndex]));      //FOR NOW LOCALSTORAGE ==> mba3ad ndirou API ENDPOINT
+    sessionStorage.setItem('unlockedIndex', unlockedIndex + 1);
+    sessionStorage.setItem('completedIndexes', JSON.stringify([...completedIndexes, completedItemIndex]));      //FOR NOW SessionStorage ==> mba3ad ndirou API ENDPOINT
   };
   
   

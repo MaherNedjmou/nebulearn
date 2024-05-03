@@ -55,7 +55,7 @@ const Lesson = ({content, title, estimatedTime, onClickLesson, onComplete, index
                 style={customStyles}
                 contentLabel="Lesson Content"
             >
-                <LessonContent content={content} onClose={() => setIsModalOpen(false)} onComplete={handleLessonCompletion} /> 
+                <LessonContent content={content} title={title} onClose={() => setIsModalOpen(false)} onComplete={handleLessonCompletion} /> 
             </Modal>
         </div>
     );

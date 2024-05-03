@@ -1,17 +1,22 @@
+import { useState, useEffect} from 'react';
 import { Layout, Menu } from 'antd';
 import { BarChartOutlined, ReadOutlined, BookOutlined, TrophyOutlined, PieChartFilled } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import { FaUserFriends } from "react-icons/fa";
 import { MdOutlineSpeed } from "react-icons/md";
 import { GiNotebook } from "react-icons/gi";
-import { useState } from 'react';
+import { FiLogOut } from "react-icons/fi";
+import { CgProfile } from "react-icons/cg";
+import { FaRegEdit } from "react-icons/fa";
 import './Sidebar.css';
+
 
 const { Sider } = Layout;
 
 function Sidebar() {
     const [collapsed, setCollapsed] = useState(false);
     const [userRole] = useState('teacher'); // HERE WE RETRIEVE THE USER ROLE
+    const [open, setOpen] = useState(false);
 
     const toggleCollapsed = () => {
         setCollapsed(!collapsed);
@@ -86,6 +91,17 @@ function Sidebar() {
     return (
         <Layout className='fixed-bar'>
             <Sider collapsed={collapsed} collapsible onCollapse={toggleCollapsed} className='sidebar'>
+                <div className='logo' onClick={() => setOpen(!open)}>
+                    <img src='https://images.pexels.com/photos/1524484/pexels-photo-1524484.jpeg?' className='logo-icon'/>
+                    {!collapsed && <div className='logo-text'>
+                        <p>Username</p>
+                        <p>Title</p>
+                    </div>}
+                </div>
+                <div className={`dropdown-menu ${open ? 'active' : 'inactive'}`}>
+                    <DropdownMenu />
+                </div>
+
                 <Menu theme="dark" mode="inline" className='menu-bar'>
                     {filteredMenuItems.map(item => (
                         <Menu.Item key={item.key} icon={item.icon}>
@@ -96,6 +112,34 @@ function Sidebar() {
             </Sider>
         </Layout>
     );
+}
+
+function DropdownMenu() {
+    return (
+        <>
+            <div className='dropdown-header'>
+                <img src="https://images.pexels.com/photos/1524484/pexels-photo-1524484.jpeg?"/>
+                <div className='dropdown-text'>
+                    <p>Username</p>
+                </div>
+            </div>
+            <ul>
+                <DropdownItem icon={<CgProfile />} label='My Profile' />
+                <DropdownItem icon={<FaRegEdit />} label='Edit Profile' />
+                <DropdownItem icon={<FiLogOut />} label='Log out' />
+            </ul>
+        </>
+
+    )
+}
+
+function DropdownItem({icon, label}) {
+    return (
+        <li className='dropdown-item'>
+            <div className='dropdown-icon'>{icon}</div>
+            <div className='dropdown-label'>{label}</div>
+        </li>
+    )
 }
 
 export default Sidebar;
