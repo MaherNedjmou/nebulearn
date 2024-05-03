@@ -7,6 +7,7 @@ import { Canvas } from '@react-three/fiber';
 import { Stars } from '@react-three/drei';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 
 const schema = yup.object().shape({
     otp: yup.string().required('OTP is required').matches(/^\d{6}$/, 'OTP must be 6 numbers')
@@ -46,6 +47,7 @@ const OTP = () => {
             localStorage.setItem('access', JSON.stringify(response.data.access_token));
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token));
             navigate('/dashboard');
+            toast.success('Account created successfully')
         }
     };
 
