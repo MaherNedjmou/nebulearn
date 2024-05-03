@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { pdfjs } from 'react-pdf';
 import './App.css'
 import SignUp from './pages/SignUp/SignUp'
 import Login from './pages/Login/Login'
@@ -7,7 +8,11 @@ import Home from './pages/Home/Home'
 import Dashboard from './pages/Dashboard/Dashboard'
 import Course from './pages/CoursePage/Course'
 import Courses from './pages/Courses/Courses'
-import Statistics from './pages/Statistics/Statistics'
+
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+    'pdfjs-dist/build/pdf.worker.min.js',
+    import.meta.url,
+).toString();
 
 const App = () => {
     return (
