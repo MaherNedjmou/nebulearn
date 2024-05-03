@@ -1,5 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { pdfjs } from 'react-pdf';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import './App.css'
 import SignUp from './pages/SignUp/SignUp'
 import Login from './pages/Login/Login'
@@ -18,6 +20,7 @@ const App = () => {
     return (
         <Router>
             <div className="App">
+                <ToastContainer />
                 <Routes>
                     <Route path="/" element={<Home/>}/>
                     <Route path="/signup" element={<SignUp/>}/>

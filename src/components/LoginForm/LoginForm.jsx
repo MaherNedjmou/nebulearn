@@ -5,6 +5,7 @@ import axios from 'axios'
 import * as yup from 'yup'
 import './LoginForm.css'
 import { Link, useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 
 const schema = yup.object().shape({
     username: yup.string().required('Username is required'),
@@ -28,6 +29,7 @@ const LoginForm = () => {
             localStorage.setItem('access', JSON.stringify(response.data.access_token))
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
             navigate('/dashboard')
+            toast.success('Login successfull')
         }
     }
     
