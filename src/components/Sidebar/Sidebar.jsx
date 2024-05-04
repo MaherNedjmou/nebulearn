@@ -1,7 +1,7 @@
 import { useState, useEffect} from 'react';
 import { Layout, Menu } from 'antd';
 import { BarChartOutlined, ReadOutlined, BookOutlined, TrophyOutlined, PieChartFilled } from '@ant-design/icons';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FaUserFriends } from "react-icons/fa";
 import { MdOutlineSpeed } from "react-icons/md";
 import { GiNotebook } from "react-icons/gi";
@@ -9,6 +9,7 @@ import { FiLogOut } from "react-icons/fi";
 import { CgProfile } from "react-icons/cg";
 import { FaRegEdit } from "react-icons/fa";
 import './Sidebar.css';
+import { toast } from 'react-toastify';
 import axiosInstance from '../../utils/axiosInstance';
 
 const { Sider } = Layout;
@@ -98,6 +99,7 @@ function Sidebar() {
     };
 
     const filteredMenuItems = getMenuItems(); 
+    const username = JSON.parse(localStorage.getItem('username'))
 
     return (
         <Layout className='fixed-bar'>
@@ -105,7 +107,7 @@ function Sidebar() {
                 <div className='logo' onClick={() => setOpen(!open)}>
                     <img src='https://images.pexels.com/photos/1524484/pexels-photo-1524484.jpeg?' className='logo-icon'/>
                     {!collapsed && <div className='logo-text'>
-                        <p>Username</p>
+                        <p>{username}</p>
                         <p>Title</p>
                     </div>}
                 </div>
@@ -125,27 +127,42 @@ function Sidebar() {
 }
 
 function DropdownMenu() {
+    const username = JSON.parse(localStorage.getItem('username'));
+    const refresh = JSON.parse(localStorage.getItem('refresh'));
+    const navigate = useNavigate();
+
+    const handleLogout = async ()=>{
+        const res = await axiosInstance.post('logout', {'refresh_token':refresh})
+        if(res.status === 200){
+            localStorage.removeItem('access')
+            localStorage.removeItem('refresh')
+            localStorage.removeItem('username')
+            navigate('/login')
+            toast.success('Logout successful')
+        }
+    }
+
     return (
         <>
             <div className='dropdown-header'>
                 <img src="https://images.pexels.com/photos/1524484/pexels-photo-1524484.jpeg?"/>
                 <div className='dropdown-text'>
-                    <p>Username</p>
+                    <p>{username}</p>
                 </div>
             </div>
             <ul>
                 <DropdownItem icon={<CgProfile />} label='My Profile' />
                 <DropdownItem icon={<FaRegEdit />} label='Edit Profile' />
-                <DropdownItem icon={<FiLogOut />} label='Log out' />
+                <DropdownItem icon={<FiLogOut />} onClick={handleLogout} label='Log out' />
             </ul>
         </>
 
     )
 }
 
-function DropdownItem({icon, label}) {
+function DropdownItem({icon, label, onClick}) {
     return (
-        <li className='dropdown-item'>
+        <li className='dropdown-item' onClick={onClick}>
             <div className='dropdown-icon'>{icon}</div>
             <div className='dropdown-label'>{label}</div>
         </li>

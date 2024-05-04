@@ -2,15 +2,14 @@ import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import dayjs from "dayjs";
 
-
-const token = localStorage.getItem('access')? JSON.parse(localStorage.getItem('access')) : ""
-const refresh_token = localStorage.getItem('refresh')? JSON.parse(localStorage.getItem('refresh')) : ""
 const baseURL="http://127.0.0.1:8000/users/multi/"
+const token = localStorage.getItem('access') ? JSON.parse(localStorage.getItem('access')) : ''
+const refresh_token = localStorage.getItem('refresh') ? JSON.parse(localStorage.getItem('refresh')) : ''
 
 const axiosInstance=axios.create({
     baseURL:baseURL,
     'Content-type':'application/json',
-    headers:{ 'Authorization': localStorage.getItem('access')? `Bearer ${token}`: null}
+    headers:{ 'Authorization': localStorage.getItem('access') ? `Bearer ${token}`: null}
 })
 
 axiosInstance.interceptors.request.use(async req => {
@@ -24,7 +23,7 @@ axiosInstance.interceptors.request.use(async req => {
         else{
             const response = await axios.post(`${baseURL} token/refresh`, {'refresh':refresh_token})
             console.log(response.data)
-            if (res.status === 200){
+            if (response.status === 200){
                 localStorage.setItem('access', JSON.stringify(response.data.access))
                 req.headers.Authorization=`Bearer ${response.data.access}`
                 return req
@@ -34,7 +33,7 @@ axiosInstance.interceptors.request.use(async req => {
                 if(res.status === 200){
                   localStorage.removeItem('access')
                   localStorage.removeItem('refresh')
-                  localStorage.removeItem('user')
+                  localStorage.removeItem('username')
                 }
             }
         }    

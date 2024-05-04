@@ -21,15 +21,12 @@ const LoginForm = () => {
     
     const onSubmit = async (data)=>{
         const response = await axios.post('http://127.0.0.1:8000/users/multi/login', data)
-        const user={
-            'username':data.username,
-        }
         if (response.status === 200) {
-            localStorage.setItem('user', JSON.stringify(user))
+            localStorage.setItem('username', JSON.stringify(response.data.username))
             localStorage.setItem('access', JSON.stringify(response.data.access_token))
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
             navigate('/dashboard')
-            toast.success('Login successfull')
+            toast.success('Login successful')
         }
     }
     
