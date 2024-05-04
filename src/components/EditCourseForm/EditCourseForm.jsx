@@ -58,14 +58,13 @@ const EditCourseForm = ({ course }) => {
             img.src = reader.result;
             img.onload = () => {
                 const canvas = document.createElement("canvas");
-                const maxSize = Math.max(img.width, img.height);
-                canvas.width = maxSize;
-                canvas.height = maxSize;
+                canvas.width = img.width;
+                canvas.height = img.height;
                 const ctx = canvas.getContext("2d");
                 ctx.drawImage(
                     img,
-                    (maxSize - img.width) / 2,
-                    (maxSize - img.height) / 2
+                    img.width/ img.width,
+                    img.height / img.height
                 );
                 canvas.toBlob(
                     (blob) => {
@@ -122,7 +121,7 @@ const EditCourseForm = ({ course }) => {
                     </div>
                 </div>
 
-                <button type="submit" className='add-course-btn'>Add</button>
+                <button type="submit" className='add-course-btn'>Edit</button>
             </form>
         </div>
     );

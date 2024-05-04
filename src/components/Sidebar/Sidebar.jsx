@@ -10,11 +10,13 @@ import { CgProfile } from "react-icons/cg";
 import { FaRegEdit } from "react-icons/fa";
 import './Sidebar.css';
 import axiosInstance from '../../utils/axiosInstance';
+
 const { Sider } = Layout;
 
 function Sidebar() {
     const [collapsed, setCollapsed] = useState(false);
     const [open, setOpen] = useState(false);
+    
     // const [userRole] = useState('teacher'); 
     const [userRole, setUserRole] = useState();
     const location = useLocation();

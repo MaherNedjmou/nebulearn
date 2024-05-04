@@ -45,7 +45,7 @@ const AddCourseForm = () => {
 
     const [image, setImage] = useState(null);
     const hiddenFileInput = useRef(null);
-  
+
     const handleImageChange = (event) => {
         const file = event.target.files[0];
         const imgname = event.target.files[0].name;
@@ -56,15 +56,16 @@ const AddCourseForm = () => {
             img.src = reader.result;
             img.onload = () => {
                 const canvas = document.createElement("canvas");
-                const maxSize = Math.max(img.width, img.height);
-                canvas.width = maxSize;
-                canvas.height = maxSize;
+                canvas.width = img.width;
+                canvas.height = img.height;
                 const ctx = canvas.getContext("2d");
                 ctx.drawImage(
                     img,
-                    (maxSize - img.width) / 2,
-                    (maxSize - img.height) / 2
+                    img.width/ img.width,
+                    img.height / img.height
                 );
+
+                
                 canvas.toBlob(
                     (blob) => {
                         const file = new File([blob], imgname, {
@@ -100,23 +101,23 @@ const AddCourseForm = () => {
                 <textarea type="text" className='textarea-add-course' name='description' placeholder='Course Description' {...register('description')} />
 
                 <div className="box-decoration">
-                  <label htmlFor="image-upload-input" className="image-upload-label">
-                    {image ? image.name : "Choose a course cover"}
-                  </label>
-                  <div style={{ cursor: "pointer" }}>
-                    {image ? (
-                      <img src={URL.createObjectURL(image)} alt="upload image" className="img-display-after" />
-                    ) : (
-                      <img src="./photo.png" alt="upload image" className="img-display-before" />
-                    )}
-                    <input
-                      id="image-upload-input"
-                      type="file"
-                      onChange={handleImageChange}
-                      ref={hiddenFileInput}
-                      style={{ display: "none" }}
-                    />
-                  </div>
+                    <label htmlFor="image-upload-input" className="image-upload-label">
+                        {image ? image.name : "Choose a course cover"}
+                    </label>
+                    <div style={{ cursor: "pointer" }}>
+                        {image ? (
+                            <img src={URL.createObjectURL(image)} alt="upload image" className="img-display-after" />
+                        ) : (
+                            <img src="./photo.png" alt="upload image" className="img-display-before" />
+                        )}
+                        <input
+                            id="image-upload-input"
+                            type="file"
+                            onChange={handleImageChange}
+                            ref={hiddenFileInput}
+                            style={{ display: "none" }}
+                        />
+                    </div>
                 </div>
                 <button type="submit" className='add-course-btn'>Add</button>
             </form>
