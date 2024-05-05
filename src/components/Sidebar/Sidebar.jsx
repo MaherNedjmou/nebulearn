@@ -17,18 +17,25 @@ const { Sider } = Layout;
 function Sidebar() {
     const [collapsed, setCollapsed] = useState(false);
     const [open, setOpen] = useState(false);
-    
+     
     const [userRole] = useState('specialist'); 
     // const [userRole, setUserRole] = useState();
+    // const [user, setUser] = useState([])
     // const location = useLocation();
-
+     
     // useEffect(() => {
     //     getUserRole();  
+    //     getUserDetails();
     // }, []);
 
     // const getUserRole = async () => {
     //     const response = await axiosInstance.get('role');
     //     setUserRole(response.data.role);
+    // };
+
+    // const getUserDetails = async () => {
+    //     const response = await axiosInstance.get('get/user');
+    //     setUser(response.data);
     // };
 
     const toggleCollapsed = () => {
@@ -99,15 +106,14 @@ function Sidebar() {
     };
 
     const filteredMenuItems = getMenuItems(); 
-    const username = JSON.parse(localStorage.getItem('username'))
 
     return (
         <Layout className='fixed-bar'>
             <Sider collapsed={collapsed} collapsible onCollapse={toggleCollapsed} className='sidebar'>
                 <div className='logo' onClick={() => setOpen(!open)}>
-                    <img src='https://images.pexels.com/photos/1524484/pexels-photo-1524484.jpeg?' className='logo-icon'/>
+                    <img src={user.profile_image? user.profile_image : "https://cdn-icons-png.flaticon.com/512/149/149071.png"} className='logo-icon'/>
                     {!collapsed && <div className='logo-text'>
-                        <p>{username}</p>
+                        <p>{user.username}</p>
                         <p>Title</p>
                     </div>}
                 </div>
@@ -127,9 +133,18 @@ function Sidebar() {
 }
 
 function DropdownMenu() {
-    const username = JSON.parse(localStorage.getItem('username'));
+    let navigate = useNavigate();
+    const [user, setUser] = useState({});
     const refresh = JSON.parse(localStorage.getItem('refresh'));
-    const navigate = useNavigate();
+
+    useEffect(() => { 
+        getUserDetails();
+    }, []);
+
+    const getUserDetails = async () => {
+        const response = await axiosInstance.get('get/user');
+        setUser(response.data);
+    };
 
     const handleLogout = async ()=>{
         const res = await axiosInstance.post('logout', {'refresh_token':refresh})
@@ -145,9 +160,9 @@ function DropdownMenu() {
     return (
         <>
             <div className='dropdown-header'>
-                <img src="https://images.pexels.com/photos/1524484/pexels-photo-1524484.jpeg?"/>
+                <img src={user.profile_image? user.profile_image : "https://cdn-icons-png.flaticon.com/512/149/149071.png"}/>
                 <div className='dropdown-text'>
-                    <p>{username}</p>
+                    <p>{user.username}</p>
                 </div>
             </div>
             <ul>
@@ -156,7 +171,6 @@ function DropdownMenu() {
                 <DropdownItem icon={<FiLogOut />} onClick={handleLogout} label='Log out' />
             </ul>
         </>
-
     )
 }
 
