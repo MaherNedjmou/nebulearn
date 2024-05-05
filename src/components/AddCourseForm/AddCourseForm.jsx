@@ -31,7 +31,8 @@ const AddCourseForm = () => {
         //     });
         //     console.log(response.data);
         //     reset(); 
-        //     setImage(null); 
+        //     setImage(null);
+        //     alert('Course added successfully'); 
         // } catch (error) {
         //     console.error('Error uploading course data:', error);
         // }
