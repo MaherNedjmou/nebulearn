@@ -68,6 +68,8 @@ const Course = () => {
         }
     };
 
+    const [userRole] = useState("teacher");
+
     return (
         <div className='course-page'>
             <div className='course-header'>
@@ -83,7 +85,7 @@ const Course = () => {
                         <p>{COURSE_DATA.description}</p>
                         <p>Difficulty: {COURSE_DATA.difficulty}</p>
                         <Link className="enroll-btn" onClick={handleEnroll}> 
-                            Enroll <MdOutlineKeyboardDoubleArrowRight />
+                            {userRole === 'student' ? 'Enroll': 'Adopt'} <MdOutlineKeyboardDoubleArrowRight />
                         </Link>
                     </div>
                 </div>
@@ -95,19 +97,19 @@ const Course = () => {
                     >
                         Lessons & Games
                     </button>
-                    <button
+                    { userRole === 'student' && <button
                         className={`content-btn ${activeContent === 'feedback' ? 'active' : ''}`}
                         onClick={() => handleButtonClick('feedback')}
                     >
                         Feedback
-                    </button>
+                    </button>}
 
-                    <button
+                    {userRole === 'teacher' && <button
                         className={`content-btn ${activeContent === 'stats' ? 'active' : ''}`}
                         onClick={() => handleButtonClick('stats')}
                     >
                         Statistics
-                    </button>
+                    </button>}
                 </div>
             </div>
 

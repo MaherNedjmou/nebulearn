@@ -1,4 +1,4 @@
-import React from 'react';
+import { useState } from 'react';
 import Tilt from 'react-parallax-tilt';
 import { Link, useNavigate } from 'react-router-dom'; 
 import { MdOutlineKeyboardDoubleArrowRight } from "react-icons/md";
@@ -16,6 +16,8 @@ const CourseCard = ({ title, cover, description, enrolled, id }) => {
         navigate(`/courses/${id}`); 
     };
 
+    const [userRole] = useState('student');
+
     return (
         <Tilt glareEnable={true} tiltMaxAngleX={20} 
             tiltMaxAngleY={20} perspective={1000} 
@@ -25,9 +27,12 @@ const CourseCard = ({ title, cover, description, enrolled, id }) => {
                 <span onClick={handleClick}>{title}</span>
                 <img src={cover}/>
                 <span>{description}</span>
-                <Link className="btn-enroll" {...{onClick: handleClickLink}}> 
+                {userRole === 'student' && <Link className="btn-enroll" {...{onClick: handleClickLink}}> 
                     {enrolled ? 'Continue' : 'Enroll '} {!enrolled && <MdOutlineKeyboardDoubleArrowRight />}
-                </Link>
+                </Link>}
+                {userRole === 'teacher' && <Link className="btn-enroll" {...{onClick: handleClickLink}}> 
+                    {enrolled ? 'view' : 'Adopt '} {!enrolled && <MdOutlineKeyboardDoubleArrowRight />}
+                </Link>}
             </div>
         </Tilt>
     );
