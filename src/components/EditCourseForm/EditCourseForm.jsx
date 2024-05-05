@@ -37,6 +37,7 @@ const EditCourseForm = ({ course }) => {
         // } catch (error) {
         //     console.error('Error uploading course data:', error);
         // }
+        console.log(data);
     };
 
     const difficulties = [

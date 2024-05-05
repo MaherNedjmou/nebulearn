@@ -18,18 +18,18 @@ function Sidebar() {
     const [collapsed, setCollapsed] = useState(false);
     const [open, setOpen] = useState(false);
     
-    // const [userRole] = useState('teacher'); 
-    const [userRole, setUserRole] = useState();
-    const location = useLocation();
+    const [userRole] = useState('specialist'); 
+    // const [userRole, setUserRole] = useState();
+    // const location = useLocation();
 
-    useEffect(() => {
-        getUserRole();  
-    }, []);
+    // useEffect(() => {
+    //     getUserRole();  
+    // }, []);
 
-    const getUserRole = async () => {
-        const response = await axiosInstance.get('role');
-        setUserRole(response.data.role);
-    };
+    // const getUserRole = async () => {
+    //     const response = await axiosInstance.get('role');
+    //     setUserRole(response.data.role);
+    // };
 
     const toggleCollapsed = () => {
         setCollapsed(!collapsed);

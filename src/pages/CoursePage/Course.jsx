@@ -3,6 +3,7 @@ import { Link, useParams} from 'react-router-dom';
 import { TfiBackLeft } from "react-icons/tfi";
 import Feedback from '../Feedback/Feedback';
 import LessonsAndGames from '../LessonsAndGames/LessonsAndGames';
+import OneStat from '../OneStat/OneStat'
 import { MdOutlineKeyboardDoubleArrowRight } from "react-icons/md";
 import './Course.css';
 import axiosInstance from '../../utils/axiosInstance';
@@ -100,12 +101,20 @@ const Course = () => {
                     >
                         Feedback
                     </button>
+
+                    <button
+                        className={`content-btn ${activeContent === 'stats' ? 'active' : ''}`}
+                        onClick={() => handleButtonClick('stats')}
+                    >
+                        Statistics
+                    </button>
                 </div>
             </div>
 
             <div className='course-container'>
                 {activeContent === 'lessons' && <LessonsAndGames content={COURSE_DATA.content}/>} 
                 {activeContent === 'feedback' && <Feedback content={COURSE_DATA.feedback}/>} 
+                {activeContent === 'stats' && <OneStat content={COURSE_DATA.stats}/>} 
             </div>
         </div>
     );
