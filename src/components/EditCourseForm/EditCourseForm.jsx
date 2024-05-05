@@ -23,8 +23,9 @@ const EditCourseForm = ({ course }) => {
         //     for (const key in data) {
         //         formData.append(key, data[key]);
         //     }
-        //     formData.append('image', image); 
-
+        //     if (image) {
+        //         formData.append('image', image); 
+        //     }
         //     const response = await axios.put(`http://127.0.0.1:8000/courses/update/${course.id}`, formData, {
         //         headers: {
         //             'Content-Type': 'multipart/form-data'
