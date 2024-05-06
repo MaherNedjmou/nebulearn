@@ -86,3 +86,62 @@ const LessonsAndGames = () => {
 }
 
 export default LessonsAndGames
+
+
+
+
+
+
+
+
+
+// import { useState, useEffect } from 'react';
+// import Lesson from '../../components/LessonCard/Lesson'
+// import Game from '../../components/Game/Game'
+// import './LessonsAndGames.css'
+
+
+// const LessonsAndGames = ({content}) => {
+
+//   const [unlockedIndex, setUnlockedIndex] = useState(() => {
+    
+//     const storedIndex = sessionStorage.getItem('unlockedIndex');
+//     return storedIndex ? parseInt(storedIndex) : 0;
+//   });
+
+//   const [completedIndexes, setCompletedIndexes] = useState(() => {
+    
+//     const storedIndexes = sessionStorage.getItem('completedIndexes');
+//     return storedIndexes ? JSON.parse(storedIndexes) : [];
+//   });
+
+
+//   content.sort((a, b) => new Date(a.createdTime) - new Date(b.createdTime));
+  
+//   const handleItemCompletion = (completedItemIndex) => {
+//     if (completedItemIndex === unlockedIndex && !completedIndexes.includes(completedItemIndex)) {
+//       setUnlockedIndex(unlockedIndex + 1);
+//       setCompletedIndexes([...completedIndexes, completedItemIndex]);
+//     }
+//     sessionStorage.setItem('unlockedIndex', unlockedIndex + 1);
+//     sessionStorage.setItem('completedIndexes', JSON.stringify([...completedIndexes, completedItemIndex]));      //FOR NOW SessionStorage ==> mba3ad ndirou API ENDPOINT
+//   };
+  
+//   return (
+//     <div className="lessons-and-games">
+//       <div className='content-section'>
+//         <ul>
+//           {content.map((item, index) => (
+//             <li key={item.createdTime} className={index > unlockedIndex && !completedIndexes.includes(index - 1) ? 'locked-item' : ''}>
+//               {item.type === 'Lesson' ? 
+//               <Lesson {...item} onComplete={handleItemCompletion} index={index}/> : 
+//               <Game {...item} onComplete={handleItemCompletion} index={index}/>}
+//             </li>
+//           ))}
+//         </ul>
+//       </div>
+//     </div>
+//   )
+// }
+
+// export default LessonsAndGames

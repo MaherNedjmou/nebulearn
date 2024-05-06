@@ -6,6 +6,7 @@ import Select from 'react-select'
 import { useNavigate } from 'react-router-dom'
 import './SignUpForms.css'
 import axios from 'axios'
+import { toast } from 'react-toastify'
 
 const schema = yup.object().shape({
     first_name: yup.string().required('First name is required'),
@@ -25,17 +26,23 @@ const SignUpStudent = () => {
     const [visible, setVisible] = useState(false)
 
     const onSubmit = async (data) => {
-        setSubmitting(true)
+        setSubmitting(true);
         const levelValue = data.level.value;
         data.level = levelValue;
-        try{
+        try {
             const response = await axios.post('http://127.0.0.1:8000/users/multi/register/student', data);
             console.log(response.data);
             if (response.status === 201) {
-                localStorage.setItem('user_id', response.data.data.id),
-                navigate('/otp')
+                localStorage.setItem('user_id', response.data.data.id);
+                navigate('/otp');
             }
-        }finally{
+        } catch (error) {
+            if (error.response && error.response.status === 400) {
+                toast.error('Enter another username or email');
+            } else {
+                toast.error('An error occurred. Please try again later.');
+            }
+        } finally {
             setTimeout(() => {
                 setSubmitting(false); 
             }, 2000);

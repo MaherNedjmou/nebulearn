@@ -128,9 +128,13 @@ export default Course;
 
 
 
+
+
+
 // import React, { useState, useEffect } from 'react';
-// import { Link, useParams} from 'react-router-dom';
+// import { Link, useParams } from 'react-router-dom';
 // import { TfiBackLeft } from "react-icons/tfi";
+// import OneStat from '../OneStat/OneStat';
 // import Feedback from '../Feedback/Feedback';
 // import LessonsAndGames from '../LessonsAndGames/LessonsAndGames';
 // import { MdOutlineKeyboardDoubleArrowRight } from "react-icons/md";
@@ -147,15 +151,18 @@ export default Course;
 
 // const Course = () => {
 //     const [course, setCourse] = useState();
-//     const [lessons, setLessons] = useState([]);
+//     const [content, setContent] = useState([]);
+//     const [userRole, setUserRole] = useState('');
 //     const [activeContent, setActiveContent] = useState('lessons');
 //     const { id } = useParams();
 
 //     useEffect(() => {
-//         Load();
-//     }, [id]);
+//         getCourseDetails();
+//         getUserRole();
+//         loadContent();
+//     }, [activeContent,id]);
             
-//     async function Load() {
+//     async function getCourseDetails() {
 //         const result = await axios.get(`http://127.0.0.1:8000/courses/get_course/${id}`);
 //         setCourse(result.data);
 //     }
@@ -163,17 +170,12 @@ export default Course;
 //     const handleButtonClick = (contentType) => {
 //         setActiveContent(contentType);
 //     };
-    
-//     useEffect(() => {
-//         if (activeContent === 'lessons') {
-//             loadLessons();
-//         }
-//     }, [activeContent, id]);
 
-//     const loadLessons = async () => {
+//     const loadContent = async () => {
 //         try {
-//             const response = await axios.get(`http://127.0.0.1:8000/courses/get_course/${id}/get_all_lessons`);
-//             setLessons(response.data);
+//             const response = await axios.get(`http://127.0.0.1:8000/courses/get_course/${id}/get_all_content`);
+//             setContent(response.data);
+//             console.log(response.data);
 //         } catch (error) {
 //             console.error('Error fetching lessons:', error);
 //         }
@@ -187,21 +189,17 @@ export default Course;
 //     const getUserRole = async () => {
 //         try {
 //             const response = await axiosInstance.get('role');
-//             console.log(response.data.role);
-//             return response.data.role;
-            
+//             setUserRole(response.data.role);
 //         } catch (error) {
 //             console.error('Error fetching user role:', error);
 //             throw new Error('Failed to fetch user role');
 //         }
 //     };
 
-//     const handleEnroll = async () => {
+//     const handleEnroll =  async() => {
 //         try {
-//             const userType = await getUserRole();
 //             let endpoint;
-
-//             if (userType === 'teacher') {
+//             if (userRole === 'teacher') {
 //                 endpoint = 'adopt/course';
 //             } else {
 //                 endpoint = 'enroll/course';
@@ -231,11 +229,12 @@ export default Course;
 //                                 <h1>{course.title}</h1>
 //                                 <p>{course.description}</p>
 //                                 <p>Difficulty: {course.difficulty}</p>
+//                                 <Link className="enroll-btn" onClick={handleEnroll}> 
+//                                     {userRole === 'student' ? 'Enroll': 'Adopt'} <MdOutlineKeyboardDoubleArrowRight />
+//                                 </Link>
 //                             </>
 //                         )}
-//                         <Link className="enroll-btn" onClick={handleEnroll}> 
-//                             Enroll <MdOutlineKeyboardDoubleArrowRight />
-//                         </Link>
+                        
 //                     </div>
 //                 </div>
 
@@ -246,18 +245,27 @@ export default Course;
 //                     >
 //                         Lessons & Games
 //                     </button>
-//                     <button
+
+//                     { userRole === 'student' && <button
 //                         className={`content-btn ${activeContent === 'feedback' ? 'active' : ''}`}
 //                         onClick={() => handleButtonClick('feedback')}
 //                     >
 //                         Feedback
-//                     </button>
+//                     </button>}
+
+//                     {userRole === 'teacher' && <button
+//                         className={`content-btn ${activeContent === 'stats' ? 'active' : ''}`}
+//                         onClick={() => handleButtonClick('stats')}
+//                     >
+//                         Statistics
+//                     </button>}
 //                 </div>
 //             </div>
 
 //             <div className='course-container'>
-//                 {activeContent === 'lessons' && <LessonsAndGames lessons={lessons}/>} 
+//                 {activeContent === 'lessons' && <LessonsAndGames content={content}/>} 
 //                 {activeContent === 'feedback' && <Feedback content={COURSE_DATA.feedback}/>} 
+//                 {activeContent === 'stats' && <OneStat content={COURSE_DATA.stats}/>} 
 //             </div>
 //         </div>
 //     );
