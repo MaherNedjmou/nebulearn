@@ -1,10 +1,10 @@
 import './GameContent.css'
 
-const GameContent = ({ content , onClose, onComplete}) => {
+const GameContent = ({ content ,score, onClose, onComplete}) => {
   return (
     <div className='game-content'>
-      {content}
-      <button onClick={()=>{onClose(); onComplete()}}>Done</button>
+      <iframe src="../../src/Event-rahma/rahma.html"/>
+      {sessionStorage.getItem('flappyBirdHighScore')>5 ? <button onClick={()=>{onClose(); onComplete()}}>Done</button>: "Have a score of 5 or above to complete the game"}
     </div>
   )
 }
