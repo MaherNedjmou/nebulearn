@@ -16,7 +16,7 @@ const lessonsAndGamesData = [
     key:'2',
     type: 'game',
     createdTime: '2024-04-25',
-    title: 'code quizz',
+    title: 'Flappy Fox ☺',
     estimatedTime: '5 min',
     content: 'This is the content of Game 1.'
   },

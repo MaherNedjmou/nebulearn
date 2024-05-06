@@ -20,7 +20,7 @@ function Sidebar() {
     
     const [userRole] = useState('student'); 
     // const [userRole, setUserRole] = useState();
-    // const [user, setUser] = useState([])
+    const [user, setUser] = useState([])
     // const location = useLocation();
 
     // useEffect(() => {
