@@ -4,6 +4,7 @@ import Sidebar from '../../components/Sidebar/Sidebar'
 import CourseManagement from '../CourseManagement/CourseManagement'
 import Courses from '../Courses/Courses'
 import Statistics from '../Statistics/Statistics'
+import Leaderboard from '../Leaderboard/Leaderboard'
 
 const Dashboard = () => {
     return (
@@ -13,6 +14,7 @@ const Dashboard = () => {
                 <Route path="/course-management" element={<CourseManagement />} />
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/statistics" element={<Statistics />} />
+                <Route path="/leaderboard" element={<Leaderboard />} />
             </Routes>
         </>
     )
