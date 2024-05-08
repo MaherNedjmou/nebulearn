@@ -95,7 +95,7 @@ export default Game
 //     },
 // };
 
-// const Game = ({ content, title, estimated_duration, onClickGame, onComplete, index }) => {
+// const Game = ({ content, title, onClickGame, onComplete, index }) => {
 //     const [isModalOpen, setIsModalOpen] = useState(false);
 //     const [isCompleted, setIsCompleted] = useState(false);
 
@@ -120,7 +120,7 @@ export default Game
 //                     </div>
 //                     <p>Game : {title}</p>
 //                 </div>
-//                 <p style={{marginRight: '1rem'}}>{estimated_duration} min</p>
+//                 <p style={{marginRight: '1rem'}}> min</p>
 //             </div>
 //             <Modal
 //                 isOpen={isModalOpen}
