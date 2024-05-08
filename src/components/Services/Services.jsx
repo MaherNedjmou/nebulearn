@@ -26,8 +26,9 @@ function Services(){
                     style={{left: '14rem'}}
                     initial={{left: '25rem'}}
                     whileInView={!hasAnimated && { left: '14rem' }}
-                    transition={hasAnimated ? {} : transition}
-                    onAnimationComplete={() => setHasAnimated(true)}
+                    viewport={{amount: 'all'}}
+                    // transition={hasAnimated ? {} : transition}
+                    // onAnimationComplete={() => setHasAnimated(true)}
                 >
                     <Card 
                         heading={'Algorithms'}
@@ -39,8 +40,9 @@ function Services(){
                     style={{top: '12rem', left: '-4rem'}}
                     initial={{left: '-11rem', top: '12rem'}}
                     whileInView={!hasAnimated && {left: '-4rem'}}
-                    transition={transition}
-                    onAnimationComplete={() => setHasAnimated(true)}
+                    viewport={{amount: 'all'}}
+                    // transition={transition}
+                    // onAnimationComplete={() => setHasAnimated(true)}
                 >
                     <Card 
                         heading={'Computer Coding System'}
@@ -52,8 +54,9 @@ function Services(){
                     style={{ top: '19rem', left: '12rem'}}
                     initial={{ left:'25rem'}}
                     whileInView={!hasAnimated && {left: '12rem'}}
-                    transition={transition}
-                    onAnimationComplete={() => setHasAnimated(true)}
+                    viewport={{amount: 'all'}}
+                    // transition={transition}
+                    // onAnimationComplete={() => setHasAnimated(true)}
                 >
                     <Card 
                         heading={'HTML5'}

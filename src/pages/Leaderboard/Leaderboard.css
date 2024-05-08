@@ -3,9 +3,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100%;
+    min-height: 100%;
     width: 100%;
-    padding: 2rem;
+    padding: 3rem 1rem 1rem 5rem;
+    background: radial-gradient( 125% 125% at 50% 0%, black 0%, #240046 30%, black 80%) fixed no-repeat center center;
 }
 
 .top-3 {
@@ -32,7 +33,7 @@
     background-color: antiquewhite;
 }
 
-.top-3 .one img, .two img, .three img {
+.top-3 .one .profile-pic, .two .profile-pic, .three .profile-pic {
     width: 80px;
     object-fit: cover;
     border-radius: 50%;
@@ -41,7 +42,6 @@
 .top-3 .one h2, .two h2, .three h2 {
     font-style: italic;
 }
-
 
 .top-3 .one div, .two div, .three div {
     display: flex;
@@ -62,11 +62,11 @@
 
 .top-3 .one div h3:nth-of-type(1), .two div h3:nth-of-type(1), .three div h3:nth-of-type(1) {
     padding-right: 0.5rem;
-    border-right: 1px solid black;
+    border-right: 1px solid var(--cyber-gray);
 }
 .top-3 .one div h3:nth-of-type(2), .two div h3:nth-of-type(2), .three div h3:nth-of-type(2) {
     padding-left: 0.5rem;
-    border-left: 1px solid black;
+    border-left: 1px solid var(--cyber-gray);
 }
 
 .one {
@@ -76,7 +76,7 @@
 }
 
 .one div{
-    background-color: 	#ebd197;
+    background-image: linear-gradient( to bottom , #ebd197 10%, #b48811 70%, #a2790d );
 }
 
 .two {
@@ -87,12 +87,20 @@
     z-index: 0;
 }
 
+.two div{
+    background-image: linear-gradient( to bottom , #cad6df 10%, #b3c1c9 70%, #a5b2ba );
+}
+
 .three{
     box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 3px 10px 0 rgba(0, 0, 0, 0.19);
     position: absolute;
     top: 0;
     left: 57%;
     z-index: 0;
+}
+
+.three div{
+    background-image: linear-gradient( to bottom , #a98e7d 10%, #8c6951 70%, #6f4326 );
 }
 
 
@@ -105,12 +113,8 @@
     height: 0;
     border-left: 85px solid transparent;
     border-right: 85px solid transparent;
-    border-bottom: 30px solid 	#ebd197;
+    border-bottom: 30px solid #a2790d;
     transform: rotate(180deg);
-}
-
-.two div{
-    background-color: #cacbce;
 }
 
 .two ::after{
@@ -121,12 +125,8 @@
     width: calc(100% - 170px);
     height: 0;
     border-right: 170px solid transparent;
-    border-bottom: 30px solid #cacbce;
+    border-bottom: 30px solid #a5b2ba;
     transform: rotate(180deg);
-}
-
-.three div{
-    background-color: #bc7229;
 }
 
 .three ::after{
@@ -137,11 +137,29 @@
     width: calc(100% - 170px);
     height: 0;
     border-left: 170px solid transparent;
-    border-bottom: 30px solid #bc7229;
+    border-bottom: 30px solid #6f4326;
     transform: rotate(180deg);
 }
 
+.rank-icon{
+    scale: 0.5;
+    position: absolute;
+    top: -80px;
+}
+
+/* ========= Rest of the score section ========= */
+
+.top-rest {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
 .score-rank {
+    position: relative;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -159,32 +177,39 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 14%;
-    height: 14%;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background-color: var(--cyber-gray);
+    color: white;
+    margin-right: 1rem;
 }
 
-.score-rank .sort h3 {
-
-}
 
 .score-rank .profile {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    width: 70%;
+    width: 55%;
     gap: 1rem;
 }
 
 .score-rank .score{
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    width: 30%;
+    width: 20%;
     gap: 0.5rem;
     color: black;
 }
 
+.score-rank .rank{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 10%;
+    gap: 0.5rem;
+}
