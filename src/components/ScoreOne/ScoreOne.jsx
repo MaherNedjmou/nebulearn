@@ -6,8 +6,8 @@ const ScoreOne = () => {
             <div className='profile'>
                 <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" />
                 <div className='profile-info'>
-                    <h4>Firstname Lastname</h4>
-                    <h4>Username</h4>
+                    <h4>Firstname</h4>
+                    <h4>Lastname</h4>
                 </div>
             </div>
             <div className='score'>
