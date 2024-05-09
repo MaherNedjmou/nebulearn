@@ -25,10 +25,13 @@ const SignUpTeacher = () => {
     })
     const [visible, setVisible] = useState(false)
 
+    const defaultProfilePic = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+
     const onSubmit = async (data) => {
+        console.log({...data, profile_pic: defaultProfilePic})
         setSubmitting(true)
         try{
-            const response = await axios.post('http://127.0.0.1:8000/users/multi/register/teacher', data);
+            const response = await axios.post('http://127.0.0.1:8000/users/multi/register/teacher', {...data, profile_pic: defaultProfilePic});
             console.log(response.data);
             if (response.status === 201) {
                 localStorage.setItem('user_id', response.data.data.id),
@@ -78,6 +81,8 @@ const SignUpTeacher = () => {
                 
                 <input className='signup-btn' type="submit" value={submitting ? "submitting ..." : "Sign Up"} 
                     disabled={submitting} style={{ cursor: submitting ? 'not-allowed' : 'pointer' }}/>
+
+                <input type="hidden" name="profile_pic" value="defaultProfilePic"/>
             </form>
         </div>
     )

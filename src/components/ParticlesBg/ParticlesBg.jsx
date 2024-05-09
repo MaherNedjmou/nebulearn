@@ -16,10 +16,6 @@ const ParticlesComponent = (props) => {
     });
   }, []);
 
-  const particlesLoaded = (container) => {
-    console.log(container);
-  };
-
   const options = useMemo(
     () => ({
       fpsLimit: 120,
@@ -87,7 +83,7 @@ const ParticlesComponent = (props) => {
   );
 
 
-  return <Particles className="particles-bg" id={props.id} init={particlesLoaded} options={options} />; 
+  return <Particles className="particles-bg" id={props.id} options={options} />; 
 };
 
 export default ParticlesComponent;

@@ -14,10 +14,6 @@ const ParticlesFlyingStars = (props) => {
         });
     }, []);
 
-    const particlesLoaded = (container) => {
-        console.log(container);
-    };
-
     const options = useMemo(
         () => ({
             fpsLimit: 120,
@@ -30,7 +26,7 @@ const ParticlesFlyingStars = (props) => {
                     },
                     onHover: {
                         enable: true,
-                        mode: 'attract',
+                        mode: 'grab',
                     },
                 },
             },
@@ -84,7 +80,7 @@ const ParticlesFlyingStars = (props) => {
         [],
     );
     
-    return <Particles className="particles-bg" id={props.id} init={particlesLoaded} options={options} />
+    return <Particles className="particles-bg" id={props.id} options={options} />
 }
 
 export default ParticlesFlyingStars

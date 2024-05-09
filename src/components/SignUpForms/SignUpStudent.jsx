@@ -12,7 +12,8 @@ const schema = yup.object().shape({
     first_name: yup.string().required('First name is required'),
     last_name: yup.string().required('Last name is required'),
     institution: yup.string().required('Institution Name is required'),
-    email: yup.string().email().required().matches(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(dz|edu)\b/, 'Enter a valid email (e.g: hjS3x@example.edu)'),
+    level: yup.string().required('Level is required'),
+    email: yup.string().email().required().matches(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(dz|edu)\b/, 'Enter a valid email (e.g: hjS3x@example.dz)'),
     username: yup.string().required('Username is required'),
     password: yup.string().min(8, 'Password must be at least 8 characters').required(),
     confirmPassword: yup.string().oneOf([yup.ref('password'), null], 'Passwords must match'),
@@ -25,12 +26,13 @@ const SignUpStudent = () => {
     });
     const [visible, setVisible] = useState(false)
 
+    const defaultProfilePic = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+
     const onSubmit = async (data) => {
+        console.log({...data, profile_pic: defaultProfilePic})
         setSubmitting(true);
-        const levelValue = data.level.value;
-        data.level = levelValue;
         try {
-            const response = await axios.post('http://127.0.0.1:8000/users/multi/register/student', data);
+            const response = await axios.post('http://127.0.0.1:8000/users/multi/register/student', {...data, profile_pic: defaultProfilePic});
             console.log(response.data);
             if (response.status === 201) {
                 localStorage.setItem('user_id', response.data.data.id);
@@ -57,6 +59,7 @@ const SignUpStudent = () => {
         { value: 'master2', label: 'Master2' },
     ];
     
+    
     return (
     <div className="inputs-signup">
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -66,19 +69,17 @@ const SignUpStudent = () => {
             <input type="text" className='field' name='last_name' placeholder='Last Name' {...register("last_name")} />
             <p className='error'>{errors.last_name?.message}</p>
 
-            <input style={{marginBottom: '1rem'}} type="text" className='field' name='institution' placeholder='Institution' {...register('institution')} />
+            <input  type="text" className='field' name='institution' placeholder='Institution' {...register('institution')} />
             <p className='error'>{errors.institution?.message}</p>
 
-            <Controller name='level' control={control} 
-                render={({ field }) => (
-                    <Select {...field} 
-                        options={levels} 
-                        placeholder='Select level'
-                    /> 
-                )}
-            />
+            <select className='field' {...register('level')} defaultValue={''}>
+                <option value={''} disabled>Select level</option>
+                {levels.map(level => (
+                    <option key={level.value} value={level.value}>{level.label}</option>
+                ))}
+            </select>
 
-            <input style={{marginTop: '1rem'}} type="email" className='field' name='email' placeholder='Instirutional Email' {...register('email')} />
+            <input  type="email" className='field' name='email' placeholder='Instirutional Email' {...register('email')} />
             <p className='error'>{errors.email?.message}</p>
 
             <input type="text" className='field' name='username' placeholder='Username' {...register('username')} />
@@ -104,6 +105,8 @@ const SignUpStudent = () => {
 
             <input className='signup-btn' type="submit" value={submitting ? "submitting ..." : "Sign Up"} 
                 disabled={submitting} style={{ cursor: submitting ? 'not-allowed' : 'pointer' }}/>
+
+            <input type="hidden" name="profile_pic" value="defaultProfilePic" />
         </form>
     </div>
     )

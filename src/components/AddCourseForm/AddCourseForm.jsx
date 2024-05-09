@@ -65,7 +65,6 @@ const AddCourseForm = () => {
                     img.width/ img.width,
                     img.height / img.height
                 );
-
                 
                 canvas.toBlob(
                     (blob) => {
