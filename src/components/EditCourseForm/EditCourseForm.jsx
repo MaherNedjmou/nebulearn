@@ -13,6 +13,8 @@ const schema = yup.object().shape({
 });
 
 const EditCourseForm = ({ course }) => {
+    const token = localStorage.getItem('access') ? JSON.parse(localStorage.getItem('access')) : '';
+
     const { register, handleSubmit, formState: { errors }, reset } = useForm({
         resolver: yupResolver(schema)
     });
@@ -26,19 +28,19 @@ const EditCourseForm = ({ course }) => {
         //     if (image) {
         //         formData.append('image', image); 
         //     }
-        //     const response = await axios.put(`http://127.0.0.1:8000/courses/update/${course.id}`, formData, {
+        //     await axios.put(`http://127.0.0.1:8000/courses/update/${course.id}`, formData, {
+        //         'Content-type':'application/json',
         //         headers: {
-        //             'Content-Type': 'multipart/form-data'
+        //             'Content-Type': 'multipart/form-data',
+        //             'Authorization': localStorage.getItem('access') ? `Bearer ${token}`: null
         //         }
         //     });
-        //     console.log(response.data);
         //     reset(); 
         //     setImage(null); 
         //     alert('Course updated successfully');
         // } catch (error) {
         //     console.error('Error uploading course data:', error);
         // }
-        console.log(data);
     };
 
     const difficulties = [

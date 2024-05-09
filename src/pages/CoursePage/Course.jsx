@@ -155,6 +155,7 @@ export default Course;
 //     const [userRole, setUserRole] = useState('');
 //     const [activeContent, setActiveContent] = useState('lessons');
 //     const { id } = useParams();
+//     const token = localStorage.getItem('access') ? JSON.parse(localStorage.getItem('access')) : ''
 
 //     useEffect(() => {
 //         getCourseDetails();
@@ -163,7 +164,9 @@ export default Course;
 //     }, [activeContent,id]);
             
 //     async function getCourseDetails() {
-//         const result = await axios.get(`http://127.0.0.1:8000/courses/get_course/${id}`);
+//         const result = await axios.get(`http://127.0.0.1:8000/courses/get_course/${id}`,{
+//             'Content-type':'application/json',
+//             headers:{ 'Authorization': localStorage.getItem('access') ? `Bearer ${token}`: null}});
 //         setCourse(result.data);
 //     }
 
@@ -175,28 +178,17 @@ export default Course;
 //         try {
 //             const response = await axios.get(`http://127.0.0.1:8000/courses/get_course/${id}/get_all_content`);
 //             setContent(response.data);
-//             console.log(response.data);
 //         } catch (error) {
 //             console.error('Error fetching lessons:', error);
 //         }
 //     };
 
-//     // const handleEnroll = async () => {
-//     //     await axiosInstance.post(`course/selection`, { course_ids: [id] });
-//     //     alert('Enrolled successfully!');
-//     // };
-
 //     const getUserRole = async () => {
-//         try {
-//             const response = await axiosInstance.get('role');
-//             setUserRole(response.data.role);
-//         } catch (error) {
-//             console.error('Error fetching user role:', error);
-//             throw new Error('Failed to fetch user role');
-//         }
+//         const response = await axiosInstance.get('role');
+//         setUserRole(response.data.role);
 //     };
 
-//     const handleEnroll =  async() => {
+//     const handleEnroll =  async () => {
 //         try {
 //             let endpoint;
 //             if (userRole === 'teacher') {
@@ -206,7 +198,11 @@ export default Course;
 //             }
 
 //             await axiosInstance.post(endpoint, { course_ids: [id] });
-//             alert('Enrolled successfully!');
+//             if (userRole === 'teacher') {
+//                 alert('Adopted successfully!');
+//             } else {
+//                 alert('Enrolled successfully!');
+//             }
 //         } catch (error) {
 //             console.error('Error enrolling:', error);
 //             alert('Failed to enroll in the course');
