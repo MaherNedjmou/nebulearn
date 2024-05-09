@@ -13,9 +13,12 @@ const schema = yup.object().shape({
 });
 
 const AddCourseForm = () => {
+    const token = localStorage.getItem('access') ? JSON.parse(localStorage.getItem('access')) : '';
+
     const { register, handleSubmit, formState: { errors }, reset } = useForm({
         resolver: yupResolver(schema)
     });
+
     const onSubmit = async (data) => {
         // try {
         //     const formData = new FormData();
@@ -24,12 +27,13 @@ const AddCourseForm = () => {
         //     }
         //     formData.append('image', image); 
 
-        //     const response = await axios.post('http://127.0.0.1:8000/courses/create', formData, {
+        //     await axios.post('http://127.0.0.1:8000/courses/create', formData, {
+        //         'Content-type':'application/json',
         //         headers: {
-        //             'Content-Type': 'multipart/form-data'
+        //             'Content-Type': 'multipart/form-data',
+        //             'Authorization': localStorage.getItem('access') ? `Bearer ${token}`: null
         //         }
         //     });
-        //     console.log(response.data);
         //     reset(); 
         //     setImage(null);
         //     alert('Course added successfully'); 
@@ -66,7 +70,6 @@ const AddCourseForm = () => {
                     img.height / img.height
                 );
 
-                
                 canvas.toBlob(
                     (blob) => {
                         const file = new File([blob], imgname, {

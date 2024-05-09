@@ -67,15 +67,17 @@ export default Courses
 
 // const Courses = () => {
 //     const [courses, setCourses] = useState([]);
+//     const token = localStorage.getItem('access') ? JSON.parse(localStorage.getItem('access')) : ''
 
 //     useEffect(() => {
 //         Load();
 //     }, []);
     
 //     async function Load() {
-//         const result = await axios.get("http://127.0.0.1:8000/courses/get_all_courses");
+//         const result = await axios.get("http://127.0.0.1:8000/courses/get_all_courses",{
+//             'Content-type':'application/json',
+//             headers:{ 'Authorization': localStorage.getItem('access') ? `Bearer ${token}`: null}});
 //         setCourses(result.data);
-//         console.log(result.data)
 //     }
 
 //     return (
@@ -90,7 +92,6 @@ export default Courses
 //                         title={course.title}
 //                         description={course.description}
 //                         cover={course.image}
-//                         enrolled={course.enrolled}
 //                     />
 //                 ))}
 //             </div>
