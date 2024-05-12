@@ -14,6 +14,7 @@ const LessonContent = ({ content, title, onClose, onComplete }) => {
     <div className='lesson-content'>
       <h1>{title}</h1>
       <Document file={pdf} onLoadSuccess={onDocumentLoadSuccess}>
+      {/* <Document file={content} onLoadSuccess={onDocumentLoadSuccess}>  */}
         {Array.apply(null, Array(numPages))
           .map((x, i) => i + 1)
           .map((page, i) => (

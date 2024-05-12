@@ -99,7 +99,6 @@ export default Statistics
 
 //     async function average_score() {
 //         const response = await axiosInstance.get('average-score');
-//         console.log(response.data);
 //         setMScore(response.data);
 //     }
 
