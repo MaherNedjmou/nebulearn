@@ -3,8 +3,8 @@ import './GameContent.css'
 const GameContent = ({ content ,score, onClose, onComplete}) => {
   return (
     <div className='game-content'>
-      <iframe src="../../src/Event-rahma/rahma.html"/>
-      {sessionStorage.getItem('flappyBirdHighScore')>1 ? <button onClick={()=>{onClose(); onComplete()}}>Done</button>: "Have a score of 5 or above to complete the game"}      
+      <iframe src="../../src/Quiz-Invaders/quiz_invaders.html"/>
+      {sessionStorage.getItem('highScore')>= 50 ? <button onClick={()=>{onClose(); onComplete()}}>Unlock next</button>: ""}      
     </div>
   )
 }

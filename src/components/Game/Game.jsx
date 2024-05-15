@@ -14,8 +14,8 @@ const customStyles = {
         marginRight: '-50%',
         transform: 'translate(-50%, -50%)',
         border: 'none',
-        width: '80%',
-        height: '80%',
+        width: '90%',
+        height: '90%',
         boxShadow: '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
         background: 'var(--cyber-light-gray)'
     },
@@ -46,7 +46,7 @@ const Game = ({ content, title, onClickGame, onComplete, index }) => {
                     </div>
                     <p>Game : {title}</p>
                 </div>
-                <p style={{marginRight: '1rem'}}>score: {sessionStorage.getItem('flappyBirdHighScore')}</p>
+                <p style={{marginRight: '1rem'}}>score: {sessionStorage.getItem('highScore')}</p>
             </div>
             <Modal
                 isOpen={isModalOpen}

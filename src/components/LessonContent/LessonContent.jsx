@@ -28,7 +28,7 @@ const LessonContent = ({ content, title, onClose, onComplete }) => {
           ))
         }
       </Document>
-      <button onClick={()=>{onClose(); onComplete()}}>Done</button>
+      <button onClick={()=>{onClose(); onComplete()}}>Unlock next</button>
     </div>
   )
 }
