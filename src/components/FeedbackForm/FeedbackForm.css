@@ -1,0 +1,47 @@
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 10px;
+    width: 100%;
+    height: auto;
+}
+
+.stars {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.stars input[type="radio"] {
+    display: none;
+}
+
+.stars .star {
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+}
+
+.feedback-form textarea {
+    width: 500px;
+    height: 100px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+.feedback-form input[type="submit"] {
+    padding: 10px 20px;
+    background-color: var(--cyber-purple);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.feedback-form input[type="submit"]:hover {
+    background-color: var(--cyber-mauve);
+}

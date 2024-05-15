@@ -51,6 +51,7 @@
     width: 250px;
     height: 100%;
     border-radius: 14px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
 }
 
 .course-info{

@@ -37,6 +37,7 @@
     width: 80px;
     object-fit: cover;
     border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
 .top-3 .one h2, .two h2, .three h2 {
@@ -193,6 +194,10 @@
     justify-content: flex-start;
     width: 55%;
     gap: 1rem;
+}
+
+.score-rank .profile img{
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
 .score-rank .score{

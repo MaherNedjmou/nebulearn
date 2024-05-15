@@ -68,7 +68,7 @@ const Course = () => {
         }
     };
 
-    const [userRole] = useState("teacher");
+    const [userRole] = useState("student");
 
     return (
         <div className='course-page'>
