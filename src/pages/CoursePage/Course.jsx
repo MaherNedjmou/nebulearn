@@ -14,14 +14,6 @@ const COURSE_DATA = {
     description: "Learn the basics of Java programming language",
     difficulty: "Intermediate",
     cover: "https://images.pexels.com/photos/1624484/pexels-photo-1624484.jpeg",
-    content: [
-        { id: 1, type: 'lesson', title: "Lesson 1", content: "Mock lesson content..." },
-        { id: 2, type: 'game', title: "Game 1", isActive: true, content: "Mock game content..." },
-    ],
-    feedback: [
-        { name: "User 1", feedback: "Great course! Easy to understand." },
-        { name: "User 2", feedback: "I found the lessons very helpful." },
-    ],
 };
 
 const Course = () => {

@@ -1,0 +1,62 @@
+.feedbacks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100%;
+    width: 100%;
+    padding: 1rem 10rem 0 10rem;
+}
+
+.feedback-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 500px;
+    max-width: 70%;
+    border-radius: 14px;
+    padding: 1rem;
+    border: 1px solid var(--cyber-yellow);
+    margin: 1.3rem;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.feedback-card img {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    top: -30px;
+    left: 60px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.feedback-card div {
+    display: flex;
+    flex-direction: column;
+    margin-left: 150px;
+    width: 100%;
+}
+
+.feedback-card p:nth-child(1) {
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--black);
+}
+
+.feedback-card p:nth-child(2) {
+    color: var(--cyber-yellow);
+    font-size: 17px;
+}
+
+.feedback-card p:nth-child(3) {
+    color: var(--black);
+    margin-top: 1rem;
+}
+
+.feedback-card p:nth-child(4) {
+    color: var(--cyber-gray);
+    margin-top: 0.3rem;
+}

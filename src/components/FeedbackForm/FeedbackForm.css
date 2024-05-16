@@ -24,6 +24,11 @@
     transition: color 0.2s ease-in-out;
 }
 
+.feedback-form .error {
+    color: red;
+    margin-top: 5px;
+}
+
 .feedback-form textarea {
     width: 500px;
     height: 100px;
@@ -31,6 +36,12 @@
     border-radius: 5px;
     border: 1px solid #ccc;
     margin-bottom: 10px;
+    resize: none;
+}
+
+.feedback-form textarea:focus {
+    outline: none;
+    border-color: var(--cyber-yellow);
 }
 
 .feedback-form input[type="submit"] {

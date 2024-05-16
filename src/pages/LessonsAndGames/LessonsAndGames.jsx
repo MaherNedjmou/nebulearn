@@ -18,7 +18,7 @@ const lessonsAndGamesData = [
     createdTime: '2024-04-25',
     title: 'Quiz Invaders',
     estimatedTime: '5 min',
-    content: 'This is the content of Game 1.'
+    content: '../../src/Quiz-Invaders/quiz_invaders.html'
   },
   {
     key:'3',

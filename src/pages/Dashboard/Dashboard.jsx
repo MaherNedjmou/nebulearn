@@ -5,6 +5,7 @@ import CourseManagement from '../CourseManagement/CourseManagement'
 import Courses from '../Courses/Courses'
 import Statistics from '../Statistics/Statistics'
 import Leaderboard from '../Leaderboard/Leaderboard'
+import MyCourses from '../MyCourses/MyCourses'
 
 const Dashboard = () => {
     return (
@@ -15,6 +16,7 @@ const Dashboard = () => {
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/statistics" element={<Statistics />} />
                 <Route path="/leaderboard" element={<Leaderboard />} />
+                <Route path="/my-courses" element={<MyCourses />} />
             </Routes>
         </>
     )

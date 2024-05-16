@@ -97,7 +97,7 @@ function Sidebar() {
         if (userRole === 'student') {
             return [menuItems[0], menuItems[1], menuItems[2], menuItems[3]];
         } else if (userRole === 'teacher') {
-            return [menuItems[0], menuItems[4]];
+            return [menuItems[0], menuItems[3], menuItems[4]];
         } else if (userRole === 'admin') {
             return [menuItems[5], menuItems[6]];
         } else {
