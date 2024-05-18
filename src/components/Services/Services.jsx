@@ -71,6 +71,11 @@ function Services(){
 export default Services
 
 
+
+
+
+
+
 // import React, { useState, useEffect } from "react";
 // import './Services.css';
 // import { motion } from "framer-motion";
@@ -93,9 +98,9 @@ export default Services
 //         const result1 = await axios.get("http://127.0.0.1:8000/courses/get_course/1");
 //         setCourse1(result1.data);
 //         console.log(result1.data)
-//         const result2 = await axios.get("http://127.0.0.1:8000/courses/get_course/4");
+//         const result2 = await axios.get("http://127.0.0.1:8000/courses/get_course/2");
 //         setCourse2(result2.data);
-//         const result3 = await axios.get("http://127.0.0.1:8000/courses/get_course/6");
+//         const result3 = await axios.get("http://127.0.0.1:8000/courses/get_course/3");
 //         setCourse3(result3.data);
 //     }
     
@@ -120,6 +125,7 @@ export default Services
 //                     onAnimationComplete={() => setHasAnimated(true)}
 //                 >
 //                     <Card 
+//                         id={course1 ? course1.id : ''}
 //                         heading={course1 ? course1.title : ''}
 //                         cover={course1 ? course1.image : ''}
 //                         description={course1 ? course1.description : ''}
@@ -133,6 +139,7 @@ export default Services
 //                     onAnimationComplete={() => setHasAnimated(true)}
 //                 >
 //                     <Card 
+//                         id={course2 ? course2.id : ''}
 //                         heading={course2 ? course2.title : ''}
 //                         cover={course2 ? course2.image : ''}
 //                         description={course2 ? course2.description : ''}
@@ -146,6 +153,7 @@ export default Services
 //                     onAnimationComplete={() => setHasAnimated(true)}
 //                 >
 //                     <Card 
+//                         id={course3 ? course3.id : ''}
 //                         heading={course3 ? course3.title : ''}
 //                         cover={course3 ? course3.image : ''}
 //                         description={course3 ? course3.description : ''}
