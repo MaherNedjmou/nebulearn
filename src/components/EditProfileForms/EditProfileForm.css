@@ -1,0 +1,109 @@
+.edit-profile-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.box-profile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.title-box {
+    width: 340px;
+    height: 35px;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 1px solid #565A73;
+    border-radius: 14px;
+    color: #fff;
+    padding: 0.2em;
+    margin: 0.5rem 0;
+    padding-left: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.level-box {
+    width: 340px;
+    height: 35px;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 1px solid #565A73;
+    border-radius: 14px;
+    color: #fff;
+    padding: 0 14px;
+    margin: 0.5rem 0;
+    padding-left: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.edit-profile-form .input-box {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.edit-profile-form .input-box i {
+    position: absolute;
+    left: 310px;
+}
+
+.gamification-title-btn {
+    cursor: pointer;
+    border: none;
+    background-image: linear-gradient(to right, var(--cyber-blue) 0%, var(--cyber-purple) 90%);
+    border-radius: 14px;
+    color: #fff;
+    padding: 0.3em;
+    margin: 0.5rem 0;
+    font-size: 0.8em;
+}
+
+.edit-profile-btn {
+    cursor: pointer;
+    border: none;
+    background-color: var(--cyber-purple);
+    border-radius: 14px;
+    color: #fff;
+    padding: 0.5em;
+    margin: 0.5rem 0;
+    font-size: 0.8em;
+}
+
+.gamification-titles-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    text-decoration: none;
+    list-style: none;
+}
+
+.title-btn {
+    cursor: pointer;
+    border-radius: 8px;
+    border: none;
+    padding: 0.3em;
+}
+
+.locked-title {
+    border: 1px solid var(--cyber-pink);
+    border-radius: 8px;
+}
+
+.unlocked-title:hover {
+    background-color: var(--cyber-mauve);
+}

@@ -166,9 +166,9 @@ function DropdownMenu() {
                 </div>
             </div>
             <ul>
-                <DropdownItem icon={<CgProfile />} label='My Profile' />
-                <DropdownItem icon={<FaRegEdit />} label='Edit Profile' />
-                <DropdownItem icon={<FiLogOut />} onClick={handleLogout} label='Log out' />
+                <DropdownItem icon={<CgProfile />} label='My Profile' onClick={() => navigate('/dashboard/profile')} />
+                <DropdownItem icon={<FaRegEdit />} label='Edit Profile' onClick={() => navigate('/dashboard/edit-profile')}/>
+                <DropdownItem icon={<FiLogOut />} label='Log out' onClick={handleLogout} />
             </ul>
         </>
     )

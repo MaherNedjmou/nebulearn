@@ -1,10 +1,11 @@
 import { useState , useEffect} from 'react'
 import './LessonContent.css'
 import { Document, Page } from 'react-pdf';
-import pdf from '../../assets/RE4.pdf'
+
+
 
 const LessonContent = ({ content, title, onClose, onComplete }) => {
-  const [numPages, setNumPages] = useState();
+  const [numPages, setNumPages] = useState(null); 
 
   function onDocumentLoadSuccess({ numPages }) {
     setNumPages(numPages);
@@ -13,8 +14,7 @@ const LessonContent = ({ content, title, onClose, onComplete }) => {
   return (
     <div className='lesson-content'>
       <h1>{title}</h1>
-      <Document file={pdf} onLoadSuccess={onDocumentLoadSuccess}>
-      {/* <Document file={content} onLoadSuccess={onDocumentLoadSuccess}>  */}
+      <Document file={content} renderMode="canvas" onLoadSuccess={onDocumentLoadSuccess}>
         {Array.apply(null, Array(numPages))
           .map((x, i) => i + 1)
           .map((page, i) => (
