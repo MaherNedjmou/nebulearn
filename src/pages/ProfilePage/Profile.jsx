@@ -2,7 +2,9 @@ import './Profile.css'
 
 const Profile = () => {
     return (
-        <div>Profile</div>
+        <div className='profile-page'>
+            
+        </div>
     )
 }
 

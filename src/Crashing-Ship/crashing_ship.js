@@ -40,7 +40,7 @@ const maxGuesses = 4;
 let score = 0;
 let savedHighScore = sessionStorage.getItem("highScoreShip");
 
-let timer= 20;
+let timer= 200;
 let timerInterval;
 
 const resetGame =  () => {

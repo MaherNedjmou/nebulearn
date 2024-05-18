@@ -120,6 +120,7 @@ const EditStudent = () => {
 
     const onSubmit = (data) => {
         console.log(data);
+        navigate('/dashboard/profile');
     };
 
     return (
@@ -195,7 +196,7 @@ const EditStudent = () => {
                 <i className='bx bxs-lock-alt'></i>
             </div>}
 
-            <button type="submit" className='edit-profile-btn'>Edit Profile</button>
+            <button type="submit" className='edit-profile-btn'>Modify Profile</button>
 
             <Modal
                 isOpen={isModalOpen}
