@@ -21,7 +21,7 @@ const customStyles = {
     },
 };
 
-const Game = ({ content, title, onClickGame, onComplete, index }) => {
+const Game = ({ content, score, title, onClickGame, onComplete, index }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isCompleted, setIsCompleted] = useState(false);
 
@@ -46,7 +46,7 @@ const Game = ({ content, title, onClickGame, onComplete, index }) => {
                     </div>
                     <p>Game : {title}</p>
                 </div>
-                <p style={{marginRight: '1rem'}}>score: {sessionStorage.getItem('highScore')}</p>
+                <p style={{marginRight: '1rem'}}>score: {sessionStorage.getItem(score)}</p>
             </div>
             <Modal
                 isOpen={isModalOpen}

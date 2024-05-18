@@ -9,15 +9,15 @@ const lessonsAndGamesData = [
     type: 'lesson',
     createdTime: '2024-04-20', 
     title: 'variables and operators',
-    estimatedTime: '5 min',
-    content: 'This is the content of Lesson 1.'
+    estimated_duration: '5',
+    content: "../../src/assets/pdfs/RE4.pdf"
   },
   {
     key:'2',
     type: 'game',
     createdTime: '2024-04-25',
     title: 'Quiz Invaders',
-    estimatedTime: '5 min',
+    score: 'highScore',
     content: '../../src/Quiz-Invaders/quiz_invaders.html'
   },
   {
@@ -25,23 +25,23 @@ const lessonsAndGamesData = [
     type: 'lesson',
     createdTime: '2024-04-30',
     title: 'Java Fundamentals',
-    estimatedTime: '12 min',
-    content: 'This is the content of Lesson 2.'
+    estimated_duration: '12',
+    content: '../../src/assets/pdfs/computer_memory.pdf'
   },
   {
     key:'4',
     type: 'lesson',
     createdTime: '2023-05-05',
     title: 'introduction',
-    estimatedTime: '1 min',
-    content: 'This is the content of Lesson 3.'
+    estimated_duration: '1',
+    content: '../../src/assets/pdfs/RE4.pdf'
   },
   {
     key:'5',
     type: 'game',
     createdTime: '2024-05-10',
     title: 'Crashing ship',
-    estimatedTime: '5 min',
+    score: 'highScoreShip',
     content: '../../src/Crashing-Ship/crashing_ship.html'
   }
 ];
