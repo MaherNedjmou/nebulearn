@@ -14,15 +14,11 @@ const Feedback = () => {
 
   useEffect(() => {
     const getUserRole = async () => {
-      try {
-        const responseRole = await axiosInstance.get('role');
-        setUserRole(responseRole.data.role);
-
-        const responseStatus = await axiosInstance.get(`checkEnrollment/${id}`);
-        setEnrolled(responseStatus.data.enrolled);
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      }
+      const responseRole = await axiosInstance.get('role');
+      setUserRole(responseRole.data.role);
+      
+      const responseStatus = await axiosInstance.get(`checkEnrollment/${id}`);
+      setEnrolled(responseStatus.data.enrolled);
     };
     getUserRole();
   }, [id]);

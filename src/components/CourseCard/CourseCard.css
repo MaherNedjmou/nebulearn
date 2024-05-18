@@ -48,6 +48,7 @@
 }
 
 .btn-enroll:hover{
+    cursor: pointer;
     background-image: linear-gradient(to right, var(--cyber-blue) 0%, var(--cyber-purple) 100%);
     cursor: pointer;
 }

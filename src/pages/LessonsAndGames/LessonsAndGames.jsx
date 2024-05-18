@@ -98,14 +98,6 @@ export default LessonsAndGames
 
 
 
-
-
-
-
-
-
-
-
 // import { useState, useEffect } from 'react';
 // import Lesson from '../../components/LessonCard/Lesson'
 // import { useParams } from 'react-router-dom';
@@ -120,6 +112,10 @@ export default LessonsAndGames
 //   const [completedIndexes, setCompletedIndexes] = useState([]);
 //   const { id } = useParams();
 
+
+//   const [enrolled, setEnrolled] = useState(false);
+
+
 //   useEffect(() => {
 //     fetchUnlockedContent();
 //   }, [id]);
@@ -128,6 +124,9 @@ export default LessonsAndGames
 //     try {
 //       const result = await axiosInstance.get('role');
 //       setUserRole(result.data.role);
+
+//       const responseStatus = await axiosInstance.get(`checkEnrollment/${id}`);
+//       setEnrolled(responseStatus.data.enrolled);
 
 //       const response = await axiosInstance.get(`content/${id}/`);
 //       const unlockedContent = response.data;
@@ -151,9 +150,9 @@ export default LessonsAndGames
 //     try {
 //       await axiosInstance.post(`${id}/completion/${contentId}/`, { content_type: contentType }); 
 
-//       if (userRole === 'student'){
-//         setUnlockedIndex(0)
-//       }
+//       // if (userRole === 'student'){
+//       //   setUnlockedIndex(0)
+//       // }
 
 //       if (completedItemIndex === unlockedIndex && !completedIndexes.includes(completedItemIndex)) {
 //         setUnlockedIndex(unlockedIndex + 1);
