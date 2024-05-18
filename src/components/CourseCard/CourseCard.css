@@ -20,7 +20,6 @@
     color: black;
     font-size: 22px;
     font-weight: 600;
-    cursor: pointer;
 }
 
 .course-card span:nth-child(3){
@@ -49,5 +48,6 @@
 }
 
 .btn-enroll:hover{
+    cursor: pointer;
     background-image: linear-gradient(to right, var(--cyber-blue) 0%, var(--cyber-purple) 100%);
 }
