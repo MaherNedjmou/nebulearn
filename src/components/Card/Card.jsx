@@ -1,14 +1,20 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import './Card.css'
 
-function Card({heading, cover, description }){
+function Card({ heading, cover, description, id }){
+    let navigate = useNavigate();
+    
+    const handleClick = () => {
+        navigate(`/courses/${id}`); 
+    };
+
     return(
         <div className="card">
             <span>{heading}</span>
             <img src={cover} />
             <span>{description}</span>
-            <Link className="c-button">Learn more</Link>
+            <button className="c-button" {...{onClick: handleClick}}>Learn more</button>
         </div>
     )
 }

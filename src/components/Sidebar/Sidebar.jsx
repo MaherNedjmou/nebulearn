@@ -114,7 +114,7 @@ function Sidebar() {
                     <img src={user.profile_image? user.profile_image : "https://cdn-icons-png.flaticon.com/512/149/149071.png"} className='logo-icon'/>
                     {!collapsed && <div className='logo-text'>
                         <p>{user.username}</p>
-                        <p>Title</p>
+                        <p>{user.title? user.title : ''}</p>
                     </div>}
                 </div>
                 <div className={`dropdown-menu ${open ? 'active' : 'inactive'}`}>

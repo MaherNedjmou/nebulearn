@@ -147,6 +147,7 @@ const Course = () => {
     const [course, setCourse] = useState();
     const [content, setContent] = useState([]);
     const [userRole, setUserRole] = useState('');
+    const [associated, setAssociated] = useState(false);
     const [activeContent, setActiveContent] = useState('lessons');
     const { id } = useParams();
     const token = localStorage.getItem('access') ? JSON.parse(localStorage.getItem('access')) : ''
@@ -165,6 +166,7 @@ const Course = () => {
     const handleButtonClick = (contentType) => {
         setActiveContent(contentType);
     };
+    
 
     const loadContent = async () => {
         try {
@@ -178,6 +180,11 @@ const Course = () => {
     const getUserRole = async () => {
         const response = await axiosInstance.get('role');
         setUserRole(response.data.role);
+
+        const responseStatus = await axiosInstance.get(`checkAssociation/${id}`);
+        if (response.data.role === 'teacher') {
+            setAssociated(responseStatus.data.associated);
+        }
     };
 
     const handleEnroll = async () => {
@@ -246,7 +253,7 @@ const Course = () => {
                         Feedback
                     </button>
 
-                    {userRole === 'teacher' && <button
+                    {userRole === 'teacher' && associated && <button
                         className={`content-btn ${activeContent === 'stats' ? 'active' : ''}`}
                         onClick={() => handleButtonClick('stats')}
                     >
