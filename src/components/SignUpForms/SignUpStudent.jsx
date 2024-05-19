@@ -76,7 +76,7 @@ const SignUpStudent = () => {
                 ))}
             </select>
 
-            <input  type="email" className='field' name='email' placeholder='Instirutional Email' {...register('email')} />
+            <input  type="email" className='field' name='email' placeholder='Institutional Email' {...register('email')} />
             <p className='error'>{errors.email?.message}</p>
 
             <input type="text" className='field' name='username' placeholder='Username' {...register('username')} />

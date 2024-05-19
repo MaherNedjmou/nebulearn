@@ -54,7 +54,7 @@ const Game = ({ content, score, title, onClickGame, onComplete, index }) => {
                 style={customStyles}
                 contentLabel="Game Content"
             >
-                <GameContent content={content} onClose={() => setIsModalOpen(false)} onComplete={handleGameCompletion} /> 
+                <GameContent score={score} content={content} onClose={() => setIsModalOpen(false)} onComplete={handleGameCompletion} /> 
             </Modal>
         </div>
     )
