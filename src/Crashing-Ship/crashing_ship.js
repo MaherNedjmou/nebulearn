@@ -129,7 +129,7 @@ getRandomWord()
 playAgainBtn.addEventListener("click", () => {
     wrongGuessCount = 0;
     getRandomWord();
-    timer = 20;
+    timer = 200;
     score = 0;
 })
 

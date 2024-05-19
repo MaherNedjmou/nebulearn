@@ -48,15 +48,14 @@ const lessonsAndGamesData = [
 
 
 const LessonsAndGames = () => {
+  const [enrolled, setEnrolled] = useState(false);     // HADI USESTATE TA3 enroll 
 
   const [unlockedIndex, setUnlockedIndex] = useState(() => {
-    
     const storedIndex = sessionStorage.getItem('unlockedIndex');
     return storedIndex ? parseInt(storedIndex) : 0;
   });
 
   const [completedIndexes, setCompletedIndexes] = useState(() => {
-    
     const storedIndexes = sessionStorage.getItem('completedIndexes');
     return storedIndexes ? JSON.parse(storedIndexes) : [];
   });
@@ -65,13 +64,16 @@ const LessonsAndGames = () => {
   lessonsAndGamesData.sort((a, b) => new Date(a.createdTime) - new Date(b.createdTime));
   
   const handleItemCompletion = (completedItemIndex) => {
-    if (completedItemIndex === unlockedIndex && !completedIndexes.includes(completedItemIndex)) {
-      setUnlockedIndex(unlockedIndex + 1);
-      setCompletedIndexes([...completedIndexes, completedItemIndex]);
+    if (enrolled) {       // HADI BCH TCHOUF KOUn ENROLL ta3tih la main bch ydébloqui
+      if (completedItemIndex === unlockedIndex && !completedIndexes.includes(completedItemIndex)) {
+        setUnlockedIndex(unlockedIndex + 1);
+        setCompletedIndexes([...completedIndexes, completedItemIndex]);
+      }
     }
-    sessionStorage.setItem('unlockedIndex', unlockedIndex + 1);
-    sessionStorage.setItem('completedIndexes', JSON.stringify([...completedIndexes, completedItemIndex]));      //FOR NOW SessionStorage ==> mba3ad ndirou API ENDPOINT
+    sessionStorage.setItem('unlockedIndex', enrolled ? unlockedIndex : 0);      // KOUN mahouch enroll traj3ou tjrs l index 0
+    sessionStorage.setItem('completedIndexes', JSON.stringify([...completedIndexes, completedItemIndex]));
   };
+  
   
   
   
@@ -81,7 +83,7 @@ const LessonsAndGames = () => {
       <div className='content-section'>
         <ul>
           {lessonsAndGamesData.map((item, index) => (
-            <li key={item.createdTime} className={index > unlockedIndex && !completedIndexes.includes(index - 1) ? 'locked-item' : ''}>
+            <li key={item.createdTime} className={!enrolled || (index > unlockedIndex && !completedIndexes.includes(index - 1)) ? 'locked-item' : ''}>    
               {item.type === 'lesson' ? 
               <Lesson {...item} onComplete={handleItemCompletion} index={index}/> : 
               <Game {...item} onComplete={handleItemCompletion} index={index}/>}
