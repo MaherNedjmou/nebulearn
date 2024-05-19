@@ -48,7 +48,7 @@ const lessonsAndGamesData = [
 
 
 const LessonsAndGames = () => {
-  const [enrolled, setEnrolled] = useState(false);     // HADI USESTATE TA3 enroll 
+  const [enrolled, setEnrolled] = useState(true);     // HADI USESTATE TA3 enroll 
 
   const [unlockedIndex, setUnlockedIndex] = useState(() => {
     const storedIndex = sessionStorage.getItem('unlockedIndex');
@@ -70,7 +70,7 @@ const LessonsAndGames = () => {
         setCompletedIndexes([...completedIndexes, completedItemIndex]);
       }
     }
-    sessionStorage.setItem('unlockedIndex', enrolled ? unlockedIndex : 0);      // KOUN mahouch enroll traj3ou tjrs l index 0
+    sessionStorage.setItem('unlockedIndex', enrolled ? unlockedIndex + 1 : 0);      // KOUN mahouch enroll traj3ou tjrs l index 0
     sessionStorage.setItem('completedIndexes', JSON.stringify([...completedIndexes, completedItemIndex]));
   };
   
