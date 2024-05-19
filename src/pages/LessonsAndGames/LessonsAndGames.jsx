@@ -127,6 +127,7 @@ export default LessonsAndGames
 
 //       const responseStatus = await axiosInstance.get(`checkEnrollment/${id}`);
 //       setEnrolled(responseStatus.data.enrolled);
+//       console.log(responseStatus.data.enrolled);
 
 //       const response = await axiosInstance.get(`content/${id}/`);
 //       const unlockedContent = response.data;
@@ -134,7 +135,7 @@ export default LessonsAndGames
       
 //       if (unlockedContent.length >= 0) {       // >0
 //         setUnlockedIndex(unlockedContent.length );
-//       }
+//       } 
 
 //       const completedIndexes = unlockedContent.map((content, index) => index);
 //       setCompletedIndexes(completedIndexes);

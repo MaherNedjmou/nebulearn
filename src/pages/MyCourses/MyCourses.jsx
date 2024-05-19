@@ -6,15 +6,28 @@ import axiosInstance from '../../utils/axiosInstance'
 
 const MyCourses = () => {
     const [courses, setCourses] = useState([]);
+    const [userRole, setUserRole] = useState('');
 
     useEffect(() => {
-        Load();
+        const getUserRole = async () => {
+            try {
+                const responseRole = await axiosInstance.get('role');
+                setUserRole(responseRole.data.role);
+
+                if (responseRole.data.role !== 'teacher') {
+                    const result = await axiosInstance.get('student/courses/');
+                    setCourses(result.data);
+                } else {
+                    const result = await axiosInstance.get('teacher/courses/');
+                    setCourses(result.data);
+                }
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        };
+
+        getUserRole();
     }, []);
-    
-    async function Load() {
-        const result = await axiosInstance.get("student/courses/");
-        setCourses(result.data);
-    }
 
     return (
         <div className='courses'>

@@ -4,7 +4,7 @@ import EditStudent from '../../components/EditProfileForms/EditStudent'
 import EditTeacher from '../../components/EditProfileForms/EditTeacher'
 
 const EditProfile = () => {
-    const [userRole] = useState('teacher')
+    const [userRole] = useState('student')
 
     return (
         <div className='edit-profile-page'>

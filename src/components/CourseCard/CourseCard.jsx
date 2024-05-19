@@ -63,7 +63,6 @@ export default CourseCard;
 
 //     useEffect(() => {
 //         const getUserRole = async () => {
-//             try {
 //                 const responseRole = await axiosInstance.get('role');
 //                 setUserRole(responseRole.data.role);
                 
@@ -80,9 +79,6 @@ export default CourseCard;
 //                 } else {
 //                     setAssociated(responseStatus.data.associated);
 //                 }
-//             } catch (error) {
-//                 console.error('Error fetching data:', error);
-//             }
 //         };
 
 //         getUserRole();
@@ -92,25 +88,25 @@ export default CourseCard;
 //         navigate(`/courses/${id}`); 
 //     };
 
-//     const handleClickLink = async () => {
-//         let endpoint;
-//         if (userRole === 'teacher') {
-//             endpoint = 'adopt/course';
-//         } else {
-//             endpoint = 'enroll/course';
-//         }
+//     // const handleClickLink = async () => {
+//     //     let endpoint;
+//     //     if (userRole === 'teacher') {
+//     //         endpoint = 'adopt/course';
+//     //     } else {
+//     //         endpoint = 'enroll/course';
+//     //     }
 
-//         await axiosInstance.post(endpoint, { course_ids: [id] });
-//         if (userRole === 'teacher') {
-//             alert('Adopted successfully!');
-//         } else {
-//             alert('Enrolled successfully!');
-//         }
+//     //     await axiosInstance.post(endpoint, { course_ids: [id] });
+//     //     if (userRole === 'teacher') {
+//     //         alert('Adopted successfully!');
+//     //     } else {
+//     //         alert('Enrolled successfully!');
+//     //     }
 
-//         navigate(`/courses/${id}`); 
-//     };
+//     //     navigate(`/courses/${id}`); 
+//     // };
 
-//     const [userRole] = useState('student');
+//     //const [userRole] = useState('student');
 
 //     return (
 //         <Tilt glareEnable={true} tiltMaxAngleX={20} 
@@ -121,15 +117,15 @@ export default CourseCard;
 //                 <span>{title}</span>
 //                 <img src={cover}/>
 //                 <span>{description}</span>
-//                 {/* <button className="btn-enroll" {...{onClick: handleClick}}> 
+//                 {userRole !== 'student' && userRole !== 'teacher' && <button className="btn-enroll" {...{onClick: handleClick}}> 
 //                     View course  <MdOutlineKeyboardDoubleArrowRight />
-//                 </button> */}
-//                 {userRole === 'student' && <Link className="btn-enroll" {...{onClick: handleClickLink}}> 
+//                 </button>}
+//                 {userRole === 'student' && <button className="btn-enroll" {...{onClick: handleClick}}> 
 //                     {enrolled ? 'Continue' : 'View course'} {!enrolled && <MdOutlineKeyboardDoubleArrowRight />}
-//                 </Link>}
-//                 {userRole === 'teacher' && <Link className="btn-enroll" {...{onClick: handleClickLink}}> 
+//                 </button>}
+//                 {userRole === 'teacher' && <button className="btn-enroll" {...{onClick: handleClick}}> 
 //                     {associated ? 'Check' : 'View course'} {!associated && <MdOutlineKeyboardDoubleArrowRight />}
-//                 </Link>}
+//                 </button>}
 //             </div>
 //         </Tilt>
 //     );

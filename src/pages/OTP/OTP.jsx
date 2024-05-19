@@ -48,6 +48,8 @@ const OTP = () => {
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token));
             navigate('/dashboard');
             toast.success('Account created successfully')
+        } else {
+            toast.error('Wrong code, please check it again')
         }
     };
 
