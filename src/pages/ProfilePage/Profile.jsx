@@ -48,7 +48,7 @@ const Profile = () => {
                             {userRole === 'student' ? <h3>Title: </h3> : null}
                             <h3>Email: </h3>
                             <h3>Instituion Name: </h3>
-                            {userRole === 'student' ? <h3>Title: </h3> : null}
+                            {userRole === 'student' ? <h3>Level: </h3> : null}
                             <h3>Password: </h3>
                         </div>
                         <Link className='to-edit' to='/dashboard/edit-profile'>Edit Profile</Link>
