@@ -237,12 +237,18 @@ export default Course;
 //                                 <h1>{course.title}</h1>
 //                                 <p>{course.description}</p>
 //                                 <p>Difficulty: {course.difficulty}</p>
+//                                 {(userRole === 'student' && !enrolled) && (
 //                                 <button className="enroll-btn" onClick={handleEnroll}> 
-//                                     {userRole != 'teacher' ? 'Enroll': 'Adopt'} <MdOutlineKeyboardDoubleArrowRight />
+//                                     Enroll <MdOutlineKeyboardDoubleArrowRight />
 //                                 </button>
+//                                 )}
+//                                 {(userRole === 'teacher' && !associated) && (
+//                                     <button className="enroll-btn" onClick={handleEnroll}> 
+//                                         Adopt <MdOutlineKeyboardDoubleArrowRight />
+//                                     </button>
+//                                 )}
 //                             </>
 //                         )}
-                        
 //                     </div>
 //                 </div>
 

@@ -88,26 +88,6 @@ export default CourseCard;
 //         navigate(`/courses/${id}`); 
 //     };
 
-//     // const handleClickLink = async () => {
-//     //     let endpoint;
-//     //     if (userRole === 'teacher') {
-//     //         endpoint = 'adopt/course';
-//     //     } else {
-//     //         endpoint = 'enroll/course';
-//     //     }
-
-//     //     await axiosInstance.post(endpoint, { course_ids: [id] });
-//     //     if (userRole === 'teacher') {
-//     //         alert('Adopted successfully!');
-//     //     } else {
-//     //         alert('Enrolled successfully!');
-//     //     }
-
-//     //     navigate(`/courses/${id}`); 
-//     // };
-
-//     //const [userRole] = useState('student');
-
 //     return (
 //         <Tilt glareEnable={true} tiltMaxAngleX={20} 
 //             tiltMaxAngleY={20} perspective={1000} 
