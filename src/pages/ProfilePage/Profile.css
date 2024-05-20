@@ -1,0 +1,154 @@
+.profile-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100%;
+    padding-left: 3rem;
+    background-color: #7a258d;
+}
+
+.inside-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 75%;
+    height: 85%;
+    border-radius: 14px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.couverture {
+    position: relative;
+    width: 100%;
+    height: 40%;
+    border-radius: 14px 14px 0 0;
+}
+
+.couverture p {
+    position: absolute;
+    top: 87%;
+    left: 90%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 2rem;
+    font-weight: 300;
+}
+
+.profile-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 60%;
+    border-radius: 0 0 14px 14px;
+}
+
+.profile-content .left-sec {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--white);
+    width: 40%;
+    height: 100%;
+    background-image: linear-gradient(130deg, #7a258d 0%, #2B2E4A 100%);
+    border-radius: 0 0 0 14px;
+    padding-top: 10%;
+}
+
+.profile-content .left-sec img {
+    position: absolute;
+    top: -70px;
+    left: calc(50% - 75px);
+    width: 150px;
+    height: 150px;
+    border-radius: 0 0 0 14px;
+}
+
+.profile-content .left-sec .prof-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-size: 1.4rem;
+}
+
+.profile-content .left-sec .profile-stats {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--white);
+
+}
+
+.profile-content .left-sec .profile-stats .prof-rank  ,
+.profile-content .left-sec .profile-stats .prof-score  {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    width: 50%;
+    height: 100%;
+    padding: 1.5rem 0 1.5rem 0;
+}
+
+.profile-content .left-sec .profile-stats .prof-rank {
+    border-left: 1px solid var(--white);
+}
+
+.profile-content .left-sec .profile-stats .prof-rank p ,
+.profile-content .left-sec .profile-stats .prof-score p  {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.profile-content .left-sec .profile-stats .prof-rank p span,
+.profile-content .left-sec .profile-stats .prof-score p span {
+    font-weight: 600;
+    font-size: 2rem;
+}
+
+.profile-content .right-sec {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+    width: 60%;
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: 0 0 14px 0;
+    background-color: var(--white);
+}
+
+.profile-content .right-sec h1{
+    color: var(--cyber-purple);
+    font-style: italic;
+}
+
+.profile-content .to-edit {
+    text-decoration: none;
+    background-color: var(--cyber-purple);
+    color: var(--white);
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 18px;
+    margin-top: 1.2rem;
+    padding: 0.5rem 0.5rem;
+    align-self: center;
+}
+
+.profile-content .to-edit:hover {
+    background-color: var(--cyber-mauve);
+    transition: 0.3s;
+}
