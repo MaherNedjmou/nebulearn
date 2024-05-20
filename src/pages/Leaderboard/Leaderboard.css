@@ -35,6 +35,7 @@
 
 .top-3 .one .profile-pic, .two .profile-pic, .three .profile-pic {
     width: 80px;
+    height: 80px;
     object-fit: cover;
     border-radius: 50%;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
