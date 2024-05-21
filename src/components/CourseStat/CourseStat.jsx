@@ -1,9 +1,18 @@
 import React from 'react'
 import './CourseStat.css'
-const CourseStat = ({name, num_students}) => {
+import { Opacity } from '@tsparticles/engine';
+const CourseStat = ({title, num_students, cover}) => {
+
+  const backgroundImageStyle = {
+    backgroundImage: `url("${cover}")`,
+    backgroundRepeat: 'no-repeat',
+    backgroundPosition: 'center',
+    backgroundSize: 'cover',
+  };
+
   return (
-    <div className='course-stat' style={{background:'url("https://picsum.photos/500/180") no-repeat center/cover '}}>  
-      <h2>{name}</h2>
+    <div className='course-stat' style={backgroundImageStyle}>  
+      <h2>{title}</h2>
       <h3>Nbr students enrolled: {num_students}</h3>
     </div>
   )
