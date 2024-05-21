@@ -18,8 +18,7 @@ const Profile = () => {
                     <div className='left-sec'>
                         <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="" />
                         <div className='prof-info'>
-                            <h4>First name</h4>
-                            <h4>Last name</h4>
+                            <h4>Username</h4>
                         </div>
                         {userRole === 'student' && <div className='profile-stats'>
                             <div className='prof-score'>
@@ -44,12 +43,13 @@ const Profile = () => {
                     <div className='right-sec'>
                         <h1>Profile details</h1>
                         <div className='profile-desc'>
-                            <h3>Username: </h3>
-                            {userRole === 'student' ? <h3>Title: </h3> : null}
-                            <h3>Email: </h3>
-                            <h3>Instituion Name: </h3>
-                            {userRole === 'student' ? <h3>Level: </h3> : null}
-                            <h3>Password: </h3>
+                            <h3><span>Firstname: </span> Maher Nedjem Eddine </h3>
+                            <h3><span>Lastname: </span> Saad Azzem</h3>
+                            {userRole === 'student' ? <h3><span>Title: </span> Legend</h3> : null}
+                            <h3><span>Email:</span> maher.saadazzem@univ-constantine2.dz</h3>
+                            <h3><span>Instituion Name: </span> Univ-constantine2</h3>
+                            {userRole === 'student' ? <h3><span>Level: </span> Bachelor3</h3> : null}
+                            <h3><span>Password: </span> 22052002</h3>
                         </div>
                         <Link className='to-edit' to='/dashboard/edit-profile'>Edit Profile</Link>
                     </div>
