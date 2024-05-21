@@ -33,9 +33,6 @@ const schema = yup.object().shape({
     last_name: yup.string().required('Last name is required'),
     institution: yup.string().required('Institution Name is required'),
     level: yup.string().required('Level is required'),
-    email: yup.string().email().required().matches(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(dz|edu)\b/, 'Enter a valid email (e.g: hjS3x@example.dz)'),
-    password: yup.string().min(8, 'Password must be at least 8 characters').required(),
-    confirm_password: yup.string().oneOf([yup.ref('password'), null], 'Passwords must match'),
 })
 
 
@@ -180,21 +177,6 @@ const EditStudent = () => {
                     <option key={level.value} value={level.value}>{level.label}</option>
                 ))}
             </select>
-
-            <div className='input-box'>
-                <input type="email" className='field' name="email" placeholder='Email' {...register('email')} />
-                <i className='bx bxs-envelope'></i>
-            </div>
-
-            <div className='input-box'>
-                <input type="password" className='field' name="password" placeholder='Password' {...register('password')} onChange={setPasswordClicked}/>
-                <i className='bx bxs-lock-alt'></i>
-            </div>
-
-            {passwordClicked && <div className='input-box'>
-                <input type="password" className='field' name="confirm_password" placeholder='Confirm Password' {...register('confirm_password')} />
-                <i className='bx bxs-lock-alt'></i>
-            </div>}
 
             <button type="submit" className='edit-profile-btn'>Modify Profile</button>
 
