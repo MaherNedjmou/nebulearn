@@ -275,7 +275,8 @@ const schema = yup.object().shape({
     last_name: yup.string().required('Last name is required'),
     institution: yup.string().required('Institution Name is required'),
     level: yup.string().required('Level is required'),
-});
+})
+
 
 const levels = [
     { value: 'bachelor1', label: 'Bachelor1' },
@@ -464,6 +465,22 @@ const EditStudent = () => {
                     <option key={level.value} value={level.value}>{level.label}</option>
                 ))}
             </select>
+
+            <div className='input-box'>
+                <input type="email" className='field' name="email" placeholder='Email' {...register('email')} />
+                <i className='bx bxs-envelope'></i>
+            </div>
+
+            <div className='input-box'>
+                <input type="password" className='field' name="password" placeholder='Password' {...register('password')} onChange={setPasswordClicked}/>
+                <i className='bx bxs-lock-alt'></i>
+            </div>
+
+            {passwordClicked && <div className='input-box'>
+                <input type="password" className='field' name="confirm_password" placeholder='Confirm Password' {...register('confirm_password')} />
+                <i className='bx bxs-lock-alt'></i>
+            </div>}
+
             <button type="submit" className='edit-profile-btn'>Modify Profile</button>
 
             <Modal

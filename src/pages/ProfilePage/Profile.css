@@ -136,16 +136,29 @@
     font-style: italic;
 }
 
+.profile-desc h3 {
+    color: var(--cyber-dark-blue);
+}
+
+.profile-desc h3 span{
+    color: var(--black);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-right: 0.5rem;
+}
+
 .profile-content .to-edit {
+    position: absolute;
     text-decoration: none;
     background-color: var(--cyber-purple);
     color: var(--white);
     font-size: 1.2rem;
     font-weight: 600;
     border-radius: 18px;
-    margin-top: 1.2rem;
     padding: 0.5rem 0.5rem;
     align-self: center;
+    top: 85%;
 }
 
 .profile-content .to-edit:hover {
