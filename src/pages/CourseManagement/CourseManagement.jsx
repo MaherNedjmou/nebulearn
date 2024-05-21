@@ -303,6 +303,7 @@ export default CourseManagement
 // import { FaRegEdit } from "react-icons/fa";
 // import { FaSearch } from "react-icons/fa";
 // import { FaPlus } from 'react-icons/fa';
+// import { HiMagnifyingGlassPlus } from "react-icons/hi2";
 // import axios from 'axios';
 // import AddCourseForm from '../../components/AddCourseForm/AddCourseForm';
 // import EditCourseForm from '../../components/EditCourseForm/EditCourseForm';
@@ -487,6 +488,7 @@ export default CourseManagement
 //       render: (record) => {
 //         return (
 //           <>
+//             <HiMagnifyingGlassPlus  onClick={() => handleView(record.id)} className='view-icon' style={{color: 'green',marginRight: '1rem', fontSize: '1.2rem'}}/>
 //             <FaRegEdit onClick={() => handleEdit(record.id)} className='edit-icon' style={{color: 'blue', fontSize: '1.2rem'}}/>
 //             <MdDeleteOutline onClick={() => handleDelete(record)} className='delete-icon' style={{color: 'red', marginLeft: '1rem', fontSize: '1.2rem'}}/>
 //           </>

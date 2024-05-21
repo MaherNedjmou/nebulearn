@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 
 const schema = yup.object().shape({
     title: yup.string().required('Course title is required'),
@@ -36,7 +37,7 @@ const AddCourseForm = () => {
         //     });
         //     reset(); 
         //     setImage(null);
-        //     alert('Course added successfully'); 
+        //     toast.success('Course added successfully'); 
         // } catch (error) {
         //     console.error('Error uploading course data:', error);
         // }

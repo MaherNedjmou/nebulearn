@@ -113,7 +113,7 @@ const Leaderboard = () => {
                 const data = response.data.ranking;
                 setTopThree(data.slice(0, 3));
                 setRestOfRanking(data.slice(3));
-
+                console.log(response.data.ranking)
                 console.log(response.data.student_position)
             })
     }, []);
