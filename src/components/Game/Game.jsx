@@ -21,7 +21,7 @@ const customStyles = {
     },
 };
 
-const Game = ({id, game_path, score, title, onClickGame, onComplete, index }) => {
+const Game = ({id, content, score, title, onClickGame, onComplete, index }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isCompleted, setIsCompleted] = useState(false);
 
@@ -54,7 +54,7 @@ const Game = ({id, game_path, score, title, onClickGame, onComplete, index }) =>
                 style={customStyles}
                 contentLabel="Game Content"
             >
-                <GameContent id={id} score={score? score : 0} content={game_path} onClose={() => setIsModalOpen(false)} onComplete={handleGameCompletion} /> 
+                <GameContent id={id} score={score? score : 0} content={content} onClose={() => setIsModalOpen(false)} onComplete={handleGameCompletion} /> 
             </Modal>
         </div>
     )
