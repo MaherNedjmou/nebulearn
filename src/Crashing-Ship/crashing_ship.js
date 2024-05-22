@@ -1,25 +1,78 @@
 
+
 const wordList = [
     {
-        word: 'react',
-        hint: 'A library for building user interfaces'
+        word: 'head',
+        hint: 'The tag <html> is followed by'
     },
     {
-        word: 'jaaj',
-        hint: 'YTP famous word'
+        word: 'body',
+        hint: 'main content of the webpage'
     },
     {
-        word: 'totoro',
-        hint: 'Anime character'
+        word: 'link',
+        hint: 'Clickable text to go somewhere else'
     },
     {
-        word: 'ashley',
-        hint: 'Resident Evil 4 character'
+        word: 'list',
+        hint: 'Ordered or unordered items'
     },
     {
-        word: 'hiin',
-        hint: 'The word of Richelieu'
-    }
+        word: 'html',
+        hint: 'First tag of an HTML document'
+    },
+    {
+        word: 'form',
+        hint: 'Collect information from users'
+    },
+    {
+        word: 'bold',
+        hint: 'Make text stand out'
+    },
+    {
+        word: 'paragraph',
+        hint: 'Block of text'
+    },
+    {
+        word: 'semantic ',
+        hint: 'Tags that describe content meaning'
+    },
+    {
+        word: 'doctype',
+        hint: 'Defines document type for browsers'
+    },
+    {
+        word: 'website',
+        hint: 'A web browser is a medium to access and view ...'
+    },
+    {
+        word: 'server',
+        hint: 'Helps the browser by providing / delivering it the web page'
+    },
+    {
+        word: 'attribute',
+        hint: 'Extra bit of info inside the opening tag'
+    },
+    {
+        word: 'comment',
+        hint: 'What does this represent: <!-- -->'
+    },
+    {
+        word: 'span',
+        hint: 'Inline element for grouping content without semantic meaning'
+    },
+    {
+        word: 'div',
+        hint: 'Generic element for basic content division'
+    },
+    {
+        word: 'style',
+        hint: 'Defines appearance of elements'
+    },
+    {
+        word: 'nesting',
+        hint: 'Elements can fit inside other elements'
+    },
 ]
 
 const spaceshipImage = document.querySelector('.ship-box img');
