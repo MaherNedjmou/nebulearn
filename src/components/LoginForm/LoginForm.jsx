@@ -28,6 +28,8 @@ const LoginForm = () => {
             navigate('/dashboard')
             location.reload()
             toast.success('Login successful')
+        } else {
+            toast.error('Username or Paswword is wrong');
         }
     }
     
