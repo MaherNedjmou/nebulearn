@@ -26,6 +26,7 @@ const LoginForm = () => {
             localStorage.setItem('access', JSON.stringify(response.data.access_token))
             localStorage.setItem('refresh', JSON.stringify(response.data.refresh_token))
             navigate('/dashboard')
+            location.reload()
             toast.success('Login successful')
         }
     }

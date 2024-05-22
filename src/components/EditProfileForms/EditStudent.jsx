@@ -234,10 +234,6 @@
 
 
 
-
-
-
-
 import { useState, useEffect, useRef } from 'react';
 import './EditProfileForm.css';
 import { useForm } from 'react-hook-form';
@@ -277,26 +273,12 @@ const schema = yup.object().shape({
     level: yup.string().required('Level is required'),
 })
 
-
 const levels = [
     { value: 'bachelor1', label: 'Bachelor1' },
     { value: 'bachelor2', label: 'Bachelor2' },
     { value: 'bachelor3', label: 'Bachelor3' },
     { value: 'master1', label: 'Master1' },
     { value: 'master2', label: 'Master2' },
-];
-
-const gamificationTitles = [
-    { id: 1, title: 'Genius', locked: true },
-    { id: 2, title: 'Master', locked: true },
-    { id: 3, title: 'Legend', locked: false },
-    { id: 4, title: 'Grand Master', locked: true },
-    { id: 5, title: 'Immortal', locked: true },
-    { id: 6, title: 'Legendary', locked: true },
-    { id: 7, title: 'Crazy Diamond', locked: true },
-    { id: 8, title: 'Enigma', locked: false },
-    { id: 9, title: 'Bugzilla', locked: false },
-    { id: 10, title: 'Cyberpunch', locked: true },
 ];
 
 const EditStudent = () => {
@@ -309,6 +291,7 @@ const EditStudent = () => {
     const hiddenFileInput = useRef(null);
     const [selectedTitle, setSelectedTitle] = useState('');
     const [passwordClicked, setPasswordClicked] = useState(false);
+    const [gamificationTitles, setGamificationTitles] = useState([]);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -332,6 +315,17 @@ const EditStudent = () => {
         };
 
         fetchStudentData();
+
+        const fetchAwardsData = async () => {
+            try {
+                const response = await axiosInstance.get('student/awards/');
+                setGamificationTitles(response.data);
+            } catch (error) {
+                console.error('Error fetching awards data:', error);
+            }
+        };
+
+        fetchAwardsData();
     }, [setValue]);
 
     const handlePasswordClick = () => {
@@ -466,21 +460,6 @@ const EditStudent = () => {
                 ))}
             </select>
 
-            <div className='input-box'>
-                <input type="email" className='field' name="email" placeholder='Email' {...register('email')} />
-                <i className='bx bxs-envelope'></i>
-            </div>
-
-            <div className='input-box'>
-                <input type="password" className='field' name="password" placeholder='Password' {...register('password')} onChange={setPasswordClicked}/>
-                <i className='bx bxs-lock-alt'></i>
-            </div>
-
-            {passwordClicked && <div className='input-box'>
-                <input type="password" className='field' name="confirm_password" placeholder='Confirm Password' {...register('confirm_password')} />
-                <i className='bx bxs-lock-alt'></i>
-            </div>}
-
             <button type="submit" className='edit-profile-btn'>Modify Profile</button>
 
             <Modal
@@ -492,7 +471,7 @@ const EditStudent = () => {
                 <ul className="gamification-titles-list">
                     {gamificationTitles.map((title) => (
                         <li className="title-item" key={title.title}>
-                            <button className={`title-btn ${title.locked ? 'locked-title' : 'unlocked-title'}`} onClick={() => handleTitleSelect(title.title)} disabled={title.locked} title={title.locked ? 'Locked' : ''}>
+                            <button className={`title-btn ${title.unlocked ? 'unlocked-title' : 'locked-title'}`} onClick={() => handleTitleSelect(title.title)} disabled={!title.unlocked} title={!title.unlocked ? 'Locked' : ''}>
                                 {title.title}
                             </button>
                         </li>

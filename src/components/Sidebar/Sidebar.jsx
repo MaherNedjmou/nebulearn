@@ -91,6 +91,10 @@ function Sidebar() {
             label: 'Course management',
             link: '/dashboard/course-management',
         },
+        {
+            key: '9',
+            link: '/dashboard/loading'
+        }
     ];
 
     const getMenuItems = () => {
@@ -100,8 +104,10 @@ function Sidebar() {
             return [menuItems[0], menuItems[3], menuItems[4]];
         } else if (userRole === 'admin') {
             return [menuItems[5], menuItems[6]];
-        } else {
+        } else if(userRole === 'specialist'){
             return [menuItems[7]];
+        } else {
+            return [menuItems[8]];
         }
     };
 

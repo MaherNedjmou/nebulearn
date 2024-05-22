@@ -112,11 +112,7 @@ export default Profile
 //                     <div className='left-sec'>
 //                         <img src={userInfos.profile_image? userInfos.profile_image : "https://cdn-icons-png.flaticon.com/512/149/149071.png"} alt="" />
 //                         <div className='prof-info'>
-// <<<<<<< HEAD
-//                         <h3>{userInfos.username}</h3>
-// =======
-//                             <h4>Username</h4>
-// >>>>>>> a5a21b56fb66bdd9538752be2763886094a79131
+//                             <h3>{userInfos.username}</h3>
 //                         </div>
 //                         {userRole === 'student' && <div className='profile-stats'>
 //                             <div className='prof-score'>
@@ -141,22 +137,11 @@ export default Profile
 //                     <div className='right-sec'>
 //                         <h1>Profile details</h1>
 //                         <div className='profile-desc'>
-// <<<<<<< HEAD
-//                             <h3>First name: {userInfos.first_name}</h3>
-//                             <h3>Last name: {userInfos.last_name}</h3>
-//                             {userRole === 'student' ? <h3>Title: {userInfos.latest_award}</h3> : null}
-//                             <h3>Email: {userInfos.email}</h3>
-//                             <h3>Institution Name: {userInfos.institution}</h3>
-//                             {userRole === 'student' ? <h3>Level: {userInfos.level}</h3> : null}
-// =======
-//                             <h3><span>Firstname: </span> Maher Nedjem Eddine </h3>
-//                             <h3><span>Lastname: </span> Saad Azzem</h3>
-//                             {userRole === 'student' ? <h3><span>Title: </span> Legend</h3> : null}
-//                             <h3><span>Email:</span> maher.saadazzem@univ-constantine2.dz</h3>
-//                             <h3><span>Instituion Name: </span> Univ-constantine2</h3>
-//                             {userRole === 'student' ? <h3><span>Level: </span> Bachelor3</h3> : null}
-//                             <h3><span>Password: </span> 22052002</h3>
-// >>>>>>> a5a21b56fb66bdd9538752be2763886094a79131
+//                             <h3><span>Lastname: </span> {userInfos.last_name}</h3>
+//                             {userRole === 'student' ? <h3><span>Title: </span> {userInfos.latest_award}</h3> : null}
+//                             <h3><span>Email:</span> {userInfos.email}</h3>
+//                             <h3><span>Instituion Name: </span> {userInfos.institution}</h3>
+//                             {userRole === 'student' ? <h3><span>Level: </span>{userInfos.level}</h3> : null}
 //                         </div>
 //                         <Link className='to-edit' to='/dashboard/edit-profile'>Edit Profile</Link>
 //                     </div>

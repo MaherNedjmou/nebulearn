@@ -165,7 +165,7 @@ const ScoreRank = ({ data, rank }) => {
             </div>
             <div className='score'>
                 <h4>Score</h4>
-                <h3 className='colored-span'>{data.totalScore}</h3>
+                <h3 className='colored-span'>{data.total_score}</h3>
             </div>
         </div>
     );
