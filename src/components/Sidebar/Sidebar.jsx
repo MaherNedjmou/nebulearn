@@ -18,8 +18,8 @@ function Sidebar() {
     const [collapsed, setCollapsed] = useState(false);
     const [open, setOpen] = useState(false);
     
-    // const [userRole] = useState('student'); 
-    const [userRole, setUserRole] = useState();
+    const [userRole] = useState('student'); 
+    // const [userRole, setUserRole] = useState();
     const [user, setUser] = useState([])
     const location = useLocation();
 

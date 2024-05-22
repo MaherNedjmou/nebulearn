@@ -55,3 +55,9 @@
     border-radius: 14px;
     background-color: transparent;
 }
+
+.search-filter-container .select-course option{
+    background-color: transparent;
+    color: var(--cyber-purple);
+    border-radius: 12px;
+}

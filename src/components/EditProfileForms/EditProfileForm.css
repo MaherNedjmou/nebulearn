@@ -59,6 +59,10 @@
     left: 310px;
 }
 
+.edit-profile-form .level-box option {
+    color: var(--cyber-purple)
+}
+
 .gamification-title-btn {
     cursor: pointer;
     border: none;
