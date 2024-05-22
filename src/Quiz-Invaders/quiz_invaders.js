@@ -164,7 +164,18 @@ let currentQuestionIndex = 0;
 let isQstActive = true 
 let gameOver = true;
 let score = 0
-let savedHighScore = sessionStorage.getItem("highScore");
+
+let savedHighScore;
+fetch('http://127.0.0.1:8000/users/multi/highscore/Quiz_invaders/')
+.then(response => {
+    return response.json();
+  })
+  .then(data => {
+    savedHighScore = data;
+    // Use the highScore variable as needed
+    console.log('High Score:', savedHighScore);
+  })
+
 const particles = []
 
 const lazerSound = new Audio()

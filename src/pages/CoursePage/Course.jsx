@@ -125,8 +125,6 @@
 
 
 
-
-
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { TfiBackLeft } from "react-icons/tfi";
@@ -141,10 +139,10 @@ import { toast } from 'react-toastify';
 
 const COURSE_DATA = {
     feedback: [
-      { name: "User 1", feedback: "Great course! Easy to understand." },
-      { name: "User 2", feedback: "I found the lessons very helpful." },
+        { name: "User 1", feedback: "Great course! Easy to understand." },
+        { name: "User 2", feedback: "I found the lessons very helpful." },
     ],
-  };
+};
 
 const Course = () => {
     const navigate = useNavigate();
@@ -222,16 +220,24 @@ const Course = () => {
         }
     };
 
+    const handleReturnClick = () => {
+        if (!token) {
+            navigate('/courses'); 
+        } else {
+            navigate('/dashboard/courses'); 
+        }
+    };
+
     return (
         <div className='course-page'>
             <div className='course-header'>
-                <Link className="back-btn" to={`/dashboard/courses`}>
+                <button className="back-btn" onClick={handleReturnClick}>
                     <TfiBackLeft />
                     <span>Return</span>
-                </Link>
+                </button>
 
                 <div className="course-def">
-                    <img className='course-pic' src={course ? course.image : ''} />
+                    <img className='course-pic' src={course ? course.image : ''} alt="Course" />
                     <div className="course-info">
                         {course && (
                             <>
@@ -283,9 +289,9 @@ const Course = () => {
             </div>
 
             <div className='course-container'>
-                {activeContent === 'lessons' && <LessonsAndGames content={content}/>}
-                {activeContent === 'feedback' && <Feedback content={COURSE_DATA.feedback}/>}
-                {activeContent === 'stats' && <OneStat content={COURSE_DATA.stats}/>}
+                {activeContent === 'lessons' && <LessonsAndGames content={content} />}
+                {activeContent === 'feedback' && <Feedback content={COURSE_DATA.feedback} />}
+                {activeContent === 'stats' && <OneStat content={COURSE_DATA.stats} />}
             </div>
         </div>
     );
