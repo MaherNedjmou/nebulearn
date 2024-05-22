@@ -6,6 +6,29 @@ import PieChartCompo from '../../components/PieChartCompo/PieChartCompo'
 import LineChartCompo from '../../components/LineChartCompo/LineChartCompo'
 import ParticlesComponent from '../../components/ParticlesBg/ParticlesBg'
 const Statistics = () => {
+    const course_data = [
+        {
+            title: 'HTML',
+            num_students: 200,
+            cover: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80',
+        },
+        {
+            title: 'CSS',
+            num_students: 300,
+            cover: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80',
+        },
+        {
+            title: 'Javascript',
+            num_students: 400,
+            cover: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80',
+        },
+        {
+            title: 'React',
+            num_students: 500,
+            cover: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80',
+        }
+    ]
+
     return (
         <div className='statistics'>
             <ParticlesComponent/>
@@ -38,10 +61,9 @@ const Statistics = () => {
 
                 <div className="right-side">
                     <h1>Top Courses</h1>
-                    <CourseStat/>
-                    <CourseStat/>
-                    <CourseStat/>
-                    <CourseStat/>
+                        {course_data.map((course) => (
+                        <CourseStat key={course.name} {...course} />
+                    ))}
                 </div>
 
             </div>
