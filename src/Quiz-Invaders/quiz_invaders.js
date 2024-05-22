@@ -117,47 +117,110 @@ const keys = {
 }
 const questions = [
     {
-        qst: 'What is the capital of Algeria?',
-        ans1: 'Algiers',
-        ans2: 'Algerie',
-        ans3: 'Algorh',
+        qst: 'What\'s an algorithm?',
+        ans1: 'Set of instructions',
+        ans2: 'Set of data',
+        ans3: 'A problem',
         correct: 1
     },
     {
-        qst: 'What is the capital of Canada?',
-        ans1: 'Toronto',
-        ans2: 'Vancouver',
-        ans3: 'Ottawa',
+        qst: 'Variables have : ...',
+        ans1: 'Fixed values',
+        ans2: 'Changeable values',
+        ans3: 'Both 1 and 2',
+        correct: 2
+    },
+    {
+        qst: 'A String must be between : ...',
+        ans1: 'Double quotes',
+        ans2: 'Single quotes',
+        ans3: 'Parantheses',
+        correct: 1
+    },
+    {
+        qst: 'What can Pi be',
+        ans1: 'A Boolean',
+        ans2: 'A constant ',
+        ans3: 'A character',
+        correct: 2
+    },
+    {
+        qst: 'B has a value of 5',
+        ans1: 'B = 5',
+        ans2: '5 = B',
+        ans3: 'B == 5',
+        correct: 1
+    },
+    {
+        qst: 'Input can come from ...',
+        ans1: 'Screen',
+        ans2: 'Speaker',
+        ans3: 'Keyboard',
         correct: 3
     },
     {
-        qst: 'What is the capital of Germany?',
-        ans1: 'Berlin',
-        ans2: 'London',
-        ans3: 'Paris',
+        qst: 'Output can come out from...',
+        ans1: 'File',
+        ans2: 'Microphone',
+        ans3: 'Keyboard',
         correct: 1
     },
     {
-        qst: 'What is the capital of Thailand?',
-        ans1: 'Bangkok',
-        ans2: 'Phnom Penh',
-        ans3: 'Chiang Mai',
+        qst: 'Conditional statements allow the algorithm to ...',
+        ans1: 'Repeat a set of instructions',
+        ans2: 'Give a value',
+        ans3: 'Make a decision',
+        correct: 3
+    },
+    {
+        qst: 'Loops let the algorithm...',
+        ans1: 'Repeat a set of instructions',
+        ans2: 'Skip a set of instructions',
+        ans3: 'Change a set of instructions',
         correct: 1
     },
     {
-        qst: 'What is the capital of Egypt?',
-        ans1: 'Cairo',
-        ans2: 'Alexandria',
-        ans3: 'Aswan',
-        correct: 1
-    },
-    {
-        qst: 'What is the capital of Japan?',
-        ans1: 'Kyoto',
-        ans2: 'Tokyo',
-        ans3: 'Osaka',
+        qst: 'Which loop has a starting and ending values?',
+        ans1: 'While loop',
+        ans2: 'For loop',
+        ans3: 'Do while loop',
         correct: 2
-    }
+    },
+    {
+        qst: 'Data structures are like ...',
+        ans1: 'Storage containers',
+        ans2: 'Different data types',
+        ans3: 'Set of algorithms',
+        correct: 1
+    },
+    {
+        qst: 'In Array you can ...',
+        ans1: 'Access any item',
+        ans2: 'Insert in the middle of it',
+        ans3: 'Both 1 and 2',
+        correct: 3
+    },
+    {
+        qst: 'When dealing with Stack, you can ...',
+        ans1: 'Add or remove from top',
+        ans2: 'Add or remove from bottom',
+        ans3: 'Add or remove anywhere',
+        correct: 1
+    },
+    {
+        qst: 'A Queue is like ...',
+        ans1: 'A line of people',
+        ans2: 'A box of cookies',
+        ans3: 'A plate stack',
+        correct: 1
+    },
+    {
+        qst: 'Which one is NOT a data type',
+        ans1: 'Boolean',
+        ans2: 'Complex number',
+        ans3: 'Float number',
+        correct: 2
+    },
 ]
 
 let currentQuestionIndex = 0;

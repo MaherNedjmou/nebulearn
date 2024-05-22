@@ -32,7 +32,7 @@ body {
     width: 650px;
     max-width: 1000px;
     background: transparent;
-    display: flex;
+    display: none;
     gap: 70px;
     align-items: flex-end;
     padding: 60px 40px ;
@@ -175,4 +175,33 @@ li.letter.guessed {
     border-radius: 5px;
     margin-top: 20px;
     cursor: pointer;
+}
+
+.intro {
+    text-align: center; 
+    margin-top: 50px; 
+    color: #fff;
+}
+
+.intro h3 {
+    font-size: 2em; 
+    margin-bottom: 15px; 
+}   
+
+.intro p:nth-of-type(2) {
+    margin-bottom: 1rem;
+}
+
+.intro button {
+    background-color: var(--cyber-purple); 
+    color: white;
+    padding: 5px 10px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+.intro button:hover {
+    background-color: var(--cyber-mauve);
 }
