@@ -85,6 +85,17 @@ const scoreDisplay = document.querySelector('.score-display');
 const finalScore = document.querySelector('.final-score');
 const highScore = document.querySelector('.high-score');
 
+const introSection = document.querySelector('.intro');
+const startGameBtn = document.querySelector('.start-game');
+const gameContainer = document.querySelector('.container'); 
+
+startGameBtn.addEventListener('click', () => {
+  introSection.style.display = 'none'; // Hide intro section
+  gameContainer.style.display = 'flex'; // Show game container
+  getRandomWord(); // Start the game
+});
+
+
 let currentWord; 
 let wrongGuessCount = 0;
 correctLetters = [];

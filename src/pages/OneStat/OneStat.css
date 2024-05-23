@@ -36,7 +36,12 @@
     width: auto;
 }
 
-
 .total-students h1{
     font-size: 3rem;
+}
+
+.course-score select {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: none;
 }
