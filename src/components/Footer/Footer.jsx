@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import astro_laying from '../../assets/imgs/astronaut_laying.png'
 import './Footer.css'
+import Nebu from '../../assets/imgs/NebulearnLogo.png'
 
 const Bubble = ({message, isVisible}) => {
     return (
@@ -33,6 +34,8 @@ const Footer = () => {
                 <Bubble message={"Nebula of knowledge, swirling in your college!"} isVisible={visibleBubble === 4} />
                 <Bubble message={"Space rocks in sight, debug with all your might!"} isVisible={visibleBubble === 5} />
             </div>
+            <img className='logo-foot' src={Nebu} alt="" />
+            <p className='rights'>©2024 Nebulean - All rights reserved</p>
         </div>
     )
 }

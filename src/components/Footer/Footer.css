@@ -64,6 +64,20 @@
     box-sizing: border-box;
 }
 
+.logo-foot {
+    width: 20%;
+    position: absolute;
+    top:38%;
+    left:37%
+}
+
+.rights {
+    position: absolute;
+    top:80%;
+    left:38%;
+    color: white
+}
+
 .bubble.left::after {
     height: var(--px);
     width: var(--px);
