@@ -167,7 +167,7 @@ const initGame = (button, clickedLetter) => {
     if(wrongGuessCount === maxGuesses){
         gameOver(false);
     } else if (correctLetters.length === currentWord.length){
-        score+=10;
+        score+=50;
         setTimeout(() => {
             getRandomWord();
         },300)

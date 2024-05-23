@@ -422,7 +422,7 @@ function animate(){
                     if(currentQuestion.correct === 1){
                         createParticles({object: projectile, color: 'green'})
                         playSound(true)
-                        score += 10
+                        score += 50
                     }else{
                         createParticles({object: projectile, color: 'red'})
                         playSound(false)
@@ -442,7 +442,7 @@ function animate(){
                     if(currentQuestion.correct === 2){
                         createParticles({object: projectile, color: 'green'})
                         playSound(true)
-                        score += 10
+                        score += 50
                     }else{
                         createParticles({object: projectile, color: 'red'})
                         playSound(false)
@@ -462,7 +462,7 @@ function animate(){
                     if(currentQuestion.correct === 3){
                         createParticles({object: projectile, color: 'green'})
                         playSound(true)
-                        score += 10
+                        score += 50
                     }else{
                         createParticles({object: projectile, color: 'red'})
                         playSound(false)
