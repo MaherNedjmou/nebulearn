@@ -137,13 +137,6 @@ import axios from 'axios';
 import axiosInstance from '../../utils/axiosInstance';
 import { toast } from 'react-toastify';
 
-const COURSE_DATA = {
-    feedback: [
-        { name: "User 1", feedback: "Great course! Easy to understand." },
-        { name: "User 2", feedback: "I found the lessons very helpful." },
-    ],
-};
-
 const Course = () => {
     const navigate = useNavigate();
     const [course, setCourse] = useState();
@@ -213,6 +206,7 @@ const Course = () => {
                 } else {
                     toast.success('Enrolled successfully!');
                 }
+                location.reload()
             } catch (error) {
                 console.error('Error enrolling:', error);
                 alert('Failed to enroll in the course');
@@ -290,8 +284,8 @@ const Course = () => {
 
             <div className='course-container'>
                 {activeContent === 'lessons' && <LessonsAndGames content={content} />}
-                {activeContent === 'feedback' && <Feedback content={COURSE_DATA.feedback} />}
-                {activeContent === 'stats' && <OneStat content={COURSE_DATA.stats} />}
+                {activeContent === 'feedback' && <Feedback />}
+                {activeContent === 'stats' && <OneStat />}
             </div>
         </div>
     );

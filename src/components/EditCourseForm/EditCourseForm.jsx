@@ -21,27 +21,27 @@ const EditCourseForm = ({ course }) => {
     });
 
     const onSubmit = async (data) => {
-        // try {
-        //     const formData = new FormData();
-        //     for (const key in data) {
-        //         formData.append(key, data[key]);
-        //     }
-        //     if (image) {
-        //         formData.append('image', image); 
-        //     }
-        //     await axios.put(`http://127.0.0.1:8000/courses/update/${course.id}`, formData, {
-        //         'Content-type':'application/json',
-        //         headers: {
-        //             'Content-Type': 'multipart/form-data',
-        //             'Authorization': localStorage.getItem('access') ? `Bearer ${token}`: null
-        //         }
-        //     });
-        //     reset(); 
-        //     setImage(null); 
-        //     toast.success('Course updated successfully');
-        // } catch (error) {
-        //     console.error('Error uploading course data:', error);
-        // }
+        try {
+            const formData = new FormData();
+            for (const key in data) {
+                formData.append(key, data[key]);
+            }
+            if (image) {
+                formData.append('image', image); 
+            }
+            await axios.put(`http://127.0.0.1:8000/courses/update/${course.id}`, formData, {
+                'Content-type':'application/json',
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                    'Authorization': localStorage.getItem('access') ? `Bearer ${token}`: null
+                }
+            });
+            reset(); 
+            setImage(null); 
+            toast.success('Course updated successfully');
+        } catch (error) {
+            console.error('Error uploading course data:', error);
+        }
     };
 
     const difficulties = [
