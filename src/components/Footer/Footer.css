@@ -21,14 +21,14 @@
 }
 
 .bubble {
-    display: none; 
+    display: none;
 }
 
 .bubble.visible {
     display: block;
     position: absolute;
     top: 15%;
-    left: 85%; 
+    left: 85%;
     transform: translateY(-50%);
     display: inline-block;
     text-align: center;
@@ -38,18 +38,18 @@
     background-color: var(--white);
     color: var(--black);
     padding: calc(3 * var(--px));
-    box-shadow: 
-        0 calc(-1 * var(--px)) var(--white), 
-        0 calc(-2 * var(--px)) var(--black), 
-        var(--px) 0 var(--white), 
-        var(--px) calc(-1 * var(--px)) var(--black), 
-        calc(2 * var(--px)) 0 var(--black), 
-        0 var(--px) var(--white), 
-        0 calc(2 * var(--px)) var(--black), 
-        calc(-1 * var(--px)) 0 var(--white), 
-        calc(-1 * var(--px)) var(--px) var(--black), 
-        calc(-2 * var(--px)) 0 var(--black), 
-        calc(-1 * var(--px)) calc(-1 * var(--px)) var(--black), 
+    box-shadow:
+        0 calc(-1 * var(--px)) var(--white),
+        0 calc(-2 * var(--px)) var(--black),
+        var(--px) 0 var(--white),
+        var(--px) calc(-1 * var(--px)) var(--black),
+        calc(2 * var(--px)) 0 var(--black),
+        0 var(--px) var(--white),
+        0 calc(2 * var(--px)) var(--black),
+        calc(-1 * var(--px)) 0 var(--white),
+        calc(-1 * var(--px)) var(--px) var(--black),
+        calc(-2 * var(--px)) 0 var(--black),
+        calc(-1 * var(--px)) calc(-1 * var(--px)) var(--black),
         var(--px) var(--px) var(--black);
     box-sizing: border-box;
     width: 150px;
@@ -64,39 +64,126 @@
     box-sizing: border-box;
 }
 
-.logo-foot {
-    width: 20%;
-    position: absolute;
-    top:38%;
-    left:37%
-}
-
-.rights {
-    position: absolute;
-    top:80%;
-    left:38%;
-    color: white
-}
-
 .bubble.left::after {
     height: var(--px);
     width: var(--px);
     top: calc(5 * var(--px));
     left: calc(-2 * var(--px));
     background: var(--white);
-    box-shadow: 
-        calc(-1 * var(--px)) calc(-1 * var(--px)) var(--white), 
-        calc(-1 * var(--px)) 0 var(--white), 
-        calc(-2 * var(--px)) 0 var(--white), 
-        0 calc(-2 * var(--px)) var(--white), 
-        calc(-1 * var(--px)) calc(1 * var(--px)) var(--black), 
-        calc(-2 * var(--px)) calc(1 * var(--px)) var(--black), 
-        calc(-3 * var(--px)) calc(1 * var(--px)) var(--black), 
-        calc(-4 * var(--px)) calc(1 * var(--px)) var(--black), 
-        calc(-3 * var(--px)) 0 var(--black), 
-        calc(-2 * var(--px)) calc(-1 * var(--px)) var(--black), 
-        calc(-1 * var(--px)) calc(-2 * var(--px)) var(--black), 
+    box-shadow:
+        calc(-1 * var(--px)) calc(-1 * var(--px)) var(--white),
+        calc(-1 * var(--px)) 0 var(--white),
+        calc(-2 * var(--px)) 0 var(--white),
+        0 calc(-2 * var(--px)) var(--white),
+        calc(-1 * var(--px)) calc(1 * var(--px)) var(--black),
+        calc(-2 * var(--px)) calc(1 * var(--px)) var(--black),
+        calc(-3 * var(--px)) calc(1 * var(--px)) var(--black),
+        calc(-4 * var(--px)) calc(1 * var(--px)) var(--black),
+        calc(-3 * var(--px)) 0 var(--black),
+        calc(-2 * var(--px)) calc(-1 * var(--px)) var(--black),
+        calc(-1 * var(--px)) calc(-2 * var(--px)) var(--black),
         0 calc(-1 * var(--px)) var(--white);
+}
+
+/* Enhanced footer content positioned over the wave */
+.logo-foot {
+    width: 20%;
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.contact-section {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.contact-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: white;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #E6E6E6;
+    transition: color 0.3s ease;
+}
+
+.contact-item:hover {
+    color: #FFD700;
+}
+
+.contact-icon {
+    font-size: 18px;
+}
+
+.contact-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    text-shadow: 1px 1px 0px #000;
+}
+
+.social-links {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-link {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.social-link:hover {
+    background: rgba(255, 215, 0, 0.3);
+    border-color: #FFD700;
+    transform: translateY(-2px);
+}
+
+.social-icon {
+    font-size: 16px;
+    display: block;
+}
+
+.rights {
+    position: absolute;
+    top: 85%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #B0B0B0;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    text-shadow: 1px 1px 0px #000;
 }
 
 @keyframes bubbleAnimation {
@@ -114,3 +201,44 @@
     }
 }
 
+/* Responsive design */
+@media (max-width: 768px) {
+    .logo-foot {
+        width: 30%;
+        top: 25%;
+    }
+    
+    .contact-section {
+        top: 40%;
+    }
+    
+    .contact-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .contact-item {
+        justify-content: center;
+    }
+    
+    .social-links {
+        top: 70%;
+    }
+    
+    .social-icons {
+        gap: 12px;
+    }
+    
+    .contact-title {
+        font-size: 10px;
+    }
+    
+    .contact-text {
+        font-size: 7px;
+    }
+    
+    .rights {
+        top: 90%;
+        font-size: 8px;
+    }
+}

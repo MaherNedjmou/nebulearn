@@ -11,15 +11,18 @@ const Bubble = ({message, isVisible}) => {
     );
 }
 
+const date = new Date();
+
 const Footer = () => {
     const [visibleBubble, setVisibleBubble] = useState(0);
+    
     useEffect(() => {
         const intervalId = setInterval(() => {
             setVisibleBubble(prevVisibleBubble => (prevVisibleBubble + 1) % 6);
         }, 5000);
         return () => clearInterval(intervalId);
     }, []);
-    
+   
     return (
         <div className="footer" id='Contact-Us'>
             <div className='banner'>
@@ -30,12 +33,53 @@ const Footer = () => {
                 <Bubble message={"For Nebulearn and beyond"} isVisible={visibleBubble === 0} />
                 <Bubble message={"Let the lines of code take you higher"} isVisible={visibleBubble === 1} />
                 <Bubble message={"Hah! Another one BYTEs the dust"} isVisible={visibleBubble === 2} />
-                <Bubble message={"It's time to level up!"} isVisible={visibleBubble === 3} /> 
-                <Bubble message={"Nebula of knowledge, swirling in your college!"} isVisible={visibleBubble === 4} />
-                <Bubble message={"Space rocks in sight, debug with all your might!"} isVisible={visibleBubble === 5} />
+                <Bubble message={"It's time to level up!"} isVisible={visibleBubble === 3} />
+                <Bubble message={"Fly me to the moon"} isVisible={visibleBubble === 4} />
+                <Bubble message={"I've got codes from the stars"} isVisible={visibleBubble === 5} />
             </div>
-            <img className='logo-foot' src={Nebu} alt="" />
-            <p className='rights'>©2024 Nebulean - All rights reserved</p>
+            
+            <img className='logo-foot' src={Nebu} alt="Nebulearn Logo" />
+            
+            <div className="contact-section">
+                <h3 className="contact-title">Contact Us</h3>
+                <div className="contact-info">
+                    <div className="contact-item">
+                        <span className="contact-icon">📧</span>
+                        <span className="contact-text">contact@nebulearn.dz</span>
+                    </div>
+                    <div className="contact-item">
+                        <span className="contact-icon">📱</span>
+                        <span className="contact-text">+213 00 00 00 00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div className="social-links">
+                <div className="social-icons">
+                    <a href="#" className="social-link">
+                        <span className="social-icon Instagram">
+                            <i className='bx bxl-instagram' style={{color: 'white', fontSize: '1.5rem'}}></i>
+                        </span>
+                    </a>
+                    <a href="#" className="social-link">
+                        <span className="social-icon">
+                            <i className='bx bxl-linkedin' style={{color: 'white', fontSize: '1.5rem'}}></i>
+                        </span>
+                    </a>
+                    <a href="#" className="social-link">
+                        <span className="social-icon">
+                            <i className='bx bxl-facebook' style={{color: 'white', fontSize: '1.5rem'}}></i>
+                        </span>
+                    </a>
+                    <a href="#" className="social-link">
+                        <span className="social-icon">
+                            <i className='bx bxl-twitter' style={{color: 'white', fontSize: '1.5rem'}}></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+            
+            <p className='rights'>©2024-{date.getFullYear()} Nebulearn - All rights reserved</p>
         </div>
     )
 }

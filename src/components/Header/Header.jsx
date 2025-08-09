@@ -16,11 +16,11 @@ const Header = () => {
 
     return (
         <div className='header'>
-            <RouterLink  >
+            <ScrollLink smooth={true} spy={true} to={'Hero'} >
                 <div className='logo-head'>
                     <img src="src\assets\imgs\LogoGrad.png" />
                 </div>
-            </RouterLink>
+            </ScrollLink>
             <div className='menu'>
                 <ul>
                     <ScrollLink smooth={true} spy={true} to='Why-Us'>

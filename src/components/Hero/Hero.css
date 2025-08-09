@@ -28,8 +28,9 @@
 }
 
 .colored-span {
-    background-image: linear-gradient(to right, var(--cyber-blue) 0%, var(--cyber-purple) 100%);
-    -webkit-background-clip: text; 
+    background-image: linear-gradient(to right, var(--cyber-blue) 0%, var(--cyber-pink) 100%);
+    -webkit-background-clip: text;
+    background-clip: text; 
     -webkit-text-fill-color: transparent; 
     color: #fff; 
 }
